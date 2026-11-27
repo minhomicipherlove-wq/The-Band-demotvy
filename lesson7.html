@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Nhập</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f9;
+            margin: 0;
+        }
+        .login-card {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 300px;
+        }
+        .login-card h2 {
+            margin-top: 0;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            border: none;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #message {
+            margin-top: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+        .error { color: red; }
+        .success { color: green; }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <h2>Đăng Nhập</h2>
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">Tên đăng nhập:</label>
+                <input type="text" id="username" required placeholder="Nhập admin hoặc user1">
+            </div>
+            <div class="form-group">
+                <label for="password">Mật khẩu:</label>
+                <input type="password" id="password" required placeholder="Nhập 123456">
+            </div>
+            <button type="submit">Đăng nhập</button>
+        </form>
+        <div id="message"></div>
+    </div>
+    <script>
+        const users = {
+            'admin1': '1',
+            'admin2': '2',
+        };
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const usernameput = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const messageDiv = document.getElementById('message');
+
+            if (users[usernameput] && users[usernameput] === password) {
+                messageDiv.textContent = 'Đăng nhập thành công!';
+                messageDiv.className = 'success';
+
+                setTimeout(() => {
+                    alert('Chào mừng ' + usernameput + 'quay lại trang chính!');
+                }, 500);
+            } else {
+                messageDiv.textContent = 'Tên đăng nhập hoặc mật khẩu không đúng.';
+                messageDiv.className = 'error';
+            }
+
+            if (usernameput === 'admin1' && password === '1') {
+                messageDiv.textContent = 'Đăng nhập thành công với admin1!';
+                messageDiv.className = 'success';
+            } else if (usernameput === 'admin2' && password === '2') {
+                messageDiv.textContent = 'Đăng nhập thành công với admin2!';
+                messageDiv.className = 'success';
+            } else {
+                messageDiv.textContent = 'Tên đăng nhập hoặc mật khẩu không đúng.';
+                messageDiv.className = 'error';
+            }
+        });
+    </script>
+
+</body>
+</html>

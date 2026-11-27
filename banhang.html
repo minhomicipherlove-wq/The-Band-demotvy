@@ -1,0 +1,2066 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop Thời Trang ✦</title>
+<link rel="icon" href="tải xuống.png" type="image/x-icon">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"Segoe UI",Arial,sans-serif;
+    color:#33263b;
+    min-height:100vh;
+    overflow-x:hidden;
+    background:#f7f5f8;
+}
+
+body::before,
+body::after{
+    content:"";
+    position:fixed;
+    border-radius:50%;
+    filter:blur(90px);
+    z-index:0;
+    pointer-events:none;
+}
+
+body::before{
+    width:420px;
+    height:420px;
+    background:rgba(180,125,235,.18);
+    top:-180px;
+    left:-120px;
+    animation:anhSang1 10s ease-in-out infinite alternate;
+}
+
+body::after{
+    width:400px;
+    height:400px;
+    background:rgba(241,151,211,.16);
+    right:-150px;
+    bottom:-140px;
+    animation:anhSang2 12s ease-in-out infinite alternate;
+}
+
+@keyframes nenChuyenDong{
+    0%,100%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+}
+
+@keyframes anhSang1{
+    to{transform:translate(100px,80px) scale(1.15)}
+}
+
+@keyframes anhSang2{
+    to{transform:translate(-90px,-70px) scale(1.12)}
+}
+
+/* ===== HEADER ===== */
+header{
+    position:relative;
+    z-index:5;
+    background:#4f2d61;
+    color:white;
+    box-shadow:0 5px 20px rgba(55,31,67,.18);
+}
+
+.topbar{
+    max-width:1250px;
+    margin:auto;
+    min-height:55px;
+    padding:0 20px;
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.logo{
+    color:white;
+    text-decoration:none;
+    font-size:22px;
+    font-weight:700;
+    white-space:nowrap;
+}
+
+.logo span{
+    font-size:13px;
+    font-weight:400;
+    opacity:.85;
+}
+
+.menu{
+    display:flex;
+    align-items:center;
+    gap:2px;
+    list-style:none;
+    margin-left:auto;
+}
+
+.menu a{
+    color:white;
+    text-decoration:none;
+    padding:10px 12px;
+    font-size:14px;
+    transition:.25s;
+    border-radius:6px;
+}
+
+.menu a:hover{
+    background:rgba(255,255,255,.16);
+}
+
+/* ===== SEARCH ===== */
+.search-row{
+    position:relative;
+    z-index:5;
+    background:#4f2d61;
+    padding:0 20px 18px;
+}
+
+.search-box{
+    max-width:900px;
+    margin:auto;
+    display:flex;
+    background:white;
+    border-radius:5px;
+    padding:4px;
+    box-shadow:0 4px 15px rgba(60,30,90,.18);
+}
+
+.search-box input{
+    flex:1;
+    border:0;
+    outline:0;
+    padding:11px 15px;
+    font-size:14px;
+    color:#54376b;
+}
+
+.search-box button{
+    width:52px;
+    border:0;
+    border-radius:4px;
+    background:#9a61c7;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.search-box button:hover{
+    background:#7e4dae;
+}
+
+/* ===== BANNER CAROUSEL ===== */
+.banner{
+    position:relative;
+    z-index:2;
+    max-width:1250px;
+    margin:28px auto 0;
+    padding:0 20px;
+}
+.carousel{
+    position:relative;
+    height:360px;
+    overflow:hidden;
+    border-radius:18px;
+    background:#24152f;
+    box-shadow:0 18px 45px rgba(56,31,72,.22);
+}
+.carousel-track{
+    display:flex;
+    width:400%;
+    height:100%;
+    transition:transform .8s cubic-bezier(.77,0,.18,1);
+    will-change:transform;
+}
+.slide{
+    position:relative;
+    width:25%;
+    height:100%;
+    flex:none;
+    display:flex;
+    align-items:center;
+    overflow:hidden;
+    isolation:isolate;
+}
+.slide::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(90deg,rgba(25,14,34,.84) 0%,rgba(25,14,34,.5) 45%,rgba(25,14,34,.08) 100%);
+    z-index:-1;
+}
+.slide-bg{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-2;
+    transition:transform 7s ease;
+}
+.slide.active .slide-bg{transform:scale(1.05)}
+.slide-content{
+    position:relative;
+    z-index:2;
+    max-width:590px;
+    padding:45px 65px;
+    color:white;
+}
+.slide-kicker{
+    display:inline-flex;
+    padding:6px 11px;
+    border:1px solid rgba(255,255,255,.35);
+    border-radius:999px;
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(8px);
+    font-size:11px;
+    letter-spacing:1.4px;
+    text-transform:uppercase;
+    margin-bottom:14px;
+}
+.slide h2{
+    font-size:42px;
+    line-height:1.08;
+    letter-spacing:-1px;
+    margin-bottom:13px;
+}
+.slide p{
+    max-width:480px;
+    color:rgba(255,255,255,.84);
+    line-height:1.65;
+    font-size:15px;
+}
+.slide-btn{
+    display:inline-block;
+    margin-top:22px;
+    padding:11px 20px;
+    border-radius:7px;
+    background:white;
+    color:#58316d;
+    text-decoration:none;
+    font-weight:700;
+    font-size:13px;
+    transition:.25s;
+}
+.slide-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px rgba(0,0,0,.16);
+}
+.carousel-arrow{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    z-index:4;
+    width:42px;
+    height:42px;
+    border:1px solid rgba(255,255,255,.3);
+    border-radius:50%;
+    background:rgba(20,12,27,.3);
+    backdrop-filter:blur(8px);
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+    transition:.25s;
+}
+.carousel-arrow:hover{background:rgba(255,255,255,.18)}
+.carousel-prev{left:18px}
+.carousel-next{right:18px}
+.carousel-dots{
+    position:absolute;
+    z-index:4;
+    left:65px;
+    bottom:22px;
+    display:flex;
+    gap:7px;
+}
+.carousel-dot{
+    width:24px;
+    height:4px;
+    border:0;
+    border-radius:99px;
+    background:rgba(255,255,255,.38);
+    cursor:pointer;
+    transition:.3s;
+}
+.carousel-dot.active{width:42px;background:white}
+
+/* ===== TITLE ===== */
+.title-wrap{
+    position:relative;
+    z-index:2;
+    max-width:1250px;
+    margin:25px auto 0;
+    padding:0 20px;
+}
+
+.title{
+    background:#fff;
+    border-radius:12px 12px 0 0;
+    padding:22px 24px 16px;
+    text-align:left;
+    color:#493451;
+    font-size:22px;
+    border-bottom:1px solid #e9e1ec;
+}
+
+.title span{
+    display:block;
+    font-size:13px;
+    font-weight:400;
+    color:#927da0;
+    margin-top:4px;
+}
+
+/* ===== PRODUCT GRID ===== */
+.san-pham-container{
+    position:relative;
+    z-index:2;
+    max-width:1250px;
+    margin:0 auto;
+    padding:0 20px 35px;
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:14px;
+}
+
+.san-pham{
+    position:relative;
+    overflow:hidden;
+    background:#fff;
+    padding:9px;
+    min-width:0;
+    cursor:pointer;
+    border:1px solid #e9e3ea;
+    border-radius:8px;
+    transition:transform .22s,box-shadow .22s,border-color .22s;
+    animation:cardXuatHien .55s ease backwards;
+}
+
+.san-pham:hover{
+    transform:translateY(-4px);
+    border-color:#b982d8;
+    box-shadow:0 7px 18px rgba(111,67,145,.17);
+}
+
+.san-pham:nth-child(1){animation-delay:.05s}
+.san-pham:nth-child(2){animation-delay:.1s}
+.san-pham:nth-child(3){animation-delay:.15s}
+.san-pham:nth-child(4){animation-delay:.2s}
+.san-pham:nth-child(5){animation-delay:.25s}
+.san-pham:nth-child(6){animation-delay:.3s}
+
+@keyframes cardXuatHien{
+    from{opacity:0;transform:translateY(15px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+.product-image{
+    position:relative;
+}
+
+.san-pham img{
+    display:block;
+    width:100%;
+    height:190px;
+    object-fit:cover;
+    border-radius:2px;
+    transition:.3s;
+}
+
+.san-pham:hover img{
+    transform:scale(1.025);
+}
+
+.badge{
+    position:absolute;
+    top:0;
+    left:0;
+    padding:4px 7px;
+    background:#d9b2ef;
+    color:#663486;
+    font-size:10px;
+    font-weight:700;
+}
+
+.heart{
+    position:absolute;
+    top:5px;
+    right:7px;
+    font-size:18px;
+    color:#9b68b8;
+}
+
+.san-pham h3{
+    font-size:14px;
+    font-weight:400;
+    color:#493651;
+    text-align:left;
+    line-height:1.35;
+    height:38px;
+    overflow:hidden;
+    margin:10px 3px 5px;
+}
+
+.rating{
+    font-size:11px;
+    color:#b36a9d;
+    margin:0 3px 7px;
+}
+
+.gia{
+    color:#8a3eb0;
+    font-size:17px;
+    font-weight:700;
+    text-align:left;
+    margin:0 3px 3px;
+}
+
+.sold{
+    color:#888;
+    font-size:10px;
+    text-align:right;
+    margin:0 3px 5px;
+}
+
+/* ===== PRODUCT DETAIL ===== */
+#chiTietSanPham{
+    position:relative;
+    z-index:3;
+    display:none;
+    max-width:950px;
+    margin:15px auto 45px;
+    padding:28px;
+    background:white;
+    border:1px solid #eadcf0;
+    border-radius:10px;
+    box-shadow:0 15px 40px rgba(85,48,110,.2);
+    animation:chiTietHien .4s ease;
+}
+
+@keyframes chiTietHien{
+    from{opacity:0;transform:translateY(18px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+.detail-content{
+    display:flex;
+    gap:30px;
+    align-items:center;
+}
+
+#ctAnh{
+    width:360px;
+    height:360px;
+    object-fit:cover;
+    border-radius:6px;
+    background:#f5ecfa;
+}
+
+.detail-info{
+    flex:1;
+    text-align:left;
+}
+
+#chiTietSanPham h2{
+    color:#5e3478;
+    font-size:27px;
+    margin-bottom:10px;
+}
+
+.mota{
+    color:#74687b;
+    line-height:1.6;
+    margin-bottom:12px;
+}
+
+.giaChiTiet{
+    color:#8a3eb0;
+    font-size:28px;
+    font-weight:700;
+    margin:12px 0;
+}
+
+.quantity-row{
+    margin-top:12px;
+}
+
+#chiTietSanPham label{
+    color:#654477;
+    font-weight:600;
+}
+
+#soLuong{
+    width:65px;
+    padding:8px;
+    margin-left:8px;
+    border:1px solid #d5b9e1;
+    border-radius:4px;
+    text-align:center;
+    outline:none;
+}
+
+.btn-mua{
+    width:210px;
+    margin-top:20px;
+    padding:13px;
+    border:1px solid #8b50b1;
+    border-radius:4px;
+    background:#f2e4f8;
+    color:#713a91;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.btn-mua:hover{
+    background:#8b50b1;
+    color:white;
+    transform:translateY(-2px);
+}
+
+/* ===== FOOTER ===== */
+footer{
+    position:relative;
+    z-index:2;
+    padding:25px;
+    text-align:center;
+    color:#806c8d;
+    font-size:13px;
+    background:rgba(255,255,255,.55);
+    border-top:1px solid #e8d9ef;
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:1050px){
+    .san-pham-container{
+        grid-template-columns:repeat(3,1fr);
+    }
+}
+
+@media(max-width:700px){
+    .carousel{height:310px;border-radius:12px}
+    .slide-content{padding:32px 42px}
+    .slide h2{font-size:29px}
+    .slide p{font-size:13px;max-width:300px}
+    .carousel-arrow{width:36px;height:36px}
+    .carousel-dots{left:42px;bottom:16px}
+
+    .topbar{
+        flex-wrap:wrap;
+        padding:12px 15px;
+    }
+
+    .menu{
+        margin-left:0;
+        flex-wrap:wrap;
+    }
+
+    .banner-inner{
+        padding:25px;
+    }
+
+    .banner-text h2{
+        font-size:25px;
+    }
+
+    .banner-icon{
+        font-size:60px;
+    }
+
+    .san-pham-container{
+        grid-template-columns:repeat(2,1fr);
+        padding:0 12px 25px;
+    }
+
+    .san-pham img{
+        height:150px;
+    }
+
+    #chiTietSanPham{
+        width:calc(100% - 24px);
+        padding:18px;
+    }
+
+    .detail-content{
+        flex-direction:column;
+    }
+
+    #ctAnh{
+        width:100%;
+        max-width:360px;
+    }
+}
+
+.filter-bar{
+    position:relative;
+    z-index:2;
+    max-width:1250px;
+    margin:0 auto;
+    padding:12px 20px;
+    background:rgba(255,255,255,.9);
+    border-bottom:1px solid #eee2f3;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.filter-bar span{
+    color:#74468f;
+    font-weight:700;
+    margin-right:auto;
+}
+
+.filter-bar button{
+    border:1px solid #e3d4e9;
+    background:white;
+    color:#6c5577;
+    padding:7px 13px;
+    border-radius:4px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.filter-bar button:hover{
+    color:#7e4dae;
+    border-color:#b58ace;
+    background:#faf5fd;
+}
+
+@media(max-width:1050px){
+    .san-pham-container{
+        grid-template-columns:repeat(4,minmax(0,1fr));
+    }
+}
+
+@media(max-width:850px){
+    .san-pham-container{
+        grid-template-columns:repeat(3,minmax(0,1fr));
+    }
+}
+
+@media(max-width:550px){
+    .san-pham-container{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+    .filter-bar{
+        overflow-x:auto;
+        white-space:nowrap;
+    }
+}
+
+
+/* ===== GIỎ HÀNG ===== */
+.cart-actions{
+    display:flex;
+    gap:10px;
+    margin-top:20px;
+    flex-wrap:wrap;
+}
+
+.cart-actions button{
+    margin-top:0;
+}
+
+.btn-gio{
+    width:210px;
+    padding:13px;
+    border:1px solid #b982d8;
+    border-radius:4px;
+    background:white;
+    color:#713a91;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.btn-gio:hover{
+    background:#f4e8fa;
+    transform:translateY(-2px);
+}
+
+#gioHang{
+    position:relative;
+    z-index:3;
+    max-width:950px;
+    margin:0 auto 45px;
+    padding:28px;
+    background:rgba(255,255,255,.96);
+    border:1px solid #eadcf0;
+    border-radius:10px;
+    box-shadow:0 15px 40px rgba(85,48,110,.16);
+}
+
+#gioHang h2{
+    color:#5e3478;
+    margin-bottom:18px;
+}
+
+.gio-trong{
+    color:#806c8d;
+    padding:20px 0;
+    text-align:center;
+}
+
+.gio-item{
+    display:grid;
+    grid-template-columns:80px 1fr auto;
+    gap:15px;
+    align-items:center;
+    padding:13px 0;
+    border-bottom:1px solid #eee2f3;
+}
+
+.gio-item img{
+    width:80px;
+    height:80px;
+    object-fit:cover;
+    border-radius:5px;
+    background:#f5ecfa;
+}
+
+.gio-ten{
+    color:#493651;
+    font-weight:600;
+}
+
+.gio-gia{
+    color:#8a3eb0;
+    font-weight:700;
+    margin-top:5px;
+}
+
+.gio-controls{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    margin-top:7px;
+}
+
+.gio-controls button{
+    border:1px solid #d8c3e2;
+    background:white;
+    color:#6d4c7c;
+    width:28px;
+    height:28px;
+    border-radius:4px;
+    cursor:pointer;
+}
+
+.gio-controls button:hover{
+    background:#f4e8fa;
+}
+
+.gio-controls input{
+    width:45px;
+    height:28px;
+    text-align:center;
+    border:1px solid #d8c3e2;
+    border-radius:4px;
+}
+
+.gio-xoa{
+    border:0 !important;
+    background:transparent !important;
+    color:#b05a9b !important;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.gio-tong{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:20px;
+    padding-top:16px;
+    border-top:2px solid #eadcf0;
+    color:#5e3478;
+    font-size:20px;
+    font-weight:700;
+}
+
+.btn-dat-hang{
+    width:220px;
+    margin-top:18px;
+    padding:13px;
+    border:1px solid #8b50b1;
+    border-radius:4px;
+    background:#8b50b1;
+    color:white;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.btn-dat-hang:hover{
+    background:#713a91;
+    transform:translateY(-2px);
+}
+
+@media(max-width:700px){
+    .gio-item{
+        grid-template-columns:65px 1fr;
+    }
+    .gio-item > .gio-xoa{
+        grid-column:2;
+        justify-self:end;
+        margin-top:-45px;
+    }
+    .gio-item img{
+        width:65px;
+        height:65px;
+    }
+    .cart-actions{
+        flex-direction:column;
+    }
+    .btn-gio,.btn-mua,.btn-dat-hang{
+        width:100%;
+    }
+}
+
+
+.filter-bar button.active{
+    color:white;
+    border-color:#8b50b1;
+    background:#8b50b1;
+    box-shadow:0 3px 9px rgba(111,67,145,.18);
+}
+
+.filter-bar button.active:hover{
+    color:white;
+    background:#713a91;
+    border-color:#713a91;
+}
+
+.san-pham.an{
+    display:none !important;
+}
+
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap&subset=vietnamese" rel="stylesheet">
+
+<style id="nang-cap">
+:root{--ease:cubic-bezier(.22,.61,.36,1)}
+html{scroll-padding-top:72px}
+body{font-family:"Be Vietnam Pro","Segoe UI",Arial,sans-serif;background:linear-gradient(180deg,#f8f4fb,#f2ecf8 60%,#f7f5f8)}
+h2,.logo{font-family:"Playfair Display",Georgia,serif}
+:focus-visible{outline:3px solid #f19ad3;outline-offset:2px}
+
+/* sao lấp lánh */
+.star{position:fixed;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 12px 3px rgba(185,130,216,.75);z-index:1;pointer-events:none;animation:lapLanh 4s ease-in-out infinite}
+.star:nth-of-type(1){top:18%;left:8%}
+.star:nth-of-type(2){top:42%;right:6%;animation-delay:1.2s}
+.star:nth-of-type(3){top:70%;left:4%;animation-delay:2.1s}
+.star:nth-of-type(4){top:86%;right:12%;animation-delay:.6s}
+@keyframes lapLanh{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.5)}}
+
+/* thanh tiến độ cuộn */
+#tienDo{position:fixed;top:0;left:0;height:3px;width:0;z-index:100;background:linear-gradient(90deg,#b982d8,#f19ad3,#8b50b1);box-shadow:0 0 10px rgba(185,130,216,.8)}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:linear-gradient(110deg,#3a1d4a,#5b3470,#7a4a9c,#4f2d61);background-size:300% 300%;animation:nenChuyenDong 16s ease infinite;transition:box-shadow .3s}
+header.cuon{box-shadow:0 8px 28px rgba(45,23,57,.34)}
+.promo{overflow:hidden;white-space:nowrap;background:#2a1336;color:#ead7f5;font-size:12px;max-height:36px;transition:max-height .4s var(--ease),opacity .3s}
+header.cuon .promo{max-height:0;opacity:0}
+.promo div{display:inline-flex;gap:56px;padding:9px 0;animation:chayChu 34s linear infinite}
+.promo:hover div{animation-play-state:paused}
+@keyframes chayChu{to{transform:translateX(-50%)}}
+.search-row{background:transparent;max-height:80px;transition:max-height .4s var(--ease),padding .4s,opacity .3s}
+header.cuon .search-row{max-height:0;padding-bottom:0;opacity:0;overflow:hidden}
+.search-box{border-radius:999px;padding:5px;transition:box-shadow .3s,transform .3s}
+.search-box:focus-within{box-shadow:0 0 0 4px rgba(217,178,239,.38),0 12px 30px rgba(0,0,0,.25);transform:scale(1.012)}
+.search-box input{padding-left:20px;font-family:inherit}
+.search-box button{border-radius:999px;background:linear-gradient(135deg,#a56fd0,#7e4dae)}
+.menu a{position:relative}
+.menu a:hover{background:transparent}
+.menu a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:#f1c6ec;transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.menu a:hover::after{transform:scaleX(1)}
+#soGio{display:inline-block;min-width:20px;padding:1px 6px;border-radius:99px;background:#f19ad3;color:#3a1d4a;font-weight:700;font-size:12px;text-align:center}
+#soGio.nay{animation:nay .5s}
+@keyframes nay{40%{transform:scale(1.55)}}
+
+/* hero */
+.carousel{box-shadow:0 30px 60px -20px rgba(56,31,72,.5)}
+.slide::after{background:linear-gradient(100deg,rgba(30,12,42,.9) 0%,rgba(45,20,60,.52) 48%,rgba(75,35,100,.1) 100%)}
+.slide.active .slide-bg{transform:scale(1.1)}
+.slide h2{font-size:46px}
+.slide-content>*{opacity:0}
+.slide.active .slide-content>*{animation:vaoLen .8s var(--ease) forwards}
+.slide.active .slide-kicker{animation-delay:.25s}
+.slide.active h2{animation-delay:.4s}
+.slide.active p{animation-delay:.55s}
+.slide.active .slide-btn{animation-delay:.7s}
+@keyframes vaoLen{from{opacity:0;translate:0 26px}to{opacity:1;translate:0 0}}
+.carousel-dot{position:relative;overflow:hidden}
+.carousel-dot.active{background:rgba(255,255,255,.38)}
+.carousel-dot.active::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:chayDot 5.5s linear forwards}
+.carousel:hover .carousel-dot.active::after{animation-play-state:paused}
+@keyframes chayDot{from{transform:scaleX(0)}}
+.carousel-arrow:hover{transform:translateY(-50%) scale(1.12);background:rgba(255,255,255,.26)}
+
+/* tiêu đề + bộ lọc */
+.reveal{transition:opacity .8s var(--ease),translate .8s var(--ease)}
+.js .reveal:not(.in){opacity:0;translate:0 28px}
+.title{font-size:26px;position:relative}
+.title::after{content:"";position:absolute;left:24px;bottom:-1px;height:3px;width:90px;border-radius:3px;background:linear-gradient(90deg,#8b50b1,#f19ad3)}
+.title span{font-family:"Be Vietnam Pro",sans-serif}
+.filter-bar{border-radius:0 0 14px 14px}
+.filter-bar button{border-radius:999px;padding:8px 16px;font-family:inherit}
+.filter-bar button.active{background:linear-gradient(135deg,#9a61c7,#7e4dae)}
+.san-pham-container{padding-top:16px}
+
+/* thẻ sản phẩm */
+.san-pham{border-radius:16px;padding:10px;border-color:#efe6f3;transition:transform .25s var(--ease),box-shadow .3s,border-color .3s}
+.san-pham:hover{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-8px);box-shadow:0 24px 42px -14px rgba(111,67,145,.38)}
+.san-pham::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(217,178,239,.38),transparent 60%)}
+.san-pham:hover::after{opacity:1}
+.product-image{overflow:hidden;border-radius:11px}
+.san-pham img{height:200px;border-radius:0;transition:transform .6s var(--ease)}
+.san-pham:hover img{transform:scale(1.08)}
+.badge{top:8px;left:8px;z-index:2;padding:4px 10px;border-radius:99px;color:#fff;background:linear-gradient(135deg,#f19ad3,#b982d8)}
+.heart{top:8px;right:8px;z-index:2;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.88);backdrop-filter:blur(6px);font-size:16px;user-select:none;transition:transform .25s}
+.heart:hover{transform:scale(1.15)}
+.heart.thich{color:#e0457b;animation:tim .5s}
+@keyframes tim{40%{transform:scale(1.5)}}
+.js .san-pham{animation:none}
+.js .san-pham:not(.in){opacity:0}
+.js .san-pham.in{animation:cardXuatHien .65s var(--ease) backwards;animation-delay:var(--d,0ms)}
+#khongThay{max-width:1250px;margin:0 auto 35px;padding:0 20px;text-align:center;color:#806c8d}
+
+/* chi tiết + giỏ */
+#chiTietSanPham,#gioHang{border-radius:20px;box-shadow:0 30px 60px -25px rgba(85,48,110,.42)}
+#ctAnh{border-radius:16px;box-shadow:0 14px 30px rgba(111,67,145,.25);transition:transform .5s var(--ease)}
+#ctAnh:hover{transform:scale(1.03) rotate(-1deg)}
+.giaChiTiet{font-family:"Playfair Display",serif}
+.btn-gio,.btn-mua,.btn-dat-hang,.slide-btn,.filter-bar button,.search-box button{position:relative;overflow:hidden;font-family:inherit}
+.btn-gio,.btn-mua,.btn-dat-hang{border-radius:12px}
+.btn-mua,.btn-dat-hang{border:0;color:#fff;background:linear-gradient(135deg,#a56fd0,#7a45a8);box-shadow:0 10px 22px -8px rgba(122,69,168,.7)}
+.btn-mua:hover,.btn-dat-hang:hover{background:linear-gradient(135deg,#b07ddb,#6d3b9a);box-shadow:0 14px 28px -8px rgba(122,69,168,.8)}
+.song{position:absolute;border-radius:50%;background:currentColor;opacity:.3;transform:scale(0);animation:song .6s ease-out;pointer-events:none}
+@keyframes song{to{transform:scale(4);opacity:0}}
+.gio-item{border-radius:10px;padding:13px 8px;transition:background .25s}
+.gio-item:hover{background:#faf5fd}
+
+/* toast, nút lên đầu, bay vào giỏ */
+#toasts{position:fixed;right:20px;bottom:84px;z-index:200;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.toast{max-width:320px;padding:13px 18px;border-radius:14px;border-left:4px solid #f19ad3;background:rgba(45,23,57,.95);color:#fff;font-size:14px;box-shadow:0 14px 34px rgba(0,0,0,.28);animation:toastVao .45s var(--ease)}
+.toast.di{animation:toastRa .35s ease forwards}
+@keyframes toastVao{from{opacity:0;translate:40px 0}}
+@keyframes toastRa{to{opacity:0;translate:40px 0}}
+#lenDau{position:fixed;right:20px;bottom:20px;z-index:150;width:46px;height:46px;border:0;border-radius:50%;background:linear-gradient(135deg,#a56fd0,#7a45a8);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 10px 24px -6px rgba(122,69,168,.7);opacity:0;translate:0 20px;pointer-events:none;transition:opacity .3s,translate .3s,transform .25s}
+#lenDau.hien{opacity:1;translate:0 0;pointer-events:auto}
+#lenDau:hover{transform:translateY(-3px)}
+.bay{position:fixed;z-index:300;border-radius:16px;object-fit:cover;pointer-events:none}
+
+footer{background:linear-gradient(135deg,#3a1d4a,#5b3470);color:#e7d6f1;border:0;padding:34px 25px}
+footer span{color:#cdb3de}
+
+@media(max-width:700px){header{position:relative}.slide h2{font-size:30px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.js .reveal:not(.in){translate:none}}
+</style>
+<style id="kim-tuyen-css">
+#kimTuyen{position:fixed;inset:0;z-index:60;pointer-events:none}
+/* lắc lư */
+@keyframes lac{0%,60%,100%{rotate:0deg}10%{rotate:-16deg}20%{rotate:14deg}30%{rotate:-10deg}40%{rotate:7deg}50%{rotate:-3deg}}
+@keyframes treo{0%,100%{rotate:-4deg}50%{rotate:4deg}}
+@keyframes nhip{0%,100%{scale:1}15%{scale:1.18}30%{scale:1}45%{scale:1.12}60%{scale:1}}
+@keyframes rung{0%,78%,100%{rotate:0deg}82%{rotate:-4deg}86%{rotate:4deg}90%{rotate:-3deg}94%{rotate:2deg}}
+@keyframes lacNhe{25%{rotate:-2deg;translate:-2px 0}50%{rotate:2deg;translate:2px 0}75%{rotate:-1deg}}
+@keyframes lacGio{0%,100%{rotate:0deg}20%{rotate:-12deg}40%{rotate:10deg}60%{rotate:-6deg}80%{rotate:3deg}}
+@keyframes noi{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.lac{display:inline-block;transform-origin:50% 10%;animation:lac 3s ease-in-out infinite}
+.badge{transform-origin:0 0;animation:treo 3s ease-in-out infinite}
+.san-pham:nth-child(even) .badge{animation-delay:-1.5s}
+.heart:not(.thich){animation:nhip 2.6s ease-in-out infinite}
+.san-pham:hover h3{animation:lacNhe .6s ease}
+.btn-mua,.btn-dat-hang{animation:rung 3.6s ease-in-out infinite}
+.btn-mua:hover,.btn-dat-hang:hover{animation:none}
+.menu a.lac-gio{animation:lacGio .7s ease;transform-origin:50% 0}
+.slide-kicker{animation-name:noi;animation-duration:3.4s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+.slide.active .slide-kicker{animation:vaoLen .8s var(--ease) .25s forwards,noi 3.4s ease-in-out 1.2s infinite}
+@media(prefers-reduced-motion:reduce){#kimTuyen{display:none}}
+</style>
+<style id="toi-uu">
+/* nền: bỏ blur nặng, dùng gradient */
+body::before,body::after{filter:none;will-change:transform}
+body::before{background:radial-gradient(circle,rgba(180,125,235,.24),transparent 70%)}
+body::after{background:radial-gradient(circle,rgba(241,151,211,.22),transparent 70%)}
+/* header: không animate nền, không đổi layout khi cuộn */
+header{position:sticky;top:-36px;animation:none;background:linear-gradient(110deg,#3a1d4a,#5b3470,#7a4a9c,#4f2d61)}
+header.cuon .promo,.promo{max-height:36px;opacity:1;transition:none}
+header.cuon .search-row,.search-row{max-height:80px;padding-bottom:18px;opacity:1;overflow:visible;transition:none}
+.promo div{will-change:transform}
+@media(max-width:700px){header{position:relative;top:0}}
+/* bỏ backdrop-filter chạy cùng animation */
+.slide-kicker,.carousel-arrow,.heart{backdrop-filter:none;-webkit-backdrop-filter:none}
+.heart{background:rgba(255,255,255,.94)}
+.carousel-arrow{background:rgba(20,12,27,.5)}
+.slide-kicker{background:rgba(255,255,255,.18)}
+/* carousel + thẻ */
+.carousel-track,.slide-bg{will-change:transform}
+.san-pham:hover{transition:transform .12s ease-out,box-shadow .3s,border-color .3s;will-change:transform}
+/* thanh tiến độ dùng transform thay vì width */
+#tienDo{width:100%;transform:scaleX(0);transform-origin:left;will-change:transform}
+
+/* banner: hiện nhanh, không chờ lâu */
+.slide{background:linear-gradient(120deg,#3a1d4a,#6b3f86 55%,#9a61c7)}
+.slide-bg{opacity:0;transition:opacity .35s ease}
+.slide-bg.da-tai{opacity:1}
+.carousel-track{transition:transform .8s cubic-bezier(.77,0,.18,1);will-change:transform}
+.slide.active .slide-bg{transform:none}
+.slide-bg{transition:opacity .35s ease}
+.slide.active .slide-content>*{animation-duration:.4s}
+.slide.active .slide-kicker{animation:vaoLen .4s var(--ease) .03s forwards,noi 3.4s ease-in-out 1s infinite}
+.slide.active h2{animation-delay:.08s}
+.slide.active p{animation-delay:.14s}
+.slide.active .slide-btn{animation-delay:.2s}
+.slide-btn{animation:none}
+/* chữ + nút banner hiện NGAY, đi cùng slide */
+.slide .slide-content>*,
+.slide.active .slide-content>*,
+.slide.active .slide-kicker,
+.slide.active h2,.slide.active p,.slide.active .slide-btn{animation:none!important;opacity:1!important;translate:none!important}
+.slide-bg{will-change:auto}
+</style>
+</head>
+
+<body>
+
+<!-- Hạt lấp lánh -->
+<div class="star"></div>
+<div class="star"></div>
+<div class="star"></div>
+<div class="star"></div>
+
+<header>
+    <div class="promo"><div><span>✦ Purple Collection đã lên kệ</span><span>Giảm đến 20% cho các món hot</span><span>Mua sắm thả ga mỗi ngày</span><span>✦ Purple Collection đã lên kệ</span><span>Giảm đến 20% cho các món hot</span><span>Mua sắm thả ga mỗi ngày</span><span>✦ Purple Collection đã lên kệ</span><span>Giảm đến 20% cho các món hot</span><span>Mua sắm thả ga mỗi ngày</span><span>✦ Purple Collection đã lên kệ</span><span>Giảm đến 20% cho các món hot</span><span>Mua sắm thả ga mỗi ngày</span><span>✦ Purple Collection đã lên kệ</span><span>Giảm đến 20% cho các món hot</span><span>Mua sắm thả ga mỗi ngày</span><span>✦ Purple Collection đã lên kệ</span><span>Giảm đến 20% cho các món hot</span><span>Mua sắm thả ga mỗi ngày</span></div></div>
+    <div class="topbar">
+        <a href="banhang.html" class="logo">🛍️ Shop Thời Trang <span>✦ Purple Collection</span></a>
+        <ul class="menu">
+            <li><a href="banhang.html">Trang chủ</a></li>
+            <li><a href="#danhSach">Sản phẩm</a></li>
+            <li><a href="#gioHang" onclick="moGioHang(event)">🛒 Giỏ hàng (<span id="soGio">0</span>)</a></li>
+            <li><a href="login.html">Đăng xuất</a></li>
+        </ul>
+    </div>
+    <div class="search-row">
+        <div class="search-box">
+            <input type="text" placeholder="Tìm kiếm sản phẩm...">
+            <button>🔍</button>
+        </div>
+    </div>
+</header>
+
+<div class="banner">
+    <div class="carousel" id="bannerCarousel">
+        <div class="carousel-track" id="carouselTrack">
+
+            <article class="slide active">
+                <img class="slide-bg" src="https://i.pinimg.com/736x/60/a2/88/60a28850781fc5af8f0e73d6e8b0a043.jpg" alt="Bộ sưu tập thời trang">
+                <div class="slide-content">
+                    <span class="slide-kicker">Purple Collection · 01</span>
+                    <h2>Phong cách<br>không cần ồn ào.</h2>
+                    <p>Những thiết kế dễ phối, hiện đại và đủ khác biệt để tạo dấu ấn riêng.</p>
+                    <a href="#danhSach" class="slide-btn">Khám phá sản phẩm</a>
+                </div>
+            </article>
+
+            <article class="slide">
+                <img class="slide-bg" src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=1200&q=70" alt="Thời trang nữ">
+                <div class="slide-content">
+                    <span class="slide-kicker">New Arrivals · 02</span>
+                    <h2>Những món đồ<br>cho mùa mới.</h2>
+                    <p>Điểm qua các sản phẩm mới với bảng màu nhẹ, form dáng gọn và dễ sử dụng hằng ngày.</p>
+                    <a href="#danhSach" class="slide-btn">Xem hàng mới</a>
+                </div>
+            </article>
+
+            <article class="slide">
+                <img class="slide-bg" src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1200&q=70" alt="Cửa hàng thời trang">
+                <div class="slide-content">
+                    <span class="slide-kicker">Everyday Edit · 03</span>
+                    <h2>Từ đi học<br>đến đi chơi.</h2>
+                    <p>Một tủ đồ gọn gàng với những món cơ bản có thể phối thành nhiều kiểu khác nhau.</p>
+                    <a href="#danhSach" class="slide-btn">Xem bộ sưu tập</a>
+                </div>
+            </article>
+
+            <article class="slide">
+                <img class="slide-bg" src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=1200&q=70" alt="Phong cách cá nhân">
+                <div class="slide-content">
+                    <span class="slide-kicker">Your Style · 04</span>
+                    <h2>Mặc theo cách<br>của riêng bạn.</h2>
+                    <p>Thời trang không cần một công thức duy nhất. Chọn món bạn thích, phần còn lại để bạn quyết định.</p>
+                    <a href="#danhSach" class="slide-btn">Bắt đầu mua sắm</a>
+                </div>
+            </article>
+
+        </div>
+        <button class="carousel-arrow carousel-prev" type="button" aria-label="Ảnh trước">‹</button>
+        <button class="carousel-arrow carousel-next" type="button" aria-label="Ảnh tiếp">›</button>
+        <div class="carousel-dots" aria-label="Chuyển banner">
+            <button class="carousel-dot active" type="button" data-slide="0"></button>
+            <button class="carousel-dot" type="button" data-slide="1"></button>
+            <button class="carousel-dot" type="button" data-slide="2"></button>
+            <button class="carousel-dot" type="button" data-slide="3"></button>
+        </div>
+    </div>
+</div>
+<div class="title-wrap">
+<h2 class="title" id="danhSach">
+    ✦ Sản phẩm nổi bật ✦
+    <span>Khám phá những món đồ thời trang được yêu thích</span>
+</h2>
+</div>
+
+<div class="filter-bar">
+    <span>✨ Gợi ý hôm nay</span>
+    <button class="filter-btn active" data-filter="goi-y">Gợi ý hôm nay</button>
+    <button class="filter-btn" data-filter="moi-nhat">Mới nhất</button>
+    <button class="filter-btn" data-filter="ban-chay">Bán chạy</button>
+    <button class="filter-btn" data-filter="gia-thap">Giá thấp</button>
+    <button class="filter-btn" data-filter="gia-cao">Giá cao</button>
+</div>
+
+<div class="san-pham-container">
+
+    <div class="san-pham" onclick="hienThiChiTiet(0)">
+        <div class="product-image">
+            <span class="badge">-20%</span>
+            <span class="heart">♡</span>
+            <img src="https://placehold.co/400x400/c9a4f2/fff?text=Ao" alt="Áo thun nam basic">
+        </div>
+        <h3>Áo thun nam basic</h3>
+        <p class="rating">⭐ 4.9</p>
+        <p class="gia">150,000đ</p>
+        <p class="sold">1k+ đã bán</p>
+    </div>
+
+    <div class="san-pham" onclick="hienThiChiTiet(1)">
+        <div class="product-image">
+            <span class="badge">HOT</span>
+            <span class="heart">♡</span>
+            <img src="https://placehold.co/400x400/d6b3f0/fff?text=Quan" alt="Quần jean ống suông">
+        </div>
+        <h3>Quần jean ống suông</h3>
+        <p class="rating">⭐ 4.8</p>
+        <p class="gia">350,000đ</p>
+        <p class="sold">2k+ đã bán</p>
+    </div>
+
+
+    <div class="san-pham" onclick="hienThiChiTiet(2)">
+        <div class="product-image">
+            <span class="badge">-15%</span>
+            <span class="heart">♡</span>
+            <img src="https://placehold.co/400x400/e0b8f0/fff?text=Tui" alt="Túi xách nữ">
+        </div>
+        <h3>Túi xách nữ</h3>
+        <p class="rating">⭐ 4.9</p>
+        <p class="gia">280,000đ</p>
+        <p class="sold">3k+ đã bán</p>
+    </div>
+
+    <div class="san-pham" onclick="hienThiChiTiet(3)">
+        <div class="product-image">
+            <span class="badge">HOT</span>
+            <span class="heart">♡</span>
+            <img src="https://placehold.co/400x400/cbb0ee/fff?text=Phu+kien" alt="Set phụ kiện">
+        </div>
+        <h3>Set phụ kiện</h3>
+        <p class="rating">⭐ 4.8</p>
+        <p class="gia">90,000đ</p>
+        <p class="sold">2k+ đã bán</p>
+    </div>
+    <div class="san-pham" onclick="hienThiChiTiet(4)">
+        <div class="product-image">
+            
+            <span class="heart">♡</span>
+            <img src="https://placehold.co/400x400/d9b8ef/fff?text=So+mi" alt="Áo sơ mi nữ">
+        </div>
+        <h3>Áo sơ mi nữ</h3>
+        <p class="rating">⭐ 4.8</p>
+        <p class="gia">245,000đ</p>
+        <p class="sold">700+ đã bán</p>
+    </div>
+
+    <div class="san-pham" onclick="hienThiChiTiet(5)">
+        <div class="product-image">
+            <span class="badge">HOT</span>
+            <span class="heart">♡</span>
+            <img src="https://placehold.co/400x400/c8b0e7/fff?text=Chan+vay" alt="Chân váy chữ A">
+        </div>
+        <h3>Chân váy chữ A</h3>
+        <p class="rating">⭐ 4.9</p>
+        <p class="gia">210,000đ</p>
+        <p class="sold">1k+ đã bán</p>
+    </div>
+
+    <div class="san-pham" onclick="hienThiChiTiet(6)">
+        <div class="product-image">
+            <span class="badge">Yêu thích</span>
+            <span class="heart">♡</span>
+            <img src="https://placehold.co/400x400/e5bde7/fff?text=Vay" alt="Váy hoa pastel">
+        </div>
+        <h3>Váy hoa pastel</h3>
+        <p class="rating">⭐ 5.0</p>
+        <p class="gia">390,000đ</p>
+        <p class="sold">600+ đã bán</p>
+    </div>
+
+
+    <div class="san-pham" onclick="hienThiChiTiet(7)">
+        <div class="product-image">
+            <span class="badge">-10%</span>
+            <span class="heart">♡</span>
+            <img src="https://placehold.co/400x400/d6b3f0/fff?text=Dep" alt="Dép quai ngang">
+        </div>
+        <h3>Dép quai ngang</h3>
+        <p class="rating">⭐ 4.8</p>
+        <p class="gia">135,000đ</p>
+        <p class="sold">4k+ đã bán</p>
+    </div>
+
+    <div class="san-pham" onclick="hienThiChiTiet(8)">
+        <div class="product-image">
+            <span class="badge">Yêu thích</span>
+            <span class="heart">♡</span>
+            <img src="https://placehold.co/400x400/b8a1e8/fff?text=Balo" alt="Balo mini">
+        </div>
+        <h3>Balo mini</h3>
+        <p class="rating">⭐ 4.9</p>
+        <p class="gia">295,000đ</p>
+        <p class="sold">1k+ đã bán</p>
+    </div>
+
+    <div class="san-pham" onclick="hienThiChiTiet(9)">
+        <div class="product-image">
+            <span class="badge">HOT</span>
+            <span class="heart">♡</span>
+            <img src="https://placehold.co/400x400/cbb0ee/fff?text=Kinh" alt="Kính thời trang">
+        </div>
+        <h3>Kính thời trang</h3>
+        <p class="rating">⭐ 4.7</p>
+        <p class="gia">110,000đ</p>
+        <p class="sold">3k+ đã bán</p>
+    </div>
+
+    <div class="san-pham" onclick="hienThiChiTiet(10)">
+        <div class="product-image">
+            <span class="badge">-5%</span>
+            <span class="heart">♡</span>
+            <img src="https://placehold.co/400x400/c4a5ed/fff?text=Tat" alt="Tất cổ cao">
+        </div>
+        <h3>Tất cổ cao</h3>
+        <p class="rating">⭐ 4.9</p>
+        <p class="gia">45,000đ</p>
+        <p class="sold">5k+ đã bán</p>
+    </div>
+
+    <div class="san-pham" onclick="hienThiChiTiet(11)">
+        <div class="product-image">
+            <span class="badge">Yêu thích</span>
+            <span class="heart">♡</span>
+            <img src="https://placehold.co/400x400/d9b8ef/fff?text=Kep+toc" alt="Kẹp tóc nơ">
+        </div>
+        <h3>Kẹp tóc nơ</h3>
+        <p class="rating">⭐ 5.0</p>
+        <p class="gia">35,000đ</p>
+        <p class="sold">2k+ đã bán</p>
+    </div>
+</div>
+
+<!-- CHI TIẾT SẢN PHẨM -->
+
+<div id="chiTietSanPham">
+    <div class="detail-content">
+        <img id="ctAnh" src="" alt="Sản phẩm">
+        <div class="detail-info">
+            <h2 id="ctTen"></h2>
+            <p class="mota" id="ctMoTa"></p>
+            <p class="giaChiTiet" id="ctGia"></p>
+            <div class="quantity-row">
+                <label for="soLuong">Số lượng:</label>
+                <input type="number" id="soLuong" value="1" min="1">
+            </div>
+            <div class="cart-actions">
+        <button class="btn-gio" onclick="themVaoGio()">🛒 Thêm vào giỏ</button>
+        <button class="btn-mua" onclick="muaNgay()">⚡ Mua ngay</button>
+    </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- GIỎ HÀNG -->
+<section id="gioHang">
+    <h2>🛒 Giỏ hàng của bạn</h2>
+    <div id="danhSachGio"></div>
+    <div class="gio-tong">
+        <span>Tổng cộng:</span>
+        <span id="tongTien">0đ</span>
+    </div>
+    <button class="btn-dat-hang" onclick="datHang()">📦 Đặt hàng tất cả</button>
+</section>
+
+<footer>
+    ✦ © 2026 Shop Thời Trang ✦
+    <br>
+    <span>Tuong Vy/Vanz Wije</span>
+</footer>
+
+<script>
+
+const danhSachSanPham = [
+
+    {
+        ten: "Áo thun nam basic",
+        gia: 150000,
+        moTa: "Áo thun nam basic thời trang, thiết kế hiện đại, dễ phối đồ và phù hợp đi học hoặc đi chơi.",
+        anh: "https://placehold.co/250x250/c9a4f2/fff?text=Ao"
+    },
+
+    {
+        ten: "Quần jean ống suông",
+        gia: 350000,
+        moTa: "Quần jean ống suông thời trang, thiết kế hiện đại, dễ phối đồ và phù hợp đi học hoặc đi chơi.",
+        anh: "https://placehold.co/250x250/d6b3f0/fff?text=Quan"
+    },
+
+    {
+        ten: "Túi xách nữ",
+        gia: 280000,
+        moTa: "Túi xách nữ thời trang, thiết kế hiện đại, dễ phối đồ và phù hợp đi học hoặc đi chơi.",
+        anh: "https://placehold.co/250x250/e0b8f0/fff?text=Tui"
+    },
+
+    {
+        ten: "Set phụ kiện",
+        gia: 90000,
+        moTa: "Set phụ kiện thời trang, thiết kế hiện đại, dễ phối đồ và phù hợp đi học hoặc đi chơi.",
+        anh: "https://placehold.co/250x250/cbb0ee/fff?text=Phu+kien"
+    },
+
+    {
+        ten: "Áo sơ mi nữ",
+        gia: 245000,
+        moTa: "Áo sơ mi nữ thời trang, thiết kế hiện đại, dễ phối đồ và phù hợp đi học hoặc đi chơi.",
+        anh: "https://placehold.co/250x250/d9b8ef/fff?text=So+mi"
+    },
+
+    {
+        ten: "Chân váy chữ A",
+        gia: 210000,
+        moTa: "Chân váy chữ A thời trang, thiết kế hiện đại, dễ phối đồ và phù hợp đi học hoặc đi chơi.",
+        anh: "https://placehold.co/250x250/c8b0e7/fff?text=Chan+vay"
+    },
+
+    {
+        ten: "Váy hoa pastel",
+        gia: 390000,
+        moTa: "Váy hoa pastel thời trang, thiết kế hiện đại, dễ phối đồ và phù hợp đi học hoặc đi chơi.",
+        anh: "https://placehold.co/250x250/e5bde7/fff?text=Vay"
+    },
+
+    {
+        ten: "Dép quai ngang",
+        gia: 135000,
+        moTa: "Dép quai ngang thời trang, thiết kế hiện đại, dễ phối đồ và phù hợp đi học hoặc đi chơi.",
+        anh: "https://placehold.co/250x250/d6b3f0/fff?text=Dep"
+    },
+
+    {
+        ten: "Balo mini",
+        gia: 295000,
+        moTa: "Balo mini thời trang, thiết kế hiện đại, dễ phối đồ và phù hợp đi học hoặc đi chơi.",
+        anh: "https://placehold.co/250x250/b8a1e8/fff?text=Balo"
+    },
+
+    {
+        ten: "Kính thời trang",
+        gia: 110000,
+        moTa: "Kính thời trang thời trang, thiết kế hiện đại, dễ phối đồ và phù hợp đi học hoặc đi chơi.",
+        anh: "https://placehold.co/250x250/cbb0ee/fff?text=Kinh"
+    },
+
+    {
+        ten: "Tất cổ cao",
+        gia: 45000,
+        moTa: "Tất cổ cao thời trang, thiết kế hiện đại, dễ phối đồ và phù hợp đi học hoặc đi chơi.",
+        anh: "https://placehold.co/250x250/c4a5ed/fff?text=Tat"
+    },
+
+    {
+        ten: "Kẹp tóc nơ",
+        gia: 35000,
+        moTa: "Kẹp tóc nơ thời trang, thiết kế hiện đại, dễ phối đồ và phù hợp đi học hoặc đi chơi.",
+        anh: "https://placehold.co/250x250/d9b8ef/fff?text=Kep+toc"
+    },
+
+];
+
+let sanPhamDangChon = null;
+let gioHang = JSON.parse(localStorage.getItem("gioHang")) || [];
+
+/* HIỂN THỊ CHI TIẾT */
+function hienThiChiTiet(index) {
+    if (!danhSachSanPham[index]) return;
+
+    sanPhamDangChon = danhSachSanPham[index];
+
+    document.getElementById("ctAnh").src = sanPhamDangChon.anh;
+    document.getElementById("ctTen").innerText = sanPhamDangChon.ten;
+    document.getElementById("ctMoTa").innerText = sanPhamDangChon.moTa;
+    document.getElementById("ctGia").innerText =
+        sanPhamDangChon.gia.toLocaleString("vi-VN") + "đ";
+
+    document.getElementById("soLuong").value = 1;
+
+    const chiTiet = document.getElementById("chiTietSanPham");
+    chiTiet.style.display = "block";
+
+    chiTiet.style.animation = "none";
+    setTimeout(() => {
+        chiTiet.style.animation = "chiTietHien .5s ease";
+    }, 10);
+
+    chiTiet.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+
+/* THÊM VÀO GIỎ */
+function themVaoGio() {
+    if (!sanPhamDangChon) return;
+
+    const input = document.getElementById("soLuong");
+    let soLuong = parseInt(input.value) || 1;
+    if (soLuong < 1) soLuong = 1;
+
+    const tonTai = gioHang.find(item => item.ten === sanPhamDangChon.ten);
+
+    if (tonTai) {
+        tonTai.soLuong += soLuong;
+    } else {
+        gioHang.push({
+            ten: sanPhamDangChon.ten,
+            gia: sanPhamDangChon.gia,
+            anh: sanPhamDangChon.anh,
+            soLuong: soLuong
+        });
+    }
+
+    luuGioHang();
+    hienThiGioHang();
+
+    alert("🛒 Đã thêm " + soLuong + " sản phẩm vào giỏ hàng!");
+}
+
+/* MUA NGAY */
+function muaNgay() {
+    themVaoGio();
+    setTimeout(() => {
+        datHang();
+    }, 50);
+}
+
+/* LƯU GIỎ */
+function luuGioHang() {
+    localStorage.setItem("gioHang", JSON.stringify(gioHang));
+    capNhatSoGio();
+}
+
+/* CẬP NHẬT SỐ LƯỢNG TRÊN MENU */
+function capNhatSoGio() {
+    const soGio = document.getElementById("soGio");
+    if (!soGio) return;
+
+    const tongSoLuong = gioHang.reduce(
+        (tong, item) => tong + item.soLuong, 0
+    );
+
+    soGio.innerText = tongSoLuong;
+}
+
+/* HIỂN THỊ GIỎ */
+function hienThiGioHang() {
+    const khung = document.getElementById("danhSachGio");
+    const tongTien = document.getElementById("tongTien");
+
+    if (!khung || !tongTien) return;
+
+    if (gioHang.length === 0) {
+        khung.innerHTML = '<div class="gio-trong">🛍️ Giỏ hàng đang trống.</div>';
+        tongTien.innerText = "0đ";
+        capNhatSoGio();
+        return;
+    }
+
+    let tong = 0;
+
+    khung.innerHTML = gioHang.map((item, index) => {
+        const thanhTien = item.gia * item.soLuong;
+        tong += thanhTien;
+
+        return `
+            <div class="gio-item">
+                <img src="${item.anh}" alt="${item.ten}">
+                <div>
+                    <div class="gio-ten">${item.ten}</div>
+                    <div class="gio-gia">
+                        ${item.gia.toLocaleString("vi-VN")}đ
+                    </div>
+                    <div class="gio-controls">
+                        <button onclick="doiSoLuong(${index}, -1)">−</button>
+                        <input
+                            type="number"
+                            min="1"
+                            value="${item.soLuong}"
+                            onchange="nhapSoLuong(${index}, this.value)"
+                        >
+                        <button onclick="doiSoLuong(${index}, 1)">+</button>
+                        <button class="gio-xoa" onclick="xoaKhoiGio(${index})">🗑️</button>
+                    </div>
+                </div>
+                <strong>
+                    ${thanhTien.toLocaleString("vi-VN")}đ
+                </strong>
+            </div>
+        `;
+    }).join("");
+
+    tongTien.innerText = tong.toLocaleString("vi-VN") + "đ";
+    capNhatSoGio();
+}
+
+/* TĂNG / GIẢM SỐ LƯỢNG */
+function doiSoLuong(index, thayDoi) {
+    if (!gioHang[index]) return;
+
+    gioHang[index].soLuong += thayDoi;
+
+    if (gioHang[index].soLuong <= 0) {
+        gioHang.splice(index, 1);
+    }
+
+    luuGioHang();
+    hienThiGioHang();
+}
+
+/* NHẬP SỐ LƯỢNG */
+function nhapSoLuong(index, giaTri) {
+    if (!gioHang[index]) return;
+
+    let soLuong = parseInt(giaTri) || 1;
+    if (soLuong < 1) soLuong = 1;
+
+    gioHang[index].soLuong = soLuong;
+
+    luuGioHang();
+    hienThiGioHang();
+}
+
+/* XÓA SẢN PHẨM */
+function xoaKhoiGio(index) {
+    if (!gioHang[index]) return;
+
+    gioHang.splice(index, 1);
+
+    luuGioHang();
+    hienThiGioHang();
+}
+
+/* CUỘN ĐẾN GIỎ */
+function moGioHang(event) {
+    if (event) event.preventDefault();
+
+    const gio = document.getElementById("gioHang");
+
+    if (gio) {
+        gio.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }
+}
+
+/* ĐẶT HÀNG NHIỀU MÓN */
+function datHang() {
+    if (gioHang.length === 0) {
+        alert("🛒 Giỏ hàng đang trống!");
+        return;
+    }
+
+    const donHang = {
+        danhSach: gioHang,
+        tongTien: gioHang.reduce(
+            (tong, item) => tong + item.gia * item.soLuong,
+            0
+        )
+    };
+
+    localStorage.setItem("donHang", JSON.stringify(donHang));
+
+    window.location.href = "thanhtoan.html";
+}
+
+
+/* ===== BANNER CAROUSEL ===== */
+function khoiTaoCarousel(){
+    const carousel = document.getElementById("bannerCarousel");
+    const track = document.getElementById("carouselTrack");
+    const slides = Array.from(document.querySelectorAll("#carouselTrack .slide"));
+    const dots = Array.from(document.querySelectorAll(".carousel-dot"));
+    const prev = document.querySelector(".carousel-prev");
+    const next = document.querySelector(".carousel-next");
+
+    if(!carousel || !track || slides.length !== 4) return;
+
+    let current = 0;
+    let timer = null;
+
+    function hienThiSlide(index){
+        current = (index + slides.length) % slides.length;
+
+        // Trượt toàn bộ track sang trái đúng 1 slide mỗi lần.
+        track.style.transform = `translate3d(-${current * 25}%, 0, 0)`;
+
+        slides.forEach((slide, i) => {
+            slide.classList.toggle("active", i === current);
+        });
+
+        dots.forEach((dot, i) => {
+            dot.classList.toggle("active", i === current);
+        });
+    }
+
+    function tuDongChay(){
+        clearInterval(timer);
+        timer = setInterval(() => {
+            hienThiSlide(current + 1);
+        }, 5000);
+    }
+
+    prev?.addEventListener("click", () => {
+        hienThiSlide(current - 1);
+        tuDongChay();
+    });
+
+    next?.addEventListener("click", () => {
+        hienThiSlide(current + 1);
+        tuDongChay();
+    });
+
+    dots.forEach(dot => {
+        dot.addEventListener("click", () => {
+            hienThiSlide(Number(dot.dataset.slide));
+            tuDongChay();
+        });
+    });
+
+    // Vuốt trên điện thoại.
+    let startX = 0;
+    carousel.addEventListener("touchstart", e => {
+        startX = e.touches[0].clientX;
+        clearInterval(timer);
+    }, {passive:true});
+
+    carousel.addEventListener("touchend", e => {
+        const diff = e.changedTouches[0].clientX - startX;
+        if(Math.abs(diff) > 45){
+            hienThiSlide(current + (diff < 0 ? 1 : -1));
+        }
+        tuDongChay();
+    }, {passive:true});
+
+    // Tạm dừng khi rê chuột vào banner.
+    carousel.addEventListener("mouseenter", () => clearInterval(timer));
+    carousel.addEventListener("mouseleave", tuDongChay);
+
+    hienThiSlide(0);
+    tuDongChay();
+}
+
+/* ===== BỘ LỌC SẢN PHẨM ===== */
+function layGiaTuCard(card) {
+    const giaText = card.querySelector(".gia")?.textContent || "";
+    const gia = parseInt(giaText.replace(/[^\d]/g, ""), 10);
+    return Number.isFinite(gia) ? gia : 0;
+}
+
+function laySoBan(card) {
+    const text = card.querySelector(".sold")?.textContent || "";
+    const match = text.match(/([\d.,]+)\s*([kK]?)/);
+
+    if (!match) return 0;
+
+    let so = parseFloat(match[1].replace(",", "."));
+
+    if (!Number.isFinite(so)) return 0;
+
+    if (match[2].toLowerCase() === "k") {
+        so *= 1000;
+    }
+
+    return so;
+}
+
+function apDungBoLoc(loai) {
+    const container = document.querySelector(".san-pham-container");
+    if (!container) return;
+
+    const cards = Array.from(
+        container.querySelectorAll(".san-pham")
+    );
+
+    const duLieu = cards.map((card, index) => ({
+        card,
+        gia: layGiaTuCard(card),
+        ban: laySoBan(card),
+        thuTuGoc: Number(card.dataset.thuTuGoc ?? index)
+    }));
+
+    if (loai === "gia-thap") {
+        // Giá thấp -> cao
+        duLieu.sort((a, b) => a.gia - b.gia);
+    } else if (loai === "gia-cao") {
+        // Giá cao -> thấp
+        duLieu.sort((a, b) => b.gia - a.gia);
+    } else if (loai === "ban-chay") {
+        // Bán chạy -> ít bán
+        duLieu.sort((a, b) => b.ban - a.ban);
+    } else if (loai === "moi-nhat") {
+        // Sản phẩm hiện có không có ngày đăng, nên giữ thứ tự hiện tại.
+        duLieu.sort((a, b) => a.thuTuGoc - b.thuTuGoc);
+    } else {
+        // Gợi ý hôm nay -> thứ tự mặc định
+        duLieu.sort((a, b) => a.thuTuGoc - b.thuTuGoc);
+    }
+
+    duLieu.forEach(item => {
+        container.appendChild(item.card);
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.toggle(
+            "active",
+            btn.dataset.filter === loai
+        );
+    });
+}
+
+function khoiTaoBoLoc() {
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.addEventListener("click", function() {
+            apDungBoLoc(this.dataset.filter);
+        });
+    });
+}
+
+/* KHỞI TẠO */
+document.addEventListener("DOMContentLoaded", () => {
+    hienThiGioHang();
+    capNhatSoGio();
+    khoiTaoBoLoc();
+    khoiTaoCarousel();
+
+    const container = document.querySelector(".san-pham-container");
+    if (container) {
+        Array.from(container.children).forEach((card, index) => {
+            card.dataset.thuTuGoc = index;
+        });
+    }
+
+    apDungBoLoc("goi-y");
+});
+
+</script>
+
+
+<script>
+/* ===== NÂNG CẤP GIAO DIỆN & HIỆU ỨNG ===== */
+(function(){
+const R = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $ = (s,c=document)=>c.querySelector(s);
+const $$ = (s,c=document)=>Array.from(c.querySelectorAll(s));
+document.documentElement.classList.add("js");
+
+/* thanh tiến độ + header + nút lên đầu */
+const bar = document.createElement("div"); bar.id = "tienDo"; document.body.appendChild(bar);
+const len = document.createElement("button");
+len.id="lenDau"; len.type="button"; len.textContent="↑"; len.setAttribute("aria-label","Lên đầu trang");
+len.onclick = ()=>scrollTo({top:0,behavior:"smooth"});
+document.body.appendChild(len);
+const head = $("header");
+let tkS=0, cuonDa=false, lenDa=false;
+function onScroll(){
+    if(tkS) return;
+    tkS = requestAnimationFrame(()=>{
+        tkS = 0;
+        const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+        bar.style.transform = "scaleX(" + (h>0 ? Math.min(1,y/h) : 0) + ")";
+        const c = y>80 ? true : (y<20 ? false : cuonDa);
+        if(c!==cuonDa){ cuonDa=c; head.classList.toggle("cuon",c); }
+        const l = y>500;
+        if(l!==lenDa){ lenDa=l; len.classList.toggle("hien",l); }
+    });
+}
+addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+/* toast thay cho alert */
+function toast(msg){
+    let box = $("#toasts");
+    if(!box){ box = document.createElement("div"); box.id="toasts"; document.body.appendChild(box); }
+    const t = document.createElement("div"); t.className="toast"; t.textContent=msg; box.appendChild(t);
+    setTimeout(()=>{ t.classList.add("di"); setTimeout(()=>t.remove(),350); }, 2600);
+}
+window.alert = toast;
+
+/* hiện dần khi cuộn */
+const io = new IntersectionObserver(es=>{
+    es.filter(e=>e.isIntersecting).forEach((e,i)=>{
+        if(e.target.classList.contains("san-pham")) e.target.style.setProperty("--d",(i%4)*80+"ms");
+        e.target.classList.add("in"); io.unobserve(e.target);
+    });
+},{threshold:.12});
+$$(".title-wrap,.filter-bar,#gioHang,footer").forEach(el=>{ el.classList.add("reveal"); io.observe(el); });
+$$(".san-pham").forEach(c=>io.observe(c));
+
+function replay(){
+    const cs = $$(".san-pham").filter(c=>!c.classList.contains("an"));
+    cs.forEach(c=>c.classList.remove("in"));
+    void document.body.offsetWidth;
+    cs.forEach((c,i)=>{ c.style.setProperty("--d",(i%4)*70+"ms"); c.classList.add("in"); });
+}
+$$(".filter-btn").forEach(b=>b.addEventListener("click",()=>setTimeout(replay,0)));
+
+/* nghiêng 3D + ánh sáng theo chuột, tim yêu thích */
+const grid = $(".san-pham-container");
+if(!R && matchMedia("(hover:hover)").matches){
+    let tkT=0, ev=null;
+    grid.addEventListener("pointermove",e=>{
+        ev = e; if(tkT) return;
+        tkT = requestAnimationFrame(()=>{
+            tkT = 0;
+            const c = ev.target.closest && ev.target.closest(".san-pham"); if(!c) return;
+            const r = c.getBoundingClientRect(), x=(ev.clientX-r.left)/r.width, y=(ev.clientY-r.top)/r.height;
+            c.style.setProperty("--ry",((x-.5)*8).toFixed(1)+"deg");
+            c.style.setProperty("--rx",((.5-y)*8).toFixed(1)+"deg");
+            c.style.setProperty("--mx",(x*100).toFixed(0)+"%"); c.style.setProperty("--my",(y*100).toFixed(0)+"%");
+        });
+    },{passive:true});
+    grid.addEventListener("pointerout",e=>{
+        const c = e.target.closest(".san-pham");
+        if(c && !c.contains(e.relatedTarget)){ c.style.setProperty("--rx","0deg"); c.style.setProperty("--ry","0deg"); }
+    });
+}
+grid.addEventListener("click",e=>{
+    const h = e.target.closest(".heart"); if(!h) return;
+    e.stopPropagation();
+    const on = h.classList.toggle("thich");
+    h.textContent = on ? "♥" : "♡";
+    if(on) toast("💜 Đã thêm vào yêu thích");
+},true);
+
+/* tìm kiếm trực tiếp */
+const inp = $(".search-box input"), btn = $(".search-box button");
+const bo = s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
+const none = document.createElement("p"); none.id="khongThay"; none.hidden=true;
+none.textContent="Không tìm thấy sản phẩm phù hợp. Thử từ khóa khác.";
+grid.after(none);
+function loc(){
+    const k = bo(inp.value.trim()); let n=0;
+    $$(".san-pham").forEach(c=>{ const ok = bo($("h3",c).textContent).includes(k); c.classList.toggle("an",!ok); if(ok) n++; });
+    none.hidden = n>0; replay();
+}
+let tmS; inp.addEventListener("input",()=>{ clearTimeout(tmS); tmS=setTimeout(loc,140); });
+inp.addEventListener("keydown",e=>{ if(e.key==="Enter") btn.click(); });
+btn.addEventListener("click",()=>{ loc(); $("#danhSach").scrollIntoView({behavior:"smooth"}); });
+
+/* ripple khi bấm nút */
+document.addEventListener("pointerdown",e=>{
+    const b = e.target.closest(".btn-gio,.btn-mua,.btn-dat-hang,.slide-btn,.filter-bar button,.search-box button");
+    if(!b || R) return;
+    const r = b.getBoundingClientRect(), d = Math.max(r.width,r.height), s = document.createElement("span");
+    s.className="song";
+    s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;
+    b.appendChild(s); setTimeout(()=>s.remove(),650);
+});
+
+/* ảnh bay vào giỏ khi thêm sản phẩm */
+const gocThem = window.themVaoGio;
+window.themVaoGio = function(){
+    const img = $("#ctAnh"), cart = $(".menu a[href='#gioHang']");
+    if(!R && sanPhamDangChon && img && cart){
+        const a = img.getBoundingClientRect(), b = cart.getBoundingClientRect();
+        const f = img.cloneNode(); f.removeAttribute("id"); f.className="bay";
+        Object.assign(f.style,{left:a.left+"px",top:a.top+"px",width:a.width+"px",height:a.height+"px"});
+        document.body.appendChild(f);
+        f.animate([
+            {transform:"none",opacity:1},
+            {transform:`translate(${b.left+b.width/2-a.left-a.width/2}px,${b.top+b.height/2-a.top-a.height/2}px) scale(.08)`,opacity:.4}
+        ],{duration:800,easing:"cubic-bezier(.6,-.2,.7,1)"}).onfinish = ()=>f.remove();
+    }
+    return gocThem.apply(this,arguments);
+};
+
+/* huy hiệu giỏ nảy lên khi số lượng đổi */
+const gocSo = window.capNhatSoGio; let truoc = null;
+window.capNhatSoGio = function(){
+    gocSo.apply(this,arguments);
+    const el = $("#soGio"); if(!el) return;
+    if(truoc!==null && truoc!==el.textContent){ el.classList.remove("nay"); void el.offsetWidth; el.classList.add("nay"); }
+    truoc = el.textContent;
+};
+
+/* tổng tiền chạy số */
+const gocHT = window.hienThiGioHang; let tongCu = 0;
+window.hienThiGioHang = function(){
+    gocHT.apply(this,arguments);
+    const el = $("#tongTien"); if(!el) return;
+    const den = parseInt(el.textContent.replace(/\D/g,""))||0;
+    if(R || den===tongCu){ tongCu = den; return; }
+    const tu = tongCu, t0 = performance.now(); tongCu = den;
+    (function f(t){
+        const k = Math.min(1,(t-t0)/600), e = 1-Math.pow(1-k,3);
+        el.textContent = Math.round(tu+(den-tu)*e).toLocaleString("vi-VN")+"đ";
+        if(k<1) requestAnimationFrame(f);
+    })(t0);
+};
+})();
+</script>
+<script>
+/* ===== KIM TUYẾN + LẮC LƯ ===== */
+(function(){
+const R = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* biểu tượng logo lắc lư */
+const logo = document.querySelector(".logo");
+if(logo) logo.innerHTML = logo.innerHTML.replace("🛍️",'<span class="lac">🛍️</span>');
+
+/* giỏ hàng lắc khi số lượng đổi */
+const soGio = document.getElementById("soGio"), gio = document.querySelector(".menu a[href='#gioHang']");
+if(soGio && gio && !R) new MutationObserver(()=>{
+    gio.classList.remove("lac-gio"); void gio.offsetWidth; gio.classList.add("lac-gio");
+}).observe(soGio,{childList:true,characterData:true,subtree:true});
+
+if(R) return;
+
+/* canvas kim tuyến (sprite vẽ sẵn, không shadowBlur mỗi khung) */
+const cv = document.createElement("canvas"); cv.id="kimTuyen"; document.body.appendChild(cv);
+const cx = cv.getContext("2d"), dpr = Math.min(devicePixelRatio||1,1.5);
+let W, H, rt;
+function size(){ W=innerWidth; H=innerHeight; cv.width=W*dpr; cv.height=H*dpr; }
+size(); addEventListener("resize",()=>{ clearTimeout(rt); rt=setTimeout(size,150); });
+
+const COL = ["#d9b2ef","#f19ad3","#b982d8","#ffd98e","#ffffff"];
+const rnd = (a,b)=>a+Math.random()*(b-a);
+const mau = ()=>COL[Math.random()*COL.length|0];
+const roi = [], no = [];
+
+const SP = 32, spr = {};
+COL.forEach(c=>{
+    [false,true].forEach(sao=>{
+        const o = document.createElement("canvas"); o.width=o.height=SP;
+        const g = o.getContext("2d");
+        g.translate(SP/2,SP/2); g.fillStyle=c; g.shadowColor=c; g.shadowBlur=5;
+        if(sao){
+            const k = SP*.3;
+            g.beginPath();
+            g.moveTo(0,-k); g.quadraticCurveTo(0,0,k,0); g.quadraticCurveTo(0,0,0,k);
+            g.quadraticCurveTo(0,0,-k,0); g.quadraticCurveTo(0,0,0,-k); g.fill();
+        }else{
+            g.fillRect(-SP*.1,-SP*.25,SP*.2,SP*.5);
+        }
+        spr[c+sao] = o;
+    });
+});
+
+function hat(){
+    return {x:rnd(0,W), y:rnd(-H,0), s:rnd(2,5), c:mau(), r:rnd(0,6.28), vr:rnd(-.08,.08),
+            vx:rnd(-.3,.3), vy:rnd(.5,1.4), ph:rnd(0,6.28), sao:Math.random()<.3};
+}
+for(let i=0;i<(innerWidth<700?16:34);i++){ const h=hat(); h.y=rnd(0,H); roi.push(h); }
+
+function bung(x,y,n,luc){
+    for(let i=0;i<n;i++){
+        const a = rnd(0,6.28), v = rnd(1,luc);
+        no.push({x,y,s:rnd(2,5),c:mau(),r:rnd(0,6.28),vr:rnd(-.3,.3),
+                 vx:Math.cos(a)*v, vy:Math.sin(a)*v-rnd(0,2), life:1, sao:Math.random()<.5});
+    }
+    if(no.length>140) no.splice(0,no.length-140);
+}
+
+function ve(p,alpha){
+    const D = p.s*(p.sao?6:5), sx = p.sao ? 1 : Math.abs(Math.cos(p.r*1.7))+.15;
+    const co = Math.cos(p.r), si = Math.sin(p.r);
+    cx.globalAlpha = alpha;
+    cx.setTransform(co*sx*dpr, si*sx*dpr, -si*dpr, co*dpr, p.x*dpr, p.y*dpr);
+    cx.drawImage(spr[p.c+p.sao], -D/2, -D/2, D, D);
+}
+
+let t = 0, truoc = performance.now();
+function khung(now){
+    requestAnimationFrame(khung);
+    const k = Math.min(2.5,(now-truoc)/16.7||1); truoc = now;
+    if(document.hidden) return;
+    t += .02*k;
+    cx.setTransform(1,0,0,1,0,0); cx.clearRect(0,0,cv.width,cv.height);
+    for(const p of roi){
+        p.y += p.vy*k; p.x += (p.vx + Math.sin(t+p.ph)*.5)*k; p.r += p.vr*k;
+        if(p.y > H+10){ p.y=-10; p.x=rnd(0,W); }
+        if(p.x > W+10) p.x=-10; else if(p.x < -10) p.x=W+10;
+        ve(p, .55+.45*Math.sin(t*3+p.ph));
+    }
+    for(let i=no.length-1;i>=0;i--){
+        const p = no[i];
+        p.x += p.vx*k; p.y += p.vy*k; p.vy += .14*k; p.vx *= Math.pow(.985,k); p.r += p.vr*k; p.life -= .014*k;
+        if(p.life<=0){ no.splice(i,1); continue; }
+        ve(p, p.life);
+    }
+}
+requestAnimationFrame(khung);
+
+/* nổ kim tuyến khi bấm tim / nút mua */
+document.addEventListener("click",e=>{
+    if(e.target.closest(".heart,.btn-gio,.btn-mua,.btn-dat-hang")) bung(e.clientX,e.clientY,22,6);
+},true);
+
+/* vệt kim tuyến theo con trỏ (thưa hơn) */
+if(matchMedia("(hover:hover)").matches){
+    let cuoi = 0;
+    addEventListener("pointermove",e=>{
+        const n = performance.now(); if(n-cuoi < 90) return; cuoi = n;
+        bung(e.clientX,e.clientY,1,1.6);
+    },{passive:true});
+}
+})();
+</script>
+<script>
+(function(){
+  document.querySelectorAll(".slide-bg").forEach(function(img,i){
+    img.loading="eager"; img.decoding="async";
+    if(i===0) img.fetchPriority="high";
+    function ok(){ img.classList.add("da-tai"); if(img.decode) img.decode().catch(function(){}); }
+    if(img.complete && img.naturalWidth) ok(); else { img.addEventListener("load",ok); img.addEventListener("error",ok); }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giỏ hàng · Maison d'Antiquités</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --black:#100f0d;--dark:#211e1a;--dark2:#29241e;--cream:#e7dfd0;
+  --muted:#9a9285;--gold:#a58a5b;--gold2:#d2b477;--line:rgba(165,138,91,.38);
+  --glow:rgba(165,138,91,.16)
+}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;background:
+  radial-gradient(circle at 12% 15%,rgba(165,138,91,.10),transparent 28%),
+  radial-gradient(circle at 88% 75%,rgba(120,83,48,.13),transparent 30%),
+  linear-gradient(135deg,#100f0d,#171512 45%,#0e0d0b);
+  background-size:140% 140%;
+  animation:bgMove 16s ease-in-out infinite alternate;
+  color:var(--cream);font:300 14px "Montserrat",sans-serif;overflow-x:hidden
+}
+body:before,body:after{
+  content:"";position:fixed;z-index:-1;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(210,180,119,.10),transparent 68%);
+  filter:blur(20px);pointer-events:none
+}
+body:before{top:-180px;left:-140px;animation:floatGlow 11s ease-in-out infinite}
+body:after{right:-170px;bottom:-190px;animation:floatGlow 14s ease-in-out infinite reverse}
+
+header{
+  position:sticky;top:0;z-index:20;height:80px;display:flex;align-items:center;
+  justify-content:space-between;padding:0 7%;border-bottom:1px solid var(--line);
+  background:rgba(16,15,13,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)
+}
+header:after{content:"";position:absolute;left:7%;right:7%;bottom:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.45}
+.logo{font:27px "Cormorant Garamond",serif;letter-spacing:3px;color:var(--cream);
+  text-decoration:none;transition:.4s}
+.logo:hover{letter-spacing:5px;text-shadow:0 0 22px rgba(210,180,119,.4)}
+.logo span{color:var(--gold);display:inline-block;animation:logoSpin 7s linear infinite}
+nav{display:flex;gap:30px}
+nav a{position:relative;color:var(--cream);text-decoration:none;font-size:11px;letter-spacing:2px;
+  text-transform:uppercase;opacity:.8;transition:.3s}
+nav a:after{content:"";position:absolute;left:0;bottom:-9px;width:0;height:1px;
+  background:var(--gold2);transition:.35s}
+nav a:hover{color:var(--gold2);opacity:1}
+nav a:hover:after{width:100%}
+
+main{position:relative;max-width:1150px;margin:0 auto;padding:70px 7% 100px}
+main:before{content:"✦";position:absolute;right:5%;top:45px;color:var(--gold);font-size:18px;
+  opacity:.45;animation:twinkle 2.8s ease-in-out infinite}
+h1{font:500 clamp(38px,5vw,58px)/1 "Cormorant Garamond",serif;letter-spacing:.5px;
+  text-shadow:0 0 28px rgba(231,223,208,.08);animation:fadeUp .7s both}
+.sub{margin-top:12px;color:var(--muted);font-size:13px;animation:fadeUp .7s .08s both}
+
+.wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:50px;margin-top:46px;align-items:start}
+.wrap>div:first-child{animation:fadeUp .75s .14s both}
+.box{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(41,36,30,.95),rgba(27,24,20,.96));
+  border:1px solid var(--line);padding:34px;box-shadow:0 22px 60px rgba(0,0,0,.24);
+  animation:fadeUp .75s .22s both}
+.box:before{content:"";position:absolute;inset:-1px;pointer-events:none;
+  background:linear-gradient(120deg,transparent 30%,rgba(210,180,119,.08),transparent 70%);
+  transform:translateX(-100%);animation:boxShimmer 7s ease-in-out infinite}
+.box:after{content:"";position:absolute;top:0;right:0;width:90px;height:90px;
+  background:radial-gradient(circle at top right,rgba(210,180,119,.12),transparent 70%);pointer-events:none}
+
+.row{
+  position:relative;display:grid;grid-template-columns:76px 1fr auto;gap:20px;align-items:center;
+  padding:20px 0;border-top:1px solid var(--line);transition:.4s ease
+}
+.row:before{content:"";position:absolute;left:-16px;right:-16px;top:7px;bottom:7px;
+  background:linear-gradient(90deg,rgba(165,138,91,.10),transparent 70%);border:1px solid transparent;
+  opacity:0;transform:translateX(-8px);transition:.4s;pointer-events:none}
+.row:hover{transform:translateX(8px)}
+.row:hover:before{opacity:1;border-color:rgba(165,138,91,.14);transform:translateX(0)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.ic{
+  position:relative;height:76px;display:grid;place-items:center;font:40px "Cormorant Garamond",serif;
+  color:var(--gold);background:radial-gradient(circle at 50% 40%,#463626,#1b1814 72%);
+  border:1px solid var(--line);box-shadow:inset 0 0 20px rgba(0,0,0,.35),0 7px 22px rgba(0,0,0,.22);
+  transition:.45s;overflow:hidden
+}
+.ic:after{content:"";position:absolute;width:90px;height:18px;left:-120px;top:0;
+  background:rgba(255,240,200,.16);transform:rotate(35deg);transition:.6s}
+.row:hover .ic{transform:scale(1.06) rotate(-2deg);border-color:var(--gold2);
+  box-shadow:inset 0 0 22px rgba(0,0,0,.35),0 0 25px rgba(165,138,91,.16)}
+.row:hover .ic:after{left:110px}
+.row h3{font:500 24px "Cormorant Garamond",serif;transition:.3s}
+.row:hover h3{color:var(--gold2)}
+.row small{color:#82786b;font-size:10px;letter-spacing:2px}
+.pr{margin-top:6px;color:var(--gold2);letter-spacing:1px;font-size:14px}
+.pr s{margin-left:10px;color:#82786b;font-size:12px}
+.rm{position:relative;background:none;border:0;color:#9a9285;font:11px "Montserrat",sans-serif;
+  letter-spacing:1px;cursor:pointer;text-decoration:none;padding:8px;transition:.3s}
+.rm:after{content:"";position:absolute;left:8px;right:8px;bottom:4px;height:1px;background:#9a9285;
+  transform:scaleX(.45);transform-origin:center;transition:.3s}
+.rm:hover{color:#d68a6c;transform:translateY(-2px)}
+.rm:hover:after{background:#d68a6c;transform:scaleX(1)}
+
+.box h2{position:relative;z-index:1;font:500 28px "Cormorant Garamond",serif;margin-bottom:20px}
+.sum{display:flex;justify-content:space-between;padding:8px 0;font-size:13px;color:#bdb5a8}
+.sum span:last-child{font-variant-numeric:tabular-nums}
+.sum.tot{margin-top:8px;padding-top:16px;border-top:1px solid var(--line);color:var(--cream);
+  font:500 24px "Cormorant Garamond",serif}
+.sum.tot span:last-child{color:var(--gold2);text-shadow:0 0 16px rgba(210,180,119,.18)}
+
+form{display:grid;gap:18px;margin-top:26px}
+label{display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold)}
+input,textarea,select{
+  display:block;width:100%;margin-top:8px;padding:11px 0;background:transparent;border:0;
+  border-bottom:1px solid rgba(231,223,208,.25);color:var(--cream);
+  font:300 14px "Montserrat",sans-serif;border-radius:0;color-scheme:dark;transition:.35s
+}
+input:hover,textarea:hover,select:hover{border-bottom-color:rgba(210,180,119,.55)}
+input:focus,textarea:focus,select:focus{outline:0;border-bottom-color:var(--gold2);
+  box-shadow:0 5px 15px -12px var(--gold2)}
+select option{background:var(--dark)}
+textarea{resize:vertical;min-height:60px}
+.err{min-height:18px;color:#d68a6c;font-size:12px}
+.btn{
+  position:relative;overflow:hidden;display:inline-block;width:100%;padding:15px 30px;
+  background:linear-gradient(100deg,#9b8051,#c4a66c,#9b8051);background-size:200% 100%;
+  color:var(--black);border:0;text-align:center;text-decoration:none;font:500 11px "Montserrat",sans-serif;
+  letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:.45s;
+  box-shadow:0 10px 25px rgba(0,0,0,.2)
+}
+.btn:before{content:"";position:absolute;top:-60%;left:-25%;width:20%;height:220%;
+  background:rgba(255,255,255,.28);transform:rotate(25deg);transition:.7s}
+.btn:hover{background-position:100% 0;transform:translateY(-3px);box-shadow:0 14px 32px rgba(0,0,0,.32),0 0 24px rgba(165,138,91,.12)}
+.btn:hover:before{left:115%}
+.btn:active{transform:translateY(0)}
+
+.empty,.done{position:relative;max-width:480px;margin:70px auto 0;text-align:center;padding:55px 35px;
+  border:1px solid var(--line);background:rgba(33,30,26,.55);backdrop-filter:blur(8px);
+  box-shadow:0 25px 70px rgba(0,0,0,.22);animation:fadeUp .7s both}
+.empty:before,.done:before{content:"✦";display:block;color:var(--gold);font-size:22px;margin-bottom:18px;
+  animation:twinkle 2s infinite}
+.empty p,.done p{color:#9a9285;line-height:1.9;margin:14px 0 26px}
+.done .tick{width:64px;height:64px;margin:0 auto 22px;border:1px solid var(--gold);border-radius:50%;
+  display:grid;place-items:center;color:var(--gold2);font-size:26px;box-shadow:0 0 28px rgba(165,138,91,.15);
+  animation:tickPop .7s both}
+.done h2{font:500 34px "Cormorant Garamond",serif}
+.done code{display:inline-block;margin-bottom:28px;padding:8px 18px;border:1px dashed var(--gold);
+  color:var(--gold2);letter-spacing:3px;background:rgba(165,138,91,.05)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+
+@keyframes bgMove{0%{background-position:0% 0%}100%{background-position:100% 100%}}
+@keyframes floatGlow{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(35px,25px) scale(1.12)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:.85;transform:scale(1.15)}}
+@keyframes logoSpin{0%,90%,100%{transform:rotate(0)}94%{transform:rotate(180deg)}}
+@keyframes boxShimmer{0%,55%,100%{transform:translateX(-100%)}75%{transform:translateX(100%)}}
+@keyframes tickPop{0%{opacity:0;transform:scale(.6) rotate(-20deg)}70%{transform:scale(1.08) rotate(3deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+
+@media(max-width:800px){
+  .wrap{grid-template-columns:1fr;gap:30px}
+  nav{gap:16px}header{padding:0 5%}
+  main{padding-top:50px}
+  .row{grid-template-columns:60px 1fr}.row .rm{grid-column:2}
+  .ic{height:60px}
+}
+@media(max-width:520px){
+  header{height:72px}.logo{font-size:23px}
+  nav a{font-size:9px;letter-spacing:1px}.wrap{margin-top:35px}
+  .box{padding:25px 20px}.empty,.done{padding:40px 22px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+  scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+
+/* ===== FX CHUNG: hạt phim · viền tối · màn chuyển trang · con trỏ · góc trang trí ===== */
+@keyframes fxspin{to{transform:rotate(360deg)}}
+.fx-grain{position:fixed;inset:-60%;z-index:9000;pointer-events:none;opacity:.10;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27200%27%20height%3D%27200%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.8%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27/%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.95%20%200%200%200%200%20.88%20%200%200%200%200%20.72%20%200%200%200%20.9%20-.25%27/%3E%3C/filter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23n%29%27/%3E%3C/svg%3E");animation:fxgrain 1s steps(5) infinite}
+@keyframes fxgrain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-2%,-3%)}80%{transform:translate(5%,4%)}100%{transform:translate(0,0)}}
+.fx-vig{position:fixed;inset:0;z-index:8999;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 52%,rgba(0,0,0,.5) 100%)}
+
+.fx-cur{position:fixed;inset:0;z-index:9800;pointer-events:none;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.fx-cur i{display:block;background:#0d0c0a;animation-duration:.9s;animation-timing-function:cubic-bezier(.75,0,.2,1);animation-fill-mode:both;animation-delay:.15s}
+.fx-cur i:first-child{border-right:1px solid var(--gold);animation-name:fxL}
+.fx-cur i:last-child{border-left:1px solid var(--gold);animation-name:fxR}
+.fx-cur::after{content:"Ø";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:400 84px "Cormorant Garamond",serif;color:var(--gold);animation:fxG .7s .1s both}
+@keyframes fxL{to{transform:translateX(-101%)}}
+@keyframes fxR{to{transform:translateX(101%)}}
+@keyframes fxG{to{opacity:0;transform:translate(-50%,-50%) scale(1.5)}}
+.fx-cur.shut{pointer-events:auto}
+.fx-cur.shut i{animation-duration:.6s;animation-delay:0s}
+.fx-cur.shut i:first-child{animation-name:fxLs}
+.fx-cur.shut i:last-child{animation-name:fxRs}
+.fx-cur.shut::after{animation:fxGs .5s .15s both}
+@keyframes fxLs{from{transform:translateX(-101%)}to{transform:none}}
+@keyframes fxRs{from{transform:translateX(101%)}to{transform:none}}
+@keyframes fxGs{from{opacity:0;transform:translate(-50%,-50%) scale(.7)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+
+.fx-ring,.fx-dot{position:fixed;left:0;top:0;pointer-events:none;z-index:9500;opacity:0}
+.fx-ring{width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font:italic 400 16px "Cormorant Garamond",serif;color:var(--cream);transition:width .35s,height .35s,margin .35s,background .35s,opacity .3s}
+.fx-ring::after{content:attr(data-t)}
+.fx-ring.big{width:60px;height:60px;margin:-30px 0 0 -30px;background:rgba(165,138,91,.14)}
+.fx-ring.lbl{width:82px;height:82px;margin:-41px 0 0 -41px;background:rgba(23,21,18,.6)}
+.fx-dot{width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:var(--gold);transition:opacity .3s}
+
+.fx-c{--o:8px;position:absolute!important;width:16px;height:16px;border:0 solid var(--gold);opacity:.55;pointer-events:none;z-index:4;transition:width .5s,height .5s,opacity .5s}
+.fx-c.tl{top:var(--o);left:var(--o);border-width:1px 0 0 1px}
+.fx-c.tr{top:var(--o);right:var(--o);border-width:1px 1px 0 0}
+.fx-c.bl{bottom:var(--o);left:var(--o);border-width:0 0 1px 1px}
+.fx-c.br{bottom:var(--o);right:var(--o);border-width:0 1px 1px 0}
+:hover>.fx-c{width:26px;height:26px;opacity:1}
+
+@media (prefers-reduced-motion:reduce){.fx-grain{animation:none}.fx-cur{display:none}}
+
+/* ===== GIỎ HÀNG: băng chữ · dấu sáp · tia vàng ===== */
+.band{overflow:hidden;white-space:nowrap;padding:10px 0;border-bottom:1px solid var(--line);background:rgba(16,15,13,.6);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.band-track{display:inline-flex;animation:bandmove 60s linear infinite}
+.band-track span{padding:0 22px;font:italic 400 17px "Cormorant Garamond",serif;color:#bdb5a8}
+.band-track i{font-style:normal;color:var(--gold);font-size:12px}
+@keyframes bandmove{to{transform:translateX(-50%)}}
+#app>h1::after{content:"";display:block;width:110px;height:1px;margin-top:18px;background:linear-gradient(90deg,var(--gold2),transparent);transform-origin:left;animation:fxdraw 1.2s .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes fxdraw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+body.fx-intro .row{animation:fxrow .8s cubic-bezier(.2,.8,.2,1) backwards}
+body.fx-intro .row:nth-child(1){animation-delay:.45s}
+body.fx-intro .row:nth-child(2){animation-delay:.6s}
+body.fx-intro .row:nth-child(3){animation-delay:.75s}
+body.fx-intro .row:nth-child(4){animation-delay:.9s}
+body.fx-intro .row:nth-child(5){animation-delay:1.05s}
+body.fx-intro .row:nth-child(6){animation-delay:1.2s}
+@keyframes fxrow{from{opacity:0;transform:translateX(-30px) skewX(4deg)}to{opacity:1;transform:none}}
+.row.gone{opacity:0;transform:translateX(70px) skewX(-6deg);filter:blur(4px);pointer-events:none}
+.sum.tot span:last-child{font-variant-numeric:tabular-nums}
+.done::after{content:"Ø";position:absolute;right:22px;top:20px;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#b14a3f,#8c2f27 60%,#5c1c17);color:#e9c9b8;font:400 32px "Cormorant Garamond",serif;box-shadow:0 3px 8px rgba(0,0,0,.45),inset 0 0 0 3px rgba(255,255,255,.08);animation:waxstamp .7s .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes waxstamp{from{opacity:0;transform:scale(2.6) rotate(-35deg)}to{opacity:1;transform:scale(1) rotate(-10deg)}}
+.spark{position:absolute;left:50%;top:36%;width:var(--s);height:var(--s);border-radius:50%;background:#e8cf93;box-shadow:0 0 8px #d2b477;pointer-events:none;opacity:0;animation:fxspark 1.3s ease-out forwards}
+@keyframes fxspark{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),calc(var(--dy) + 70px)) scale(.3)}}
+
+/* ===== LÀM ĐẸP: lớp tinh chỉnh ===== */
+body{font-weight:400;color:#ece4d5}
+.fx-grain{opacity:.05}
+.fx-vig{background:radial-gradient(ellipse at 50% 45%,transparent 58%,rgba(0,0,0,.4) 100%)}
+.eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:18px;color:var(--gold);font-size:10px;letter-spacing:4px;text-transform:uppercase;animation:fadeUp .7s both}
+.eyebrow:before{content:"";width:34px;height:1px;background:var(--gold)}
+h1{background:linear-gradient(180deg,#f6eedc 25%,#c9b58a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none}
+.sub{color:#aaa296}
+.wrap{grid-template-columns:1.35fr 1fr;gap:44px}
+
+.row{grid-template-columns:96px 1fr;gap:22px;padding:16px;margin-bottom:14px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(41,36,30,.7),rgba(27,24,20,.7))}
+.row:last-child{margin-bottom:0}
+.row:before{inset:0}
+.row:not(.gone):hover{transform:translateY(-3px);border-color:rgba(210,180,119,.6);box-shadow:0 16px 38px rgba(0,0,0,.3)}
+.ic{height:96px;font-size:46px;text-shadow:0 0 18px rgba(210,180,119,.35)}
+.ic:before{content:"";position:absolute;inset:6px;border:1px solid rgba(165,138,91,.3);pointer-events:none}
+.info{min-width:0;padding-right:30px}
+.row small{color:#a39a8b;letter-spacing:2.5px}
+.row h3{font-size:26px;line-height:1.1;margin:4px 0 8px}
+.pr{display:flex;align-items:baseline;flex-wrap:wrap;margin:0;font:500 22px "Cormorant Garamond",serif;color:var(--gold2)}
+.pr s{font:400 13px "Montserrat",sans-serif;color:#8f8678}
+.tag{align-self:center;margin-left:10px;padding:2px 8px;border:1px solid var(--gold);color:var(--gold2);font:500 10px "Montserrat",sans-serif;letter-spacing:1px}
+.uniq{margin-top:8px;color:#8f8678;font:italic 400 15px "Cormorant Garamond",serif}
+.rm{position:absolute;top:10px;right:10px;z-index:2;width:30px;height:30px;padding:0;display:grid;place-items:center;border:1px solid transparent;border-radius:50%;font-size:12px}
+.rm:after{display:none}
+.rm:hover{color:#e49a7e;border-color:rgba(214,138,108,.5);background:rgba(214,138,108,.08);transform:rotate(90deg)}
+
+.box{position:sticky;top:104px;padding:36px 34px}
+.box h2{padding-bottom:16px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.sum{color:#cfc7ba}
+.sum.save span:last-child{color:#9fba84}
+.sum.tot{font-size:28px}
+
+label,.pay>span{color:#c4a96f}
+input,textarea,select{padding:12px 14px;background:rgba(0,0,0,.25);border:1px solid rgba(231,223,208,.16);color:#f1eadb}
+input:hover,textarea:hover,select:hover{border-color:rgba(210,180,119,.5)}
+input:focus,textarea:focus,select:focus{border-color:var(--gold2);background:rgba(0,0,0,.35);box-shadow:0 0 0 3px rgba(165,138,91,.15)}
+.pay{display:grid;gap:10px}
+.pay>span{font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.opt{position:relative;display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid rgba(231,223,208,.16);background:rgba(0,0,0,.2);color:var(--cream);font-size:13px;letter-spacing:0;text-transform:none;cursor:pointer;transition:.3s}
+.opt input{position:absolute;opacity:0;width:0;height:0;margin:0;padding:0;border:0}
+.opt:before{content:"";flex:none;width:14px;height:14px;border:1px solid var(--gold);border-radius:50%;transition:.3s}
+.opt:hover{border-color:rgba(210,180,119,.5)}
+.opt:has(input:checked){border-color:var(--gold2);background:rgba(165,138,91,.12)}
+.opt:has(input:checked):before{background:radial-gradient(circle,var(--gold2) 0 4px,transparent 5px)}
+.opt:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:3px}
+.err:not(:empty){padding:10px 12px;border-left:2px solid #d68a6c;background:rgba(214,138,108,.08)}
+.btn{padding:17px 30px;letter-spacing:3px}
+.note{margin-top:14px;text-align:center;color:#8f8678;font-size:11px;letter-spacing:.5px}
+body.fx-intro .row:nth-child(n){animation-delay:calc(.45s + var(--i,0)*.15s)}
+
+@media(max-width:800px){
+  .box{position:relative;top:auto}
+  .row{grid-template-columns:80px 1fr}.row .rm{grid-column:auto}
+  .ic{height:80px;font-size:36px}
+}
+@media(max-width:520px){
+  .row{grid-template-columns:64px 1fr;gap:16px;padding:14px}
+  .ic{height:64px;font-size:28px}.row h3{font-size:22px}.info{padding-right:26px}
+}
+
+/* ===== TRANG TRÍ: khung đôi · hoa văn · số hiệu · chân trang ===== */
+.deco{--f:12px}
+.deco:before{content:"";position:fixed;z-index:8000;inset:var(--f);border:1px solid rgba(165,138,91,.32);outline:1px solid rgba(165,138,91,.14);outline-offset:5px;pointer-events:none}
+.deco:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(45deg,rgba(165,138,91,.06) 1px,transparent 1px),linear-gradient(-45deg,rgba(165,138,91,.06) 1px,transparent 1px);background-size:46px 46px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 0,transparent 78%);mask-image:radial-gradient(ellipse at 50% 40%,#000 0,transparent 78%)}
+.deco .k{position:fixed;z-index:8001;width:22px;height:22px;display:grid;place-items:center;background:#12100e;color:var(--gold);font-size:12px;line-height:1;pointer-events:none}
+.deco .k.tl{top:calc(var(--f) - 11px);left:calc(var(--f) - 11px)}
+.deco .k.tr{top:calc(var(--f) - 11px);right:calc(var(--f) - 11px)}
+.deco .k.bl{bottom:calc(var(--f) - 11px);left:calc(var(--f) - 11px)}
+.deco .k.br{bottom:calc(var(--f) - 11px);right:calc(var(--f) - 11px)}
+.deco .s{position:fixed;color:var(--gold);font-size:14px;opacity:.35;pointer-events:none;animation:twinkle 3s ease-in-out infinite}
+.deco .s1{left:3.2%;top:30%}.deco .s2{right:3.2%;top:46%;animation-delay:.8s}
+.deco .s3{left:2.6%;bottom:18%;animation-delay:1.6s}.deco .s4{right:2.8%;bottom:10%;animation-delay:2.2s}
+main:after{content:"Ø";position:absolute;z-index:-1;right:-3%;bottom:60px;font:400 380px/1 "Cormorant Garamond",serif;color:rgba(165,138,91,.05);pointer-events:none}
+.sub:before{content:"❦  ";color:var(--gold)}
+.wrap>div:first-child{counter-reset:r}
+.row{counter-increment:r}
+.row small:before{content:"Nº " counter(r,decimal-leading-zero) "  ·  ";color:var(--gold)}
+.row .fx-c{--o:5px}
+.rm{top:16px;right:16px}
+.box h2{display:flex;align-items:center;gap:12px}
+.box h2:before{content:"❖";color:var(--gold);font-size:16px}
+.box h2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.foot{position:relative;padding:10px 7% 80px;text-align:center;color:#8f8678}
+.orn{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:22px;color:var(--gold)}
+.orn i{width:min(180px,26vw);height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn i:last-child{transform:scaleX(-1)}
+.foot .mark{font:500 24px "Cormorant Garamond",serif;letter-spacing:5px;color:var(--cream)}
+.foot .mark span{color:var(--gold)}
+.foot p+p{margin-top:8px;font:italic 400 16px "Cormorant Garamond",serif}
+@media(max-width:1100px){.deco .s{display:none}main:after{display:none}}
+@media(max-width:520px){.deco{--f:6px}.deco:before{outline-offset:3px}}
+
+/* ===== HIỆU ỨNG ĐỘNG ===== */
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes borderspin{to{--a:360deg}}
+@keyframes shine{0%,55%{left:-60px}100%{left:130px}}
+@keyframes sheen{from{background-position:150% 0}to{background-position:-50% 0}}
+@keyframes beam{from{transform:translateX(0) rotate(18deg)}to{transform:translateX(280%) rotate(18deg)}}
+@keyframes tagp{0%,100%{box-shadow:0 0 0 rgba(210,180,119,0)}50%{box-shadow:0 0 14px rgba(210,180,119,.45)}}
+@keyframes btnp{0%,100%{box-shadow:0 10px 25px rgba(0,0,0,.2),0 0 0 0 rgba(210,180,119,.35)}70%{box-shadow:0 10px 25px rgba(0,0,0,.2),0 0 0 14px rgba(210,180,119,0)}}
+@keyframes trail{to{opacity:0;transform:translate(var(--dx),26px) scale(.2)}}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+.dust{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.beam{position:fixed;top:-20%;left:-30%;width:40%;height:140%;z-index:-1;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,236,190,.06),transparent);animation:beam 16s ease-in-out infinite alternate}
+.box{border:1px solid transparent;background:linear-gradient(145deg,#29241e,#1b1814) padding-box,conic-gradient(from var(--a),rgba(165,138,91,.25) 0 55%,#e8cf93 78%,rgba(165,138,91,.25) 100%) border-box;animation:fadeUp .75s .22s both,borderspin 7s linear infinite}
+.row:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(210,180,119,.17),transparent 70%)}
+.row:hover:after{opacity:1}
+.ic:after{width:28px;height:220%;top:-60%;left:-60px;background:linear-gradient(90deg,transparent,rgba(255,240,200,.3),transparent);transform:rotate(25deg);animation:shine 5.5s ease-in-out infinite;animation-delay:calc(var(--i,0)*-1.4s)}
+.tag{animation:tagp 2.4s ease-in-out infinite}
+.sum.tot span:last-child{background:linear-gradient(100deg,#c9a85f 35%,#fff2c9 50%,#c9a85f 65%) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;animation:sheen 4s linear infinite}
+.btn:not(:hover){animation:btnp 2.6s ease-out infinite}
+main:after{translate:calc(var(--px,0)*-28px) calc(var(--py,0)*-28px);transition:translate .4s ease-out}
+.deco .s{translate:calc(var(--px,0)*38px) calc(var(--py,0)*38px)}
+.trail{position:fixed;z-index:9400;width:var(--s);height:var(--s);margin:-2px;border-radius:50%;background:#e8cf93;box-shadow:0 0 8px #d2b477;pointer-events:none;animation:trail .9s ease-out forwards}
+.rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.4);transform:scale(0);animation:rip .7s ease-out forwards;pointer-events:none}
+</style>
+</head>
+<body class="fx-intro">
+<div class="fx-grain" aria-hidden="true"></div>
+<div class="fx-vig" aria-hidden="true"></div>
+<div class="deco" aria-hidden="true"><b class="k tl">✦</b><b class="k tr">✦</b><b class="k bl">✦</b><b class="k br">✦</b><i class="s s1">✦</i><i class="s s2">✧</i><i class="s s3">✧</i><i class="s s4">✦</i></div>
+<div class="fx-cur" id="fxCur" aria-hidden="true"><i></i><i></i></div>
+
+<header>
+  <a class="logo" href="Mason.html">MAISON <span>Ø</span></a>
+  <nav><a href="Mason.html">Cửa hàng</a><a href="gio-hang.html" class="keep" style="color:var(--gold);opacity:1">Giỏ hàng</a><a href="dang-nhap.html" class="keep" id="authLink">Đăng nhập</a></nav>
+</header>
+<div class="band" aria-hidden="true"><div class="band-track"><span>Mỗi hiện vật chỉ có một món duy nhất</span><i>✦</i><span>Giao hàng trong 2–3 ngày</span><i>✦</i><span>Thanh toán khi nhận hàng hoặc chuyển khoản</span><i>✦</i><span>Mỗi hiện vật chỉ có một món duy nhất</span><i>✦</i><span>Giao hàng trong 2–3 ngày</span><i>✦</i><span>Thanh toán khi nhận hàng hoặc chuyển khoản</span><i>✦</i><span>Mỗi hiện vật chỉ có một món duy nhất</span><i>✦</i><span>Giao hàng trong 2–3 ngày</span><i>✦</i><span>Thanh toán khi nhận hàng hoặc chuyển khoản</span><i>✦</i><span>Mỗi hiện vật chỉ có một món duy nhất</span><i>✦</i><span>Giao hàng trong 2–3 ngày</span><i>✦</i><span>Thanh toán khi nhận hàng hoặc chuyển khoản</span><i>✦</i></div></div>
+<main id="app"></main>
+<footer class="foot"><div class="orn"><i></i><span>✦</span><i></i></div><p class="mark">MAISON <span>Ø</span></p><p>Mỗi hiện vật chỉ có một món duy nhất</p></footer>
+<script>
+/* Dữ liệu phải khớp với mảng PRODUCTS trong Mason.html */
+const P={dh:{i:"◷",o:"PHÁP, KHOẢNG 1902",n:"Đồng hồ quả quýt",p:18500000,s:14800000},th:{i:"✉",o:"HÀ NỘI, 1936",n:"Bộ thư tay",p:4200000},at:{i:"☕",o:"BÁT TRÀNG, THẾ KỶ 19",n:"Ấm trà men rạn",p:9800000,s:7350000},ma:{i:"◉",o:"ĐỨC, 1928",n:"Máy ảnh xếp",p:12700000},mh:{i:"♪",o:"ANH, 1921",n:"Máy hát đĩa",p:26000000,s:20800000},gd:{i:"✦",o:"HUẾ, THẾ KỶ 19",n:"Gương đồng khắc",p:7400000}};
+const $=s=>document.querySelector(s),app=$("#app"),vnd=n=>n.toLocaleString("vi-VN")+" ₫";
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const session=get("maison_session",null);
+if(session){const a=$("#authLink");a.textContent="Xin chào, "+session.name+" · Thoát";a.href="#";a.onclick=e=>{e.preventDefault();localStorage.removeItem("maison_session");location.reload()}}
+const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function price(id){const ends=get("maison_sale_end",{}),x=P[id];return x.s&&ends[id]>Date.now()?x.s:x.p}
+function render(){
+  const cart=get("maison_cart",[]).filter(id=>P[id]);
+  if(!cart.length){app.innerHTML='<div class="empty"><h1>Giỏ hàng trống</h1><p>Mỗi hiện vật chỉ có một món duy nhất. Hãy chọn món bạn thích ở cửa hàng.</p><a class="btn" href="Mason.html#collection">Xem bộ sưu tập</a></div>';return}
+  if(!session){app.innerHTML='<div class="empty"><h1>Đăng nhập để thanh toán</h1><p>Bạn có '+cart.length+' hiện vật trong giỏ. Đăng nhập để tiếp tục đặt hàng.</p><a class="btn" href="dang-nhap.html">Đăng nhập</a></div>';return}
+  const sub=cart.reduce((t,id)=>t+P[id].p,0),total=cart.reduce((t,id)=>t+price(id),0);
+  app.innerHTML='<p class="eyebrow">Hiện vật bạn đã chọn</p><h1>Giỏ hàng</h1><p class="sub">'+cart.length+' hiện vật · giá giảm chỉ áp dụng khi còn trong thời gian ưu đãi</p><div class="wrap"><div>'+
+  cart.map((id,n)=>{const x=P[id],c=price(id),d=Math.round((1-c/x.p)*100);return '<div class="row" style="--i:'+n+'"><div class="ic">'+x.i+'</div><div class="info"><small>'+x.o+'</small><h3>'+x.n+'</h3><div class="pr">'+vnd(c)+(c<x.p?'<s>'+vnd(x.p)+'</s><span class="tag">−'+d+'%</span>':'')+'</div><div class="uniq">Độc bản · chỉ còn 1 món</div></div><button class="rm" data-id="'+id+'" aria-label="Xóa '+x.n+'">✕</button></div>'}).join("")+
+  '</div><div class="box"><h2>Đặt hàng</h2><div class="sum"><span>Tạm tính</span><span>'+vnd(sub)+'</span></div>'+(sub>total?'<div class="sum save"><span>Giảm giá</span><span>− '+vnd(sub-total)+'</span></div>':'')+'<div class="sum tot"><span>Tổng cộng</span><span>'+vnd(total)+'</span></div>'+
+  '<form novalidate><label>Họ tên<input name="name" autocomplete="name" value="'+esc(session.name||"")+'"></label><label>Số điện thoại<input name="phone" autocomplete="tel"></label><label>Địa chỉ nhận hàng<textarea name="addr" autocomplete="street-address"></textarea></label><div class="pay"><span>Thanh toán</span><label class="opt"><input type="radio" name="pay" value="Thanh toán khi nhận hàng" checked>Thanh toán khi nhận hàng</label><label class="opt"><input type="radio" name="pay" value="Chuyển khoản ngân hàng">Chuyển khoản ngân hàng</label></div><div class="err" role="alert"></div><button class="btn" type="submit">Xác nhận đặt hàng</button><p class="note">Giao hàng trong 2–3 ngày · Chúng tôi sẽ gọi xác nhận đơn</p></form></div></div>';
+}
+app.addEventListener("click",e=>{const b=e.target.closest(".rm");if(!b)return;const row=b.closest(".row"),del=()=>{set("maison_cart",get("maison_cart",[]).filter(id=>id!==b.dataset.id));render()};if(!row){del();return}if(row.classList.contains("gone"))return;row.classList.add("gone");setTimeout(del,420)});
+app.addEventListener("submit",e=>{
+  e.preventDefault();const f=e.target,v=n=>f.elements[n].value.trim(),err=f.querySelector(".err");
+  if(v("name").length<2){err.textContent="Vui lòng nhập họ tên.";return}
+  if(v("phone").replace(/\D/g,"").length<9){err.textContent="Số điện thoại chưa đúng.";return}
+  if(v("addr").length<8){err.textContent="Vui lòng nhập địa chỉ nhận hàng đầy đủ.";return}
+  const cart=get("maison_cart",[]).filter(id=>P[id]),code="MØ-"+Math.random().toString(36).slice(2,8).toUpperCase();
+  const orders=get("maison_orders",[]);
+  orders.push({code,name:v("name"),phone:v("phone"),addr:v("addr"),pay:v("pay"),items:cart.map(id=>({id,name:P[id].n,price:price(id)})),total:cart.reduce((t,id)=>t+price(id),0),at:new Date().toISOString()});
+  set("maison_orders",orders);set("maison_cart",[]);
+  app.innerHTML='<div class="done"><div class="tick">✓</div><h2>Đặt hàng thành công</h2><p>Chúng tôi sẽ gọi xác nhận và giao hàng trong 2–3 ngày. Mã đơn của bạn:</p><code>'+code+'</code><br><a class="btn" href="Mason.html">Về cửa hàng</a></div>';
+});
+render();
+</script>
+
+<script>
+/* ===== FX CHUNG ===== */
+(function () {
+    const fine = matchMedia("(pointer:fine)").matches;
+    const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+    const cur = document.getElementById("fxCur");
+
+    /* chuyển trang kiểu mở màn */
+    function go(url) {
+        if (still || !cur) { location.href = url; return; }
+        cur.classList.add("shut");
+        setTimeout(function () { location.href = url; }, 650);
+    }
+    window.fxGo = go;
+    document.addEventListener("click", function (e) {
+        const a = e.target.closest && e.target.closest("a[href]");
+        if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if (a.target === "_blank" || a.hasAttribute("download")) return;
+        const h = a.getAttribute("href");
+        if (!h || h.charAt(0) === "#" || /^(mailto|tel|javascript):/i.test(h)) return;
+        let u; try { u = new URL(a.href, location.href); } catch (x) { return; }
+        if (u.protocol !== location.protocol || u.host !== location.host) return;
+        if (u.pathname === location.pathname && u.hash) return;
+        e.preventDefault();
+        go(a.href);
+    });
+    addEventListener("pageshow", function (ev) { if (ev.persisted && cur) cur.classList.remove("shut"); });
+
+    /* con trỏ vòng vàng */
+    if (fine && !still) {
+        document.body.insertAdjacentHTML("beforeend", '<div class="fx-ring" id="fxRing"></div><div class="fx-dot" id="fxDot"></div>');
+        const ring = document.getElementById("fxRing"), dot = document.getElementById("fxDot");
+        let x = 0, y = 0, rx = 0, ry = 0, seen = false;
+        addEventListener("pointermove", function (e) {
+            if (e.pointerType !== "mouse") return;
+            x = e.clientX; y = e.clientY;
+            if (!seen) { seen = true; rx = x; ry = y; ring.style.opacity = 1; dot.style.opacity = 1; }
+            const t = e.target.closest && e.target.closest("[data-cursor],a,button,input,select,textarea,label,.item");
+            const txt = t && t.dataset ? (t.dataset.cursor || "") : "";
+            ring.dataset.t = txt;
+            ring.classList.toggle("big", !!t && !txt);
+            ring.classList.toggle("lbl", !!txt);
+        });
+        document.documentElement.addEventListener("pointerleave", function () { ring.style.opacity = 0; dot.style.opacity = 0; seen = false; });
+        (function loop() {
+            rx += (x - rx) * .18; ry += (y - ry) * .18;
+            ring.style.transform = "translate3d(" + rx + "px," + ry + "px,0)";
+            dot.style.transform = "translate3d(" + x + "px," + y + "px,0)";
+            requestAnimationFrame(loop);
+        })();
+    }
+
+    /* góc trang trí */
+    window.fxCorners = function (sel) {
+        document.querySelectorAll(sel).forEach(function (el) {
+            if (el.querySelector(":scope>.fx-c")) return;
+            if (getComputedStyle(el).position === "static") el.style.position = "relative";
+            ["tl", "tr", "bl", "br"].forEach(function (c) {
+                const b = document.createElement("b");
+                b.className = "fx-c " + c; b.setAttribute("aria-hidden", "true");
+                el.appendChild(b);
+            });
+        });
+    };
+})();
+</script>
+
+<script>
+/* ===== GIỎ HÀNG: hiệu ứng thêm ===== */
+(function () {
+    const app = document.getElementById("app");
+    const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+    let last = null;
+    setTimeout(function () { document.body.classList.remove("fx-intro"); }, 2400);
+
+    function count(el, from, to) {
+        const t0 = performance.now();
+        (function f(n) {
+            const k = Math.min((n - t0) / 700, 1), e = 1 - Math.pow(1 - k, 3);
+            el.textContent = Math.round(from + (to - from) * e).toLocaleString("vi-VN") + " ₫";
+            if (k < 1) requestAnimationFrame(f);
+        })(t0);
+    }
+    function burst(el) {
+        if (still) return;
+        for (let i = 0; i < 30; i++) {
+            const s = document.createElement("i"), a = Math.random() * 6.283, r = 90 + Math.random() * 190;
+            s.className = "spark";
+            s.style.cssText = "--dx:" + Math.cos(a) * r + "px;--dy:" + (Math.sin(a) * r - 40) + "px;--s:" + (2 + Math.random() * 4) + "px;animation-delay:" + (.35 + Math.random() * .25) + "s";
+            el.appendChild(s);
+        }
+    }
+    function decorate() {
+        fxCorners("#app .box,#app .row,#app .empty,#app .done");
+        const t = app.querySelector(".sum.tot span:last-child");
+        if (t) {
+            const v = parseInt(t.textContent.replace(/\D/g, ""), 10) || 0;
+            if (last !== null && last !== v && !still) count(t, last, v);
+            last = v;
+        } else last = null;
+        const d = app.querySelector(".done");
+        if (d && !d.dataset.b) { d.dataset.b = 1; burst(d); }
+    }
+    new MutationObserver(decorate).observe(app, { childList: true });
+    decorate();
+})();
+</script>
+<script>
+/* ===== HIỆU ỨNG ĐỘNG: bụi vàng · vệt sáng · đèn rọi · thị sai · gợn sóng ===== */
+(function(){
+  const still=matchMedia("(prefers-reduced-motion:reduce)").matches,fine=matchMedia("(pointer:fine)").matches;
+  document.addEventListener("pointerdown",e=>{const b=e.target.closest&&e.target.closest(".btn");if(!b)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2,i=document.createElement("i");i.className="rip";i.style.cssText="width:"+d+"px;height:"+d+"px;left:"+(e.clientX-r.left-d/2)+"px;top:"+(e.clientY-r.top-d/2)+"px";b.appendChild(i);setTimeout(()=>i.remove(),700)});
+  if(still)return;
+  document.body.insertAdjacentHTML("afterbegin",'<u class="beam" aria-hidden="true"></u><canvas class="dust" aria-hidden="true"></canvas>');
+  const c=document.querySelector(".dust"),g=c.getContext("2d"),dpr=Math.min(devicePixelRatio||1,2);let W,H,ps=[];
+  const mk=init=>({x:Math.random()*W,y:init?Math.random()*H:H+10,r:.6+Math.random()*1.8,v:.15+Math.random()*.45,a:Math.random()*6.28,w:.3+Math.random()*.8,o:.3+Math.random()*.6});
+  function size(){W=innerWidth;H=innerHeight;c.width=W*dpr;c.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0)}
+  size();addEventListener("resize",size);
+  for(let i=0,n=Math.round(Math.min(70,W/18));i<n;i++)ps.push(mk(1));
+  g.shadowBlur=8;g.shadowColor="#d2b477";g.fillStyle="#e8cf93";
+  (function loop(){
+    if(!document.hidden){g.clearRect(0,0,W,H);
+      for(const p of ps){p.y-=p.v;p.a+=.012;p.x+=Math.sin(p.a)*p.w*.4;if(p.y<-10)Object.assign(p,mk(0));
+        g.globalAlpha=p.o*(Math.sin(p.a*2)*.4+.6);g.beginPath();g.arc(p.x,p.y,p.r,0,6.283);g.fill()}}
+    requestAnimationFrame(loop)})();
+  if(!fine)return;
+  let last=0;
+  addEventListener("pointermove",e=>{
+    if(e.pointerType!=="mouse")return;
+    const s=document.documentElement.style;
+    s.setProperty("--px",(e.clientX/innerWidth-.5).toFixed(3));s.setProperty("--py",(e.clientY/innerHeight-.5).toFixed(3));
+    const row=e.target.closest&&e.target.closest(".row");
+    if(row){const b=row.getBoundingClientRect();row.style.setProperty("--mx",e.clientX-b.left+"px");row.style.setProperty("--my",e.clientY-b.top+"px")}
+    const n=performance.now();if(n-last<45)return;last=n;
+    const t=document.createElement("i");t.className="trail";t.style.left=e.clientX+"px";t.style.top=e.clientY+"px";
+    t.style.setProperty("--dx",(Math.random()*40-20)+"px");t.style.setProperty("--s",(2+Math.random()*3)+"px");
+    document.body.appendChild(t);setTimeout(()=>t.remove(),900)});
+})();
+</script>
+</body>
+</html>

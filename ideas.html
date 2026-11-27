@@ -1,0 +1,576 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bad Apple!! | Silhouette Visualizer</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --black: #050505;
+  --white: #f5f5f5;
+}
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+  min-height: 100vh;
+}
+
+#screen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: black;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center,
+      transparent 35%, rgba(0,0,0,.55) 100%);
+  z-index: 2;
+}
+
+.hud {
+  position: fixed;
+  z-index: 5;
+  top: 24px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 11px;
+  color: #fff;
+  mix-blend-mode: difference;
+}
+
+.hud strong {
+  font-size: 15px;
+  letter-spacing: 6px;
+}
+
+.controls {
+  position: fixed;
+  z-index: 10;
+  left: 50%;
+  bottom: 25px;
+  transform: translateX(-50%);
+  width: min(560px, calc(100% - 30px));
+  padding: 18px;
+  border: 1px solid #454545;
+  border-radius: 15px;
+  background: rgba(10,10,10,.9);
+  backdrop-filter: blur(15px);
+  transition: opacity .4s;
+}
+
+.controls.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.uploads {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+label {
+  display: block;
+  font-size: 11px;
+  color: #aaa;
+  margin-bottom: 7px;
+}
+
+input[type="file"] {
+  width: 100%;
+  color: #ddd;
+  font-size: 11px;
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+button {
+  flex: 1;
+  padding: 12px 10px;
+  border: 1px solid #777;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  border-radius: 7px;
+  font-weight: bold;
+  transition: .2s;
+}
+
+button:hover {
+  background: white;
+  color: black;
+}
+
+#play {
+  background: white;
+  color: black;
+}
+
+#play:hover {
+  background: #ccc;
+}
+
+#status {
+  color: #aaa;
+  font-size: 11px;
+  margin-top: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.progress {
+  width: 100%;
+  height: 3px;
+  background: #333;
+  margin-top: 12px;
+  overflow: hidden;
+}
+
+#bar {
+  height: 100%;
+  width: 0%;
+  background: white;
+}
+
+#hint {
+  position: fixed;
+  z-index: 3;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  pointer-events: none;
+  gap: 12px;
+}
+
+#hint h1 {
+  font-size: clamp(30px, 7vw, 85px);
+  letter-spacing: .12em;
+}
+
+#hint p {
+  color: #999;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+@media(max-width: 500px) {
+  .hud { top: 15px; left: 15px; right: 15px; }
+  .controls { bottom: 12px; padding: 13px; }
+  .uploads { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="screen">
+  <canvas id="visual"></canvas>
+</div>
+
+<div class="vignette"></div>
+
+<div class="hud">
+  <strong>BAD APPLE!!</strong>
+  <span id="mode">MONOCHROME / 001</span>
+</div>
+
+<div id="hint">
+  <h1>BAD APPLE!!</h1>
+  <p>BLACK · WHITE · MOTION</p>
+</div>
+
+<div class="controls" id="controls">
+  <div class="uploads">
+    <div>
+      <label>01 / CHỌN FILE NHẠC</label>
+      <input id="audioFile" type="file"
+        accept="audio/*">
+    </div>
+    <div>
+      <label>02 / CHỌN ẢNH NHÂN VẬT</label>
+      <input id="imageFiles" type="file"
+        accept="image/*" multiple>
+    </div>
+  </div>
+
+  <audio id="audio" preload="auto"></audio>
+
+  <div class="buttons">
+    <button id="play">▶ PHÁT NHẠC</button>
+    <button id="invert">ĐẢO MÀU</button>
+    <button id="fullscreen">TOÀN MÀN HÌNH</button>
+  </div>
+
+  <div class="progress"><div id="bar"></div></div>
+  <div id="status">
+    Chọn nhạc và ảnh để bắt đầu. Có thể dùng nhiều ảnh.
+  </div>
+</div>
+
+<canvas id="buffer" hidden></canvas>
+
+<script>
+const canvas = document.getElementById("visual");
+const ctx = canvas.getContext("2d", { alpha: false });
+const buffer = document.getElementById("buffer");
+const bctx = buffer.getContext("2d", { willReadFrequently: true });
+
+const audio = document.getElementById("audio");
+const audioFile = document.getElementById("audioFile");
+const imageFiles = document.getElementById("imageFiles");
+const playBtn = document.getElementById("play");
+const invertBtn = document.getElementById("invert");
+const fullscreenBtn = document.getElementById("fullscreen");
+const controls = document.getElementById("controls");
+const status = document.getElementById("status");
+const bar = document.getElementById("bar");
+const hint = document.getElementById("hint");
+const mode = document.getElementById("mode");
+
+let images = [];
+let currentIndex = 0;
+let lastSwitch = 0;
+let switchInterval = 1.15;
+let invert = false;
+let audioContext = null;
+let analyser = null;
+let data = null;
+let audioReady = false;
+let lastBeat = 0;
+let beatFlash = 0;
+let startTime = performance.now();
+let imageUrls = [];
+let currentObjectURL = null;
+let audioObjectURL = null;
+
+function resize() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(innerWidth * dpr);
+  canvas.height = Math.round(innerHeight * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  buffer.width = innerWidth;
+  buffer.height = innerHeight;
+}
+window.addEventListener("resize", resize);
+resize();
+
+audioFile.addEventListener("change", () => {
+  const file = audioFile.files[0];
+  if (!file) return;
+
+  if (audioObjectURL) URL.revokeObjectURL(audioObjectURL);
+  audioObjectURL = URL.createObjectURL(file);
+  audio.src = audioObjectURL;
+  audio.load();
+
+  status.textContent = "Đã tải nhạc: " + file.name;
+});
+
+imageFiles.addEventListener("change", () => {
+  imageUrls.forEach(url => URL.revokeObjectURL(url));
+  imageUrls = [];
+  images = [];
+
+  const files = [...imageFiles.files]
+    .filter(file => file.type.startsWith("image/"));
+
+  if (!files.length) return;
+
+  let loaded = 0;
+  files.forEach(file => {
+    const url = URL.createObjectURL(file);
+    imageUrls.push(url);
+
+    const img = new Image();
+    img.onload = () => {
+      images.push(img);
+      loaded++;
+      if (loaded === files.length) {
+        images.sort((a, b) =>
+          files.findIndex(f => URL.createObjectURL === null) -
+          files.findIndex(f => URL.createObjectURL === null)
+        );
+        currentIndex = 0;
+        status.textContent =
+          "Đã tải " + images.length +
+          " ảnh. Nhấn PHÁT NHẠC để bắt đầu.";
+      }
+    };
+    img.onerror = () => {
+      loaded++;
+      status.textContent = "Một ảnh không thể tải được.";
+    };
+    img.src = url;
+  });
+});
+
+// Phân tích âm thanh để tạo nhịp chuyển cảnh
+async function setupAudio() {
+  if (audioContext) {
+    if (audioContext.state === "suspended") {
+      await audioContext.resume();
+    }
+    return;
+  }
+
+  audioContext = new (window.AudioContext ||
+    window.webkitAudioContext)();
+
+  analyser = audioContext.createAnalyser();
+  analyser.fftSize = 256;
+  analyser.smoothingTimeConstant = 0.72;
+
+  const source = audioContext.createMediaElementSource(audio);
+  source.connect(analyser);
+  analyser.connect(audioContext.destination);
+
+  data = new Uint8Array(analyser.frequencyBinCount);
+  audioReady = true;
+}
+
+playBtn.addEventListener("click", async () => {
+  if (!audio.src) {
+    status.textContent = "Hãy chọn file nhạc trước.";
+    return;
+  }
+
+  try {
+    await setupAudio();
+    if (audio.paused) {
+      await audio.play();
+      playBtn.textContent = "❚❚ TẠM DỪNG";
+      hint.style.opacity = "0";
+    } else {
+      audio.pause();
+      playBtn.textContent = "▶ TIẾP TỤC";
+    }
+  } catch (error) {
+    status.textContent = "Không phát được nhạc. Hãy thử file âm thanh khác.";
+  }
+});
+
+audio.addEventListener("ended", () => {
+  playBtn.textContent = "▶ PHÁT LẠI";
+});
+
+invertBtn.addEventListener("click", () => {
+  invert = !invert;
+});
+
+fullscreenBtn.addEventListener("click", async () => {
+  try {
+    if (!document.fullscreenElement) {
+      await document.documentElement.requestFullscreen();
+    } else {
+      await document.exitFullscreen();
+    }
+  } catch (error) {
+    status.textContent = "Trình duyệt không hỗ trợ toàn màn hình.";
+  }
+});
+
+function getEnergy() {
+  if (!analyser || !data || audio.paused) return 0;
+
+  analyser.getByteFrequencyData(data);
+  let total = 0;
+
+  // Tập trung vào dải tần thấp để bắt nhịp trống và bass
+  const end = Math.max(1, Math.floor(data.length * 0.35));
+  for (let i = 0; i < end; i++) {
+    total += data[i];
+  }
+
+  return total / end / 255;
+}
+
+function drawSilhouette(img, energy, time) {
+  const w = innerWidth;
+  const h = innerHeight;
+
+  bctx.fillStyle = invert ? "#fff" : "#000";
+  bctx.fillRect(0, 0, w, h);
+
+  if (!img) {
+    // Mẫu hình chuyển động khi chưa chọn ảnh
+    const cx = w / 2;
+    const cy = h / 2;
+    const scale = Math.min(w, h) * 0.28;
+    const bounce = Math.sin(time * 0.003) * 10 + energy * 20;
+
+    bctx.fillStyle = invert ? "#000" : "#fff";
+    bctx.beginPath();
+    bctx.ellipse(cx, cy - scale * 0.7 - bounce,
+      scale * 0.3, scale * 0.34, 0, 0, Math.PI * 2);
+    bctx.fill();
+
+    bctx.beginPath();
+    bctx.moveTo(cx - scale * 0.45, cy + scale * 0.7);
+    bctx.lineTo(cx - scale * 0.25, cy - scale * 0.45);
+    bctx.lineTo(cx + scale * 0.25, cy - scale * 0.45);
+    bctx.lineTo(cx + scale * 0.5, cy + scale * 0.7);
+    bctx.closePath();
+    bctx.fill();
+    return;
+  }
+
+  const scale = Math.min(w / img.width, h / img.height) * 0.86;
+  const iw = img.width * scale;
+  const ih = img.height * scale;
+  const shake = energy > 0.48 ? (Math.random() - 0.5) * 12 : 0;
+  const x = (w - iw) / 2 + shake;
+  const y = (h - ih) / 2;
+
+  bctx.save();
+  bctx.translate(x + iw / 2, y + ih / 2);
+  bctx.scale(1 + energy * 0.025, 1 + energy * 0.025);
+  bctx.drawImage(img, -iw / 2, -ih / 2, iw, ih);
+  bctx.restore();
+
+  // Chuyển ảnh sang hai màu bằng ngưỡng độ sáng
+  const frame = bctx.getImageData(0, 0, w, h);
+  const pixels = frame.data;
+  const threshold = 128;
+
+  for (let i = 0; i < pixels.length; i += 4) {
+    const brightness =
+      pixels[i] * 0.299 +
+      pixels[i + 1] * 0.587 +
+      pixels[i + 2] * 0.114;
+
+    let white = brightness > threshold;
+    if (invert) white = !white;
+
+    const value = white ? 255 : 0;
+    pixels[i] = value;
+    pixels[i + 1] = value;
+    pixels[i + 2] = value;
+    pixels[i + 3] = 255;
+  }
+
+  bctx.putImageData(frame, 0, 0);
+}
+
+function animate(now) {
+  requestAnimationFrame(animate);
+
+  const w = innerWidth;
+  const h = innerHeight;
+  const energy = getEnergy();
+  const elapsed = audio.currentTime || (now - startTime) / 1000;
+
+  // Nhịp mạnh sẽ rút ngắn thời gian đổi ảnh
+  switchInterval = Math.max(0.35, 1.25 - energy * 0.85);
+
+  if (images.length > 1 && now - lastSwitch >
+      switchInterval * 1000) {
+    currentIndex = (currentIndex + 1) % images.length;
+    lastSwitch = now;
+  }
+
+  // Phát hiện một cú tăng năng lượng tương đối mạnh
+  if (energy > 0.52 && now - lastBeat > 170) {
+    beatFlash = Math.min(0.3, energy * 0.24);
+    lastBeat = now;
+  }
+  beatFlash *= 0.86;
+
+  drawSilhouette(images[currentIndex], energy, now);
+
+  // Wipe ngang luân phiên theo thời gian và nhạc
+  const transitionDuration = 650;
+  const progress = Math.min(1, (now - lastSwitch) / transitionDuration);
+  const wipe = progress * w;
+
+  ctx.fillStyle = "#000";
+  ctx.fillRect(0, 0, w, h);
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 0, wipe, h);
+  ctx.clip();
+  ctx.drawImage(buffer, 0, 0, w, h);
+  ctx.restore();
+
+  // Nháy trắng ngắn theo nhịp
+  if (beatFlash > 0.015) {
+    ctx.fillStyle = `rgba(255,255,255,${beatFlash})`;
+    ctx.fillRect(0, 0, w, h);
+  }
+
+  // Hiệu ứng đảo nền xen kẽ
+  if (images.length > 0 && Math.floor(elapsed / 4) % 2 === 1) {
+    ctx.globalCompositeOperation = "difference";
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, w, h);
+    ctx.globalCompositeOperation = "source-over";
+  }
+
+  bar.style.width = audio.duration
+    ? (audio.currentTime / audio.duration * 100) + "%"
+    : "0%";
+
+  mode.textContent =
+    "MONOCHROME / " + String(currentIndex + 1).padStart(3, "0");
+
+  if (audio.duration) {
+    const format = sec =>
+      Math.floor(sec / 60) + ":" +
+      String(Math.floor(sec % 60)).padStart(2, "0");
+
+    status.textContent =
+      (audio.paused ? "ĐANG TẠM DỪNG" : "ĐANG PHÁT") +
+      " · " + format(audio.currentTime) +
+      " / " + format(audio.duration) +
+      " · " + images.length + " ẢNH";
+  }
+}
+
+requestAnimationFrame(animate);
+
+// Nhấn H để ẩn/hiện bảng điều khiển
+window.addEventListener("keydown", e => {
+  if (e.key.toLowerCase() === "h") {
+    controls.classList.toggle("hidden");
+  }
+});
+</script>
+
+</body>
+</html>

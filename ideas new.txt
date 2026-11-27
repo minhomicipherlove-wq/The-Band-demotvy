@@ -1,0 +1,483 @@
+MÔ TẢ CÁCH THIẾT KẾ VÀ XÂY DỰNG WEBSITE MAISON Ø
+
+Website Maison Ø được thiết kế theo concept một cửa hàng đồ cổ kết hợp kho lưu trữ hiện vật. Toàn bộ giao diện sử dụng phong cách cổ điển, tối và sang trọng, tạo cảm giác người dùng đang bước vào một kho lưu trữ lâu đời chứ không phải một trang bán hàng thông thường.
+
+Website gồm 3 trang HTML chính:
+
+1. Trang chủ và cửa hàng
+2. Trang đăng nhập / đăng ký thành viên
+3. Trang giỏ hàng và đặt hàng
+
+1. THIẾT KẾ TRANG CHỦ
+
+Mục đích:
+Trang um.html là trang chính của website. Trang này vừa giới thiệu thương hiệu Maison Ø, vừa trưng bày các hiện vật, lịch sử của kho lưu trữ và cho phép người dùng thêm sản phẩm vào giỏ hàng.
+
+A. Phần Header
+
+Tạo một thanh điều hướng ở đầu trang gồm:
+
+- Logo MAISON Ø.
+- Collection: cuộn đến khu bộ sưu tập.
+- Archive: cuộn đến phần kho lưu trữ.
+- History: cuộn đến dòng thời gian.
+- Giỏ hàng.
+- Đăng nhập.
+
+Header được đặt phía trên phần Hero. Khi người dùng cuộn trang, giao diện header thay đổi để dễ nhìn hơn.
+
+Ở màn hình nhỏ, menu được chuyển thành nút ☰. JavaScript dùng class để mở và đóng menu khi người dùng bấm vào nút này.
+
+
+B. Phần Hero đầu trang
+
+Hero chiếm gần toàn bộ màn hình đầu tiên để tạo ấn tượng khi mở website.
+
+Thiết kế gồm:
+
+- Nền tối màu nâu đen.
+- Ảnh nền đồ cổ.
+- Một lớp gradient tối phủ lên ảnh để chữ dễ đọc.
+- Tiêu đề lớn bằng font serif Cormorant Garamond.
+- Nút “Explore the collection” dẫn xuống khu sản phẩm.
+- Các đường tròn, đường kẻ và số 1897 được tạo hoàn toàn bằng CSS để mô phỏng dấu hiệu của hồ sơ lưu trữ.
+- Canvas được dùng để tạo các hạt bụi vàng chuyển động nhẹ.
+
+Khi rê chuột, phần hình trang trí có chuyển động nhỏ theo con trỏ để giao diện có chiều sâu.
+
+
+C. Phần giới thiệu
+
+Sau Hero là phần giới thiệu ngắn về ý tưởng của website.
+
+Nội dung giải thích rằng mỗi món đồ không chỉ là một sản phẩm mà còn mang theo lịch sử, nguồn gốc và câu chuyện riêng.
+
+Phần này dùng nền sáng màu kem để tạo tương phản với Hero tối phía trên.
+
+
+D. Khu Bộ sưu tập
+
+Khu vực Collection được dựng bằng CSS Grid để hiển thị các hiện vật theo dạng card.
+
+Dữ liệu sản phẩm không viết lặp lại trực tiếp trong HTML mà được lưu bằng JavaScript trong mảng PRODUCTS.
+
+Mỗi sản phẩm gồm:
+
+- id.
+- Biểu tượng đại diện.
+- Xuất xứ và thời gian.
+- Tên hiện vật.
+- Mô tả.
+- Giá gốc.
+- Giá giảm nếu có.
+- Thời gian giảm giá.
+
+JavaScript duyệt qua mảng PRODUCTS và tự tạo card sản phẩm.
+
+Nếu sản phẩm đang giảm giá:
+
+- Hiện giá mới.
+- Gạch giá cũ.
+- Hiện phần trăm giảm.
+- Hiện đồng hồ đếm ngược.
+
+Thời điểm kết thúc giảm giá được lưu bằng localStorage để khi tải lại trang, bộ đếm không bị chạy lại từ đầu.
+
+Khi hết thời gian giảm giá, JavaScript tự:
+
+- Xóa trạng thái sale.
+- Xóa nhãn phần trăm giảm.
+- Trả giá về giá gốc.
+- Hiện thông báo “Đã kết thúc”.
+
+
+E. Yêu cầu đăng nhập để xem sản phẩm
+
+Website dùng localStorage để kiểm tra phiên đăng nhập với khóa maison_session.
+
+Nếu chưa đăng nhập:
+
+- Khu Collection bị làm mờ.
+- Không thể bấm vào sản phẩm.
+- Hiện hộp yêu cầu đăng nhập.
+
+Nếu đã đăng nhập:
+
+- Danh sách hiện vật được mở khóa.
+- Góc trên thay chữ “Đăng nhập” thành lời chào tên người dùng và nút thoát.
+
+
+F. Chức năng thêm vào giỏ hàng
+
+Khi bấm “Mua ngay”:
+
+1. JavaScript lấy id của sản phẩm.
+2. Đọc mảng maison_cart trong localStorage.
+3. Kiểm tra sản phẩm đã có trong giỏ chưa.
+4. Nếu chưa có thì thêm id vào giỏ.
+5. Lưu lại vào localStorage.
+6. Cập nhật số lượng cạnh chữ “Giỏ hàng”.
+7. Hiện một thông báo nhỏ dạng toast.
+
+Mỗi hiện vật chỉ có một món nên nếu người dùng thêm lại sản phẩm đã có, website sẽ không thêm lần thứ hai.
+
+
+G. Phần Kho lưu trữ
+
+Phần Archive dùng các ô thống kê để tạo cảm giác đây là một kho đồ cổ có lịch sử thật.
+
+Các con số như:
+
+- Số năm hoạt động.
+- Số hiện vật.
+- Số gia đình đóng góp.
+- Số nghệ nhân phục chế.
+
+Khi phần này xuất hiện trên màn hình, JavaScript dùng IntersectionObserver và requestAnimationFrame để tạo hiệu ứng số đếm từ 0 lên giá trị thật.
+
+
+H. Phần Dòng thời gian
+
+Timeline trình bày lịch sử của Maison Ø theo từng mốc năm.
+
+Ví dụ:
+
+1897 – bắt đầu cửa hàng.
+1912 – tạo sổ cái hiện vật.
+1936 – mở thêm mảng thư tay và giấy tờ.
+1954 – chuyển kho.
+1971 – mở xưởng phục chế.
+1995 – chuẩn hóa hồ sơ.
+2012 – số hóa kho lưu trữ.
+2026 – Maison Ø hiện tại.
+
+Khi người dùng cuộn trang, thanh timeline được lấp đầy dần bằng JavaScript dựa theo vị trí scroll.
+
+
+I. Phần Câu chuyện
+
+Tạo các bài viết ngắn về một số hiện vật để website không chỉ giống cửa hàng thương mại.
+
+Mỗi câu chuyện gồm:
+
+- Số thứ tự.
+- Tiêu đề.
+- Một đoạn mô tả ngắn.
+
+Card câu chuyện có hiệu ứng hover: dịch nhẹ lên trên, đổi màu tiêu đề và chạy đường viền màu vàng.
+
+
+J. Hiệu ứng của trang chủ
+
+Các hiệu ứng chính được làm bằng CSS và JavaScript:
+
+- Smooth scroll.
+- Reveal khi phần tử đi vào màn hình.
+- Card nghiêng nhẹ theo vị trí chuột.
+- Glow đi theo con trỏ.
+- Hạt bụi vàng bằng canvas.
+- Header đổi trạng thái khi scroll.
+- Thanh tiến trình ở trên cùng.
+- Timeline chạy theo scroll.
+- Counter animation.
+- Toast khi thêm sản phẩm.
+- Responsive bằng @media.
+
+2. THIẾT KẾ TRANG ĐĂNG NHẬP 
+
+Mục đích:
+Trang này được thiết kế giống một bàn làm thẻ thành viên của kho lưu trữ thay vì dùng form đăng nhập thông thường.
+
+
+A. Bố cục hai cột
+
+Trang chia làm hai phần:
+
+Bên trái:
+- Hiển thị thẻ thành viên.
+- Thẻ có số hồ sơ.
+- Tên chủ thẻ.
+- Ngày cấp.
+- Con dấu Maison Ø.
+
+Bên phải:
+- Form đăng nhập.
+- Form đăng ký.
+- Nút chuyển qua lại giữa hai chế độ.
+
+
+B. Thiết kế thẻ thành viên
+
+Thẻ sử dụng tông giấy cũ:
+
+- Nền kem.
+- Dòng kẻ như giấy hồ sơ.
+- Màu đỏ rượu cho dấu.
+- Font serif cho phần tên.
+- Box-shadow tạo cảm giác thẻ giấy nằm trên bàn.
+
+Khi người dùng nhập tên vào form, JavaScript cập nhật trực tiếp tên trên thẻ.
+
+Số thẻ cũng được tạo từ tên đăng nhập để mỗi tài khoản có một số khác nhau.
+
+
+C. Form đăng nhập
+
+Form gồm:
+
+- Tên đăng nhập.
+- Mật khẩu.
+- Nút hiện/ẩn mật khẩu.
+- Nút “Xuất trình thẻ”.
+
+Khi gửi form:
+
+1. Lấy danh sách tài khoản trong maison_users.
+2. Kiểm tra tên đăng nhập.
+3. Băm mật khẩu rồi so sánh với dữ liệu đã lưu.
+4. Nếu đúng thì lưu phiên đăng nhập vào maison_session.
+5. Chuyển người dùng về um.html.
+
+Nếu sai, website hiện thông báo lỗi và tạo hiệu ứng rung / đóng dấu lên thẻ.
+
+
+D. Form đăng ký
+
+Form gồm:
+
+- Họ và tên.
+- Tên đăng nhập.
+- Mật khẩu.
+- Nhập lại mật khẩu.
+- Thanh đo độ mạnh mật khẩu.
+
+JavaScript kiểm tra:
+
+- Tên đăng nhập có đủ độ dài.
+- Tên đăng nhập có hợp lệ.
+- Mật khẩu đủ ký tự.
+- Hai mật khẩu giống nhau.
+- Tài khoản chưa tồn tại.
+
+Sau khi hợp lệ:
+
+1. Mật khẩu được băm.
+2. Tài khoản được lưu vào maison_users trong localStorage.
+3. Thẻ thành viên được cập nhật.
+4. Hiện hiệu ứng đóng dấu xác nhận.
+
+
+E. Hiệu ứng trang đăng nhập
+
+Để trang không bị giống một form khô cứng, giao diện có thêm:
+
+- Thẻ rơi xuống khi mở trang.
+- Thẻ nghiêng theo vị trí chuột.
+- Thẻ treo và lay nhẹ.
+- Gõ bàn phím làm thẻ rung nhẹ.
+- Các hạt bụi chuyển động.
+- Vòng tròn trang trí quay chậm.
+- Ánh sáng trên panel đi theo chuột.
+- Input có đường sáng chạy khi focus.
+- Nút có hiệu ứng ánh sáng quét ngang.
+- Form xuất hiện lần lượt bằng animation.
+
+3. THIẾT KẾ TRANG GIỎ HÀNG
+Mục đích:
+Trang giỏ hàng lấy dữ liệu sản phẩm người dùng đã chọn ở um.html, tính giá và cho phép nhập thông tin để đặt hàng.
+
+
+A. Header
+
+Header giữ cùng phong cách với trang chủ để website đồng bộ.
+
+Bao gồm:
+
+- Logo Maison Ø.
+- Link về Cửa hàng.
+- Link Giỏ hàng.
+- Link Đăng nhập.
+
+Nếu đã đăng nhập, link đăng nhập đổi thành tên người dùng và nút thoát.
+
+
+B. Kiểm tra trạng thái giỏ hàng
+
+JavaScript đọc maison_cart từ localStorage.
+
+Có 3 trường hợp:
+
+1. Giỏ hàng trống:
+Hiện thông báo “Giỏ hàng trống” và nút quay về bộ sưu tập.
+
+2. Có sản phẩm nhưng chưa đăng nhập:
+Hiện yêu cầu đăng nhập trước khi thanh toán.
+
+3. Có sản phẩm và đã đăng nhập:
+Hiển thị toàn bộ sản phẩm và form đặt hàng.
+
+
+C. Hiển thị sản phẩm
+
+Mỗi dòng sản phẩm gồm:
+
+- Biểu tượng.
+- Xuất xứ.
+- Tên hiện vật.
+- Giá hiện tại.
+- Giá gốc nếu đang giảm.
+- Nút Xóa.
+
+Giá được tính lại dựa trên thời gian giảm giá đã lưu ở maison_sale_end.
+
+Nhờ vậy, giá trong giỏ hàng luôn khớp với giá đang hiển thị ở trang chủ.
+
+
+D. Tính tổng tiền
+
+JavaScript dùng reduce() để tính:
+
+- Tạm tính theo giá gốc.
+- Số tiền được giảm.
+- Tổng cộng theo giá hiện tại.
+
+Kết quả được định dạng theo tiền Việt Nam bằng toLocaleString("vi-VN").
+
+
+E. Xóa sản phẩm
+
+Khi người dùng bấm “Xóa”:
+
+1. Lấy id sản phẩm.
+2. Loại id đó khỏi maison_cart.
+3. Lưu mảng mới vào localStorage.
+4. Gọi lại hàm render().
+5. Giao diện cập nhật ngay mà không cần tải lại trang.
+
+
+F. Form đặt hàng
+
+Form gồm:
+
+- Họ tên.
+- Số điện thoại.
+- Địa chỉ nhận hàng.
+- Phương thức thanh toán.
+
+Tên người dùng được điền sẵn từ phiên đăng nhập.
+
+Trước khi đặt hàng, JavaScript kiểm tra các trường bắt buộc.
+
+Nếu thiếu thông tin, website hiển thị lỗi ngay trong form.
+
+
+G. Xác nhận đơn hàng
+
+Khi form hợp lệ:
+
+1. Tạo một mã đơn hàng ngẫu nhiên dạng MØ-XXXXXX.
+2. Lấy lại danh sách sản phẩm trong giỏ.
+3. Lưu tên sản phẩm và giá thực tế tại thời điểm mua.
+4. Tính tổng tiền.
+5. Tạo object đơn hàng.
+6. Thêm object vào maison_orders trong localStorage.
+7. Xóa maison_cart.
+8. Hiện màn hình “Đặt hàng thành công”.
+
+Phần xác nhận gồm:
+
+- Dấu tick.
+- Thông báo thành công.
+- Mã đơn hàng.
+- Nút quay về cửa hàng.
+
+
+H. Hiệu ứng trang giỏ hàng
+
+Các hiệu ứng được thiết kế nhẹ để không làm rối phần thanh toán:
+
+- Background gradient chuyển động.
+- Glow lớn ở hai góc.
+- Header có blur.
+- Card sản phẩm trượt nhẹ khi hover.
+- Biểu tượng sản phẩm phóng to nhẹ.
+- Ánh sáng quét trên nút.
+- Khung đặt hàng có shimmer.
+- Fade-up khi mở trang.
+- Dấu tick bật lên khi đặt hàng thành công.
+- Responsive trên tablet và điện thoại
+
+4. KẾT NỐI 3 FILE HTML
+
+Ba trang hoạt động với nhau bằng localStorage.
+
+Các dữ liệu chính:
+
+maison_users
+- Lưu tài khoản đã đăng ký.
+
+maison_session
+- Lưu người dùng đang đăng nhập.
+
+maison_cart
+- Lưu id các sản phẩm trong giỏ.
+
+maison_sale_end
+- Lưu thời gian kết thúc khuyến mãi.
+
+maison_orders
+- Lưu các đơn hàng đã đặt.
+
+Luồng sử dụng:
+
+dang-nhap.html
+→ đăng nhập hoặc tạo tài khoản
+→ lưu maison_session
+
+um.html
+→ đọc maison_session
+→ mở khóa bộ sưu tập
+→ người dùng thêm sản phẩm
+→ lưu vào maison_cart
+
+gio-hang.html
+→ đọc maison_cart
+→ kiểm tra maison_session
+→ tính tổng tiền
+→ người dùng đặt hàng
+→ lưu vào maison_orders
+→ xóa maison_cart
+
+5. PHONG CÁCH THIẾT KẾ CHUNG
+
+Màu chủ đạo:
+
+- Đen nâu: làm nền.
+- Nâu đậm: tạo cảm giác đồ gỗ và kho cũ.
+- Kem: mô phỏng giấy cổ.
+- Vàng đồng: dùng cho chi tiết nổi bật.
+- Đỏ rượu: dùng cho con dấu và cảnh báo.
+
+Font chữ:
+
+- Cormorant Garamond cho tiêu đề, tên sản phẩm và các phần mang tính cổ điển.
+- Montserrat cho nội dung, nút và form để dễ đọc.
+
+Bố cục:
+
+- Flexbox dùng cho header, các hàng và các phần ngang.
+- CSS Grid dùng cho danh sách sản phẩm, thống kê và bố cục hai cột.
+- position absolute / relative dùng cho các lớp trang trí.
+- @media dùng để chuyển giao diện sang tablet và điện thoại.
+
+Hiệu ứng:
+
+- transition và transform cho hover.
+- @keyframes cho chuyển động lặp.
+- box-shadow tạo chiều sâu.
+- linear-gradient và radial-gradient tạo ánh sáng.
+- IntersectionObserver tạo hiệu ứng xuất hiện khi cuộn.
+- Canvas tạo bụi vàng.
+- localStorage giúp dữ liệu vẫn giữ nguyên khi chuyển giữa 3 trang.
+
+Kết quả cuối cùng là một website bán đồ cổ có giao diện thống nhất giữa cả ba trang, vừa có chức năng mua hàng cơ bản vừa giữ được cảm giác của một kho lưu trữ hiện vật lâu đời.

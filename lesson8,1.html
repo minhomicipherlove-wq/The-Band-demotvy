@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grid</title>
+</head>
+<style>
+    .container{
+        display: grid;
+        /* hai cái auto tương đương với chia ra 2,3 hàng ngang từ 1 hàng 1 xuống 2 thêm 1 auto nữa sẽ được từ hàng 1,2 xuống 3,4 tương tự */
+        /* grid-template-columns này cũng có thể ghi là 50px 100px 150px auto... nó sẽ chia cho bạn */
+        grid-template-columns: auto auto auto ; 
+        background-color: aqua;
+        border-radius: 10px;
+        /* gird-row-gap là khẳng cách cách nhau của hàng ngang với nhau */
+        grid-row-gap:5px ;
+        /* grid-column-gap là khoảng cách của hàng dọc  */
+        grid-column-gap: 5px;
+        /* hoặc 
+        grid-gap: 10px 15px;     ở này là 10px là khoẳng cách của hàng ngang ; 15px là khẳng cách của hàng dọc*/
+
+    }
+    .item{
+        background-color: rgb(240, 197, 206);
+        border: 1px solid rgb(247, 120, 137);
+        padding: 20px;
+        font-size: 30px;
+        text-align: center;
+    }
+    .item1, .item6{
+        background-color: brown;
+        grid-row-start: 1;
+        grid-row-end: 3;
+    /* ...start 1 là vị trí điểm bắt đầu của cột;  ...end 3 là cột kết thúc  đổi row hay column cx dc*/
+
+    }
+</style>
+<body>
+    <div class="container">
+        <div class="item1">1</div>
+        <div class="item2">2</div>
+        <div class="item3">3</div>
+        <div class="item4">4</div>
+        <div class="item5">5</div>
+        <div class="item6">6</div>
+        <div class="item7">7</div>
+        <div class="item8">8</div>
+        <div class="item9">9</div>
+        
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="tải xuống.png" type="image/x-icon">
+    <title>🍽️ Menu đặt món</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #f4e8ff, #fff4fb);
+            color: #4a315c;
+        }
+
+        header {
+            text-align: center;
+            padding: 35px 20px;
+            background: linear-gradient(135deg, #8e5ab7, #b982d4);
+            color: white;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 38px;
+        }
+
+        header p {
+            margin-top: 10px;
+            font-size: 17px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 30px auto;
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .title h2 {
+            color: #70458d;
+        }
+
+        /* MENU */
+        .menu {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .food {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(100, 60, 120, 0.12);
+            transition: 0.3s;
+            border: 3px solid transparent;
+        }
+
+        .food:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 25px rgba(100, 60, 120, 0.2);
+        }
+
+        .food.selected {
+            border-color: #a56bc5;
+            transform: translateY(-5px);
+        }
+
+        .food img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .food-info {
+            padding: 17px;
+        }
+
+        .food-info h3 {
+            margin: 0 0 8px;
+            color: #70458d;
+        }
+
+        .food-info p {
+            color: #777;
+        }
+
+        .price {
+            font-weight: bold;
+            color: #a04fc2;
+            font-size: 18px;
+        }
+
+        .food label {
+            display: block;
+            margin-top: 12px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .food input[type="checkbox"] {
+            transform: scale(1.3);
+            margin-right: 8px;
+            accent-color: #9b62bd;
+        }
+
+        /* ORDER OPTIONS */
+        .order-box {
+            background: white;
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 18px;
+            box-shadow: 0 6px 18px rgba(100, 60, 120, 0.12);
+        }
+
+        .order-box h2 {
+            margin-top: 0;
+            color: #70458d;
+        }
+
+        .option {
+            margin: 18px 0;
+            padding: 15px;
+            background: #faf5fd;
+            border-radius: 12px;
+        }
+
+        .option label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="date"],
+        input[type="color"],
+        input[type="number"],
+        input[type="time"],
+        input[type="datetime-local"],
+        input[type="month"] {
+            padding: 9px;
+            border: 1px solid #d7c1e2;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="date"],
+        input[type="time"],
+        input[type="datetime-local"],
+        input[type="month"] {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        input[type="number"] {
+            width: 100px;
+        }
+
+        .radio-group label {
+            display: inline-block;
+            margin-right: 20px;
+        }
+
+        .range-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        input[type="range"] {
+            accent-color: #9b62bd;
+            width: 250px;
+        }
+
+        output {
+            font-weight: bold;
+            color: #8a4dac;
+            min-width: 40px;
+        }
+
+        /* BUTTON */
+        .order-btn {
+            width: 100%;
+            padding: 16px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 12px;
+            background: #9b62bd;
+            color: white;
+            font-size: 19px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .order-btn:hover:not(:disabled) {
+            background: #7d479e;
+            transform: scale(1.02);
+        }
+
+        .order-btn:disabled {
+            background: #cbb5d4;
+            cursor: not-allowed;
+        }
+
+        /* LOADING */
+        #loading {
+            display: none;
+            text-align: center;
+            background: white;
+            margin-top: 30px;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 6px 18px rgba(100, 60, 120, 0.12);
+        }
+
+        .chef {
+            font-size: 65px;
+            animation: cook 1s infinite alternate;
+        }
+
+        @keyframes cook {
+            from {
+                transform: rotate(-8deg);
+            }
+            to {
+                transform: rotate(8deg);
+            }
+        }
+
+        #loading h2 {
+            color: #70458d;
+        }
+
+        #status {
+            font-size: 17px;
+            margin: 15px 0;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 22px;
+            background: #eee;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        #progressBar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #9b62bd, #d49ee8);
+            transition: width 0.3s;
+        }
+
+        #percent {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+            color: #8a4dac;
+        }
+
+        /* RESULT */
+        #result {
+            display: none;
+            margin-top: 30px;
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 6px 18px rgba(100, 60, 120, 0.12);
+            text-align: center;
+        }
+
+        #result h2 {
+            color: #70458d;
+        }
+
+        #resultFoods {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .result-food {
+            background: #faf5fd;
+            border-radius: 15px;
+            padding: 15px;
+        }
+
+        .result-food img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .result-food h3 {
+            color: #70458d;
+        }
+
+        /* REVIEW */
+        #review {
+            display: none;
+            margin-top: 30px;
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 6px 18px rgba(100, 60, 120, 0.12);
+            text-align: center;
+        }
+
+        #review h2 {
+            color: #70458d;
+        }
+
+        .stars label {
+            display: inline-block;
+            font-size: 35px;
+            cursor: pointer;
+            filter: grayscale(1);
+            transition: 0.2s;
+        }
+
+        .stars input {
+            display: none;
+        }
+
+        .stars label:hover {
+            transform: scale(1.2);
+            filter: grayscale(0);
+        }
+
+        .stars input:checked + label {
+            filter: grayscale(0);
+        }
+
+        .review-text {
+            width: 90%;
+            max-width: 500px;
+            height: 100px;
+            margin: 20px auto;
+            padding: 12px;
+            border: 1px solid #d7c1e2;
+            border-radius: 10px;
+            resize: none;
+            font-family: Arial;
+        }
+
+        .submit-review {
+            display: block;
+            margin: auto;
+            padding: 13px 30px;
+            border: none;
+            border-radius: 10px;
+            background: #9b62bd;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #thankYou {
+            display: none;
+            color: #8a4dac;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 800px) {
+            .menu {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 550px) {
+            .menu,
+            #resultFoods {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🍽️ MENU ĐẶT MÓN</h1>
+    <p>Chọn món bạn thích, bếp sẽ lo phần còn lại 👨‍🍳</p>
+</header>
+
+<div class="container">
+
+    <div class="title">
+        <h2>🍴 Hôm nay ăn gì?</h2>
+        <p>Hãy chọn đúng <b>2 món</b> để bắt đầu nấu.</p>
+        <p>Đã chọn: <b id="count">0</b>/2</p>
+    </div>
+
+    <!-- MENU 6 MÓN -->
+    <div class="menu">
+
+        <div class="food">
+            <img src="mon1.png">
+            <div class="food-info">
+                <h3>🍰 Bánh Kem</h3>
+                <p>Bánh kem pu dâu béo ngậy.</p>
+                <span class="price">45.000đ</span>
+
+                <label>
+                    <input type="checkbox"
+                           class="food-check"
+                           value="Bánh Kem"
+                           data-image="mon1.png">
+                    Chọn món
+                </label>
+            </div>
+        </div>
+
+        <div class="food">
+            <img src="mon2.png">
+            <div class="food-info">
+                <h3>🍕 Donut</h3>
+                <p>Donut nướng phủ socola.</p>
+                <span class="price">65.000đ</span>
+
+                <label>
+                    <input type="checkbox"
+                           class="food-check"
+                           value="Donut"
+                           data-image="mon2.png">
+                    Chọn món
+                </label>
+            </div>
+        </div>
+
+        <div class="food">
+            <img src="mon3.png">
+            <div class="food-info">
+                <h3>🍥 Bánh Macaron</h3>
+                <p>Bánh macaron mềm mịn, thơm ngon.</p>
+                <span class="price">50.000đ</span>
+
+                <label>
+                    <input type="checkbox"
+                           class="food-check"
+                           value="Bánh Macaron"
+                           data-image="mon3.png">
+                    Chọn món
+                </label>
+            </div>
+        </div>
+
+        <div class="food">
+            <img src="mon4.png">
+            <div class="food-info">
+                <h3>🥞 Bánh Pancake</h3>
+                <p>Bánh pancake rưới mật ong.</p>
+                <span class="price">45.000đ</span>
+
+                <label>
+                    <input type="checkbox"
+                           class="food-check"
+                           value="Bánh Pancake"
+                           data-image="mon4.png">
+                    Chọn món
+                </label>
+            </div>
+        </div>
+
+        <div class="food">
+            <img src="mon5.png">
+            <div class="food-info">
+                <h3>🥗 Salat</h3>
+                <p>Salat rau củ tươi ngon.</p>
+                <span class="price">40.000đ</span>
+
+                <label>
+                    <input type="checkbox"
+                           class="food-check"
+                           value="Salat"
+                           data-image="mon5.png">
+                    Chọn món
+                </label>
+            </div>
+        </div>
+
+        <div class="food">
+            <img src="mon6.png">
+            <div class="food-info">
+                <h3>🍕 Pizza</h3>
+                <p>Pizza phô mai nóng hổi.</p>
+                <span class="price">50.000đ</span>
+
+                <label>
+                    <input type="checkbox"
+                           class="food-check"
+                           value="Pizza"
+                           data-image="mon6.png">
+                    Chọn món
+                </label>
+            </div>
+        </div>
+
+    </div>
+
+
+        <input
+            type="submit"
+            value="🍳 ĐẶT MÓN"
+            class="order-btn"
+            id="orderBtn"
+            disabled
+        >
+
+    </div>
+
+    <!-- ĐANG NẤU -->
+    <div id="loading">
+
+        <div class="chef">🍳</div>
+
+        <h2>Đang chuẩn bị món...</h2>
+
+        <p id="status">👨‍🍳 Đang nhận đơn...</p>
+
+        <div class="progress-container">
+            <div id="progressBar"></div>
+        </div>
+
+        <span id="percent">0%</span>
+
+    </div>
+
+    <!-- KẾT QUẢ -->
+    <div id="result">
+
+        <h2>✨ Món của bạn đã sẵn sàng!</h2>
+        <p>Đầu bếp đã hoàn thành đơn hàng 🍽️</p>
+
+        <div id="resultFoods"></div>
+
+    </div>
+
+    <!-- ĐÁNH GIÁ -->
+    <div id="review">
+
+        <h2>⭐ Đánh giá món ăn</h2>
+
+        <p>Bạn thấy món ăn hôm nay thế nào?</p>
+
+        <div class="stars">
+
+            <input type="radio" id="star1" name="rating" value="1">
+            <label for="star1">⭐</label>
+
+            <input type="radio" id="star2" name="rating" value="2">
+            <label for="star2">⭐</label>
+
+            <input type="radio" id="star3" name="rating" value="3">
+            <label for="star3">⭐</label>
+
+            <input type="radio" id="star4" name="rating" value="4">
+            <label for="star4">⭐</label>
+
+            <input type="radio" id="star5" name="rating" value="5">
+            <label for="star5">⭐</label>
+
+        </div>
+
+        <textarea
+            class="review-text"
+            placeholder="Viết nhận xét của bạn..."
+        ></textarea>
+
+        <input
+            type="submit"
+            value="Gửi đánh giá 💜"
+            class="submit-review"
+            onclick="sendReview()"
+        >
+
+        <p id="thankYou">
+            💜 Cảm ơn bạn đã đánh giá!
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+
+    //=========================/CHỌN MÓN/ =========================//
+
+    const checkboxes = document.querySelectorAll(".food-check");
+    const count = document.getElementById("count");
+    const orderBtn = document.getElementById("orderBtn");
+
+    checkboxes.forEach(function(checkbox) {
+
+        checkbox.addEventListener("change", function() {
+
+            let food = this.closest(".food");
+
+            if (this.checked) {
+                food.classList.add("selected");
+            } else {
+                food.classList.remove("selected");
+            }
+
+            let selected = document.querySelectorAll(".food-check:checked");
+
+            if (selected.length > 2) {
+
+                this.checked = false;
+                food.classList.remove("selected");
+
+                alert("🍽️ Chỉ được chọn tối đa 2 món thôi!");
+
+            }
+
+            selected = document.querySelectorAll(".food-check:checked");
+
+            count.innerText = selected.length;
+
+            if (selected.length === 2) {
+                orderBtn.disabled = false;
+                orderBtn.value = "🍳 BẮT ĐẦU NẤU";
+            } else {
+                orderBtn.disabled = true;
+                orderBtn.value = "🍳 HÃY CHỌN 2 MÓN";
+            }
+
+        });
+
+    });
+
+
+    // =========================
+    // BẮT ĐẦU NẤU
+    // =========================
+
+    orderBtn.addEventListener("click", function() {
+
+        let selected = document.querySelectorAll(".food-check:checked");
+
+        if (selected.length !== 2) {
+            return;
+        }
+
+        orderBtn.disabled = true;
+
+        document.getElementById("loading").style.display = "block";
+
+        document.getElementById("loading").scrollIntoView({
+            behavior: "smooth"
+        });
+
+        let progress = 0;
+
+        let progressBar = document.getElementById("progressBar");
+        let percent = document.getElementById("percent");
+        let status = document.getElementById("status");
+
+        let statuses = [
+            "👨‍🍳 Đang nhận đơn...",
+            "🥬 Đang chuẩn bị nguyên liệu...",
+            "🔪 Đang sơ chế nguyên liệu...",
+            "🔥 Đang nấu món...",
+            "🍳 Đang hoàn thiện món...",
+            "✨ Sắp xong rồi...",
+            "🎉 Món ăn đã hoàn thành!"
+        ];
+
+        let statusIndex = 0;
+
+        /*
+            15 giây:
+            15000 / 100 = 150ms mỗi %
+        */
+
+        let timer = setInterval(function() {
+
+            progress++;
+
+            progressBar.style.width = progress + "%";
+            percent.innerText = progress + "%";
+
+            if (progress % 15 === 0 && statusIndex < statuses.length - 1) {
+
+                statusIndex++;
+
+                status.innerText = statuses[statusIndex];
+
+            }
+
+            if (progress >= 100) {
+
+                clearInterval(timer);
+
+                setTimeout(function() {
+
+                    showResult(selected);
+
+                }, 800);
+
+            }
+
+        }, 150);
+
+    });
+
+
+    // =========================
+    // HIỆN MÓN ĐÃ NẤU
+    // =========================
+
+    function showResult(selected) {
+
+        document.getElementById("loading").style.display = "none";
+
+        let resultFoods = document.getElementById("resultFoods");
+
+        resultFoods.innerHTML = "";
+
+        selected.forEach(function(food) {
+
+            let name = food.value;
+
+            let image = food.dataset.image;
+
+            resultFoods.innerHTML += `
+
+                <div class="result-food">
+
+                    <img src="${image}">
+
+                    <h3>🍽️ ${name}</h3>
+
+                    <p>✅ Đã chuẩn bị xong!</p>
+
+                </div>
+
+            `;
+
+        });
+
+        document.getElementById("result").style.display = "block";
+
+        setTimeout(function() {
+
+            document.getElementById("review").style.display = "block";
+
+            document.getElementById("review").scrollIntoView({
+                behavior: "smooth"
+            });
+
+        }, 800);
+
+    }
+
+
+    // =========================
+    // ĐÁNH GIÁ
+    // =========================
+
+    function sendReview() {
+
+        let rating = document.querySelector(
+            'input[name="rating"]:checked'
+        );
+
+        if (!rating) {
+
+            alert("⭐ Hãy chọn số sao trước nhé!");
+
+            return;
+
+        }
+
+        document.getElementById("thankYou").style.display = "block";
+
+    }
+
+</script>
+
+</body>
+</html>

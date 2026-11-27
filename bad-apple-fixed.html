@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bad Apple!! — Pixels / Edges / Curves / Fill / Sound</title>
+<style>
+:root{--bg:#090914;--panel:#111121;--line:#29293c;--pink:#9b8cff;--cyan:#62ead7;--muted:#9a9ab1;--white:#f4f4ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:14px/1.4 Inter,Segoe UI,Arial,sans-serif}
+header{height:44px;display:flex;align-items:center;justify-content:center;gap:5px;position:sticky;top:0;background:#090914eF;border-bottom:1px solid #25253a;z-index:5}
+.step{font-size:11px;font-weight:800;letter-spacing:.08em;padding:6px 10px;border:1px solid #35354a;border-radius:14px;color:#c3c3d4;background:#121222}
+.step.active{background:var(--pink);border-color:var(--pink);color:white}
+main{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:14px;padding:14px;max-width:1500px;margin:auto}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px;min-width:0}
+h1{font-size:23px;margin:0 0 5px}h2{font-size:14px;margin:0 0 10px;color:#dfe0ff}p{color:var(--muted);margin:5px 0 12px}
+label{display:block;color:#c4c4d8;font-size:12px;margin:10px 0 5px}
+input[type=file]{width:100%;font-size:12px;color:#c8c8db}
+input[type=range]{width:100%;accent-color:var(--pink)}
+button{background:#1b1b2c;color:var(--white);border:1px solid #3a3a53;border-radius:8px;padding:9px 11px;cursor:pointer;font-weight:650}
+button:hover{border-color:var(--pink)}button.primary{background:var(--pink);border-color:var(--pink)}
+.row{display:flex;gap:7px;flex-wrap:wrap}.row button{flex:1}
+small{color:var(--muted)}.stat{display:flex;justify-content:space-between;margin-top:8px;color:#b7b7cd;font-size:12px}
+.stageWrap{min-width:0}.stage{width:100%;aspect-ratio:1.28;position:relative;background:#0b0b18;border:1px solid #27273b;border-radius:12px;overflow:hidden}
+canvas{width:100%;height:100%;display:block}
+.overlay{position:absolute;inset:0;pointer-events:none;display:flex;align-items:flex-end;justify-content:space-between;padding:12px;color:#77778e;font-size:11px;letter-spacing:.12em}
+.timeline{display:flex;gap:5px;overflow-x:auto;padding:10px 0 2px}
+.thumb{flex:0 0 58px;height:44px;border:1px solid #38384e;border-radius:5px;background:#090914;display:grid;place-items:center;color:#77778f;font-size:11px;overflow:hidden}
+.thumb.active{border:2px solid var(--pink);color:white}
+.status{margin-top:10px;padding:10px;border-radius:8px;background:#0b0b17;color:#c3c3d7;font-size:12px;min-height:38px}
+.check{display:flex;align-items:center;gap:8px;font-size:12px;color:#c4c4d8;margin:10px 0}.check input{accent-color:var(--pink)}
+footer{padding:0 14px 18px;color:#77778e;text-align:center;font-size:11px}
+@media(max-width:800px){main{grid-template-columns:1fr}.stage{aspect-ratio:1}}
+</style>
+</head>
+<body>
+<header>
+  <span class="step active" data-step="0">PIXELS</span><span>—</span>
+  <span class="step" data-step="1">EDGES</span><span>—</span>
+  <span class="step" data-step="2">CURVES</span><span>—</span>
+  <span class="step" data-step="3">FILL</span><span>—</span>
+  <span class="step" data-step="4">SOUND</span>
+</header>
+<main>
+  <aside class="panel">
+    <h1>Bad Apple!!</h1>
+    <p>Biến video hoặc ảnh thành đường viền silhouette, rồi phát theo nhạc. Một xưởng hiệu ứng mini chạy ngay trên trình duyệt.</p>
+    <h2>01 / Nguồn hình</h2>
+    <label for="videoFile">Chọn video (MP4/WebM) — tùy chọn</label>
+    <input id="videoFile" type="file" accept="video/*">
+    <label for="imageFile">Hoặc chọn một ảnh</label>
+    <input id="imageFile" type="file" accept="image/*">
+    <label for="audioFile">File nhạc (MP3/WAV/OGG) — tùy chọn</label>
+    <input id="audioFile" type="file" accept="audio/*">
+    <div class="row" style="margin-top:12px">
+      <button id="play" class="primary">▶ PHÁT</button>
+      <button id="pause">Ⅱ DỪNG</button>
+    </div>
+    <h2 style="margin-top:18px">02 / Kiểu hiển thị</h2>
+    <label for="mode">Chế độ</label>
+    <select id="mode" style="width:100%;padding:9px;background:#171728;color:white;border:1px solid #3a3a53;border-radius:8px">
+      <option value="edges">Đường viền màu</option>
+      <option value="silhouette">Silhouette đen trắng</option>
+      <option value="fill">Tô mảng đen trắng</option>
+      <option value="pixels">Pixel / lưới</option>
+    </select>
+    <label for="threshold">Ngưỡng tương phản <span id="thresholdVal">110</span></label>
+    <input id="threshold" type="range" min="25" max="220" value="110">
+    <label for="detail">Độ chi tiết <span id="detailVal">3</span></label>
+    <input id="detail" type="range" min="1" max="10" value="3">
+    <label for="speed">Tốc độ khung hình <span id="speedVal">30 FPS</span></label>
+    <input id="speed" type="range" min="2" max="60" value="30">
+    <label class="check"><input id="grid" type="checkbox" checked> Hiện lưới tọa độ</label>
+    <label class="check"><input id="react" type="checkbox" checked> Nhấp nháy theo nhạc</label>
+    <div class="row">
+      <button id="fullscreen">⛶ Toàn màn hình</button>
+      <button id="reset">↺ Đặt lại</button>
+    </div>
+    <div class="status" id="status">Chưa có media. Chọn video/ảnh để bắt đầu; nếu chưa chọn, hiệu ứng mẫu vẫn chạy.</div>
+    <div class="stat"><span>Khung hình</span><strong id="frame">001</strong></div>
+    <div class="stat"><span>Mức âm thanh</span><strong id="energy">0%</strong></div>
+  </aside>
+  <section class="stageWrap">
+    <div class="stage" id="stage">
+      <canvas id="view" width="960" height="750"></canvas>
+      <div class="overlay"><span>BAD APPLE!! / LIVE TRACE</span><span id="clock">00:00</span></div>
+    </div>
+    <div class="timeline" id="timeline"></div>
+    <div class="stat"><span>PIXELS → EDGES → CURVES → FILL</span><span>LOCAL VISUALIZER</span></div>
+  </section>
+</main>
+<footer>Chạy cục bộ trong trình duyệt. Video/nhạc được xử lý trên máy bạn, không tải lên máy chủ.</footer>
+<video id="video" playsinline muted loop style="display:none"></video>
+<audio id="audio" loop></audio>
+<canvas id="source" width="480" height="375" hidden></canvas>
+<script>
+(() => {
+const $=id=>document.getElementById(id);
+const view=$('view'), ctx=view.getContext('2d');
+const src=$('source'), sctx=src.getContext('2d',{willReadFrequently:true});
+const video=$('video'), audio=$('audio');
+let still=null, videoURL=null, audioURL=null, playing=false, raf=0, lastFrame=0, frameNo=0, energy=0, audioCtx=null, analyser=null, freq=null, beat=0;
+const W=480,H=375;
+function status(t){$('status').textContent=t}
+function fitCanvas(){const dpr=Math.min(devicePixelRatio||1,2),r=$('stage').getBoundingClientRect();view.width=Math.round(r.width*dpr);view.height=Math.round(r.height*dpr)}
+addEventListener('resize',fitCanvas);fitCanvas();
+$('threshold').oninput=e=>$('thresholdVal').textContent=e.target.value;
+$('detail').oninput=e=>$('detailVal').textContent=e.target.value;
+$('speed').oninput=e=>$('speedVal').textContent=e.target.value+' FPS';
+function revoke(url){if(url)URL.revokeObjectURL(url)}
+$('videoFile').onchange=e=>{
+ const f=e.target.files[0];if(!f)return;
+ revoke(videoURL);videoURL=URL.createObjectURL(f);video.src=videoURL;video.load();still=null;
+ video.onloadeddata=()=>{status('Video đã tải: '+f.name+' · nhấn PHÁT để bắt đầu.');makeThumbs()};
+};
+$('imageFile').onchange=e=>{
+ const f=e.target.files[0];if(!f)return;
+ const im=new Image();im.onload=()=>{still=im;video.pause();status('Ảnh đã tải: '+f.name);makeThumbs()};im.src=URL.createObjectURL(f);
+};
+$('audioFile').onchange=e=>{
+ const f=e.target.files[0];if(!f)return;
+ revoke(audioURL);audioURL=URL.createObjectURL(f);audio.src=audioURL;audio.load();status('Nhạc đã tải: '+f.name+' · nhấn PHÁT.');
+};
+async function initAudio(){
+ if(!audio.src)return;
+ if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();analyser=audioCtx.createAnalyser();analyser.fftSize=256;analyser.smoothingTimeConstant=.75;audioCtx.createMediaElementSource(audio).connect(analyser);analyser.connect(audioCtx.destination);freq=new Uint8Array(analyser.frequencyBinCount)}
+ if(audioCtx.state==='suspended')await audioCtx.resume();
+}
+$('play').onclick=async()=>{
+ playing=true;
+ try{
+  if(audio.src){await initAudio();await audio.play()}
+  if(video.src)await video.play();
+  status(audio.src?'Đang phát hình và nhạc. Nhịp sáng được lấy từ âm thanh.':'Đang chạy hình. Chọn nhạc nếu muốn hiệu ứng phản ứng theo âm thanh.');
+ }catch(e){status('Trình duyệt chưa phát được media. Thử bấm PHÁT lần nữa hoặc chọn file khác.')}
+ cancelAnimationFrame(raf);render();
+};
+$('pause').onclick=()=>{playing=false;video.pause();audio.pause();cancelAnimationFrame(raf);status('Đã tạm dừng.')};
+$('fullscreen').onclick=()=>{const el=$('stage');if(!document.fullscreenElement)el.requestFullscreen?.();else document.exitFullscreen?.()};
+$('reset').onclick=()=>{frameNo=0;lastFrame=0;status('Đã đặt lại bộ đếm khung hình.')};
+$('mode').onchange=()=>document.querySelectorAll('.step').forEach((el,i)=>el.classList.toggle('active',i===({pixels:0,edges:1,curves:2,fill:3}[ $('mode').value]??1)));
+function makeThumbs(){
+ const tl=$('timeline');tl.innerHTML='';
+ for(let i=1;i<=12;i++){const d=document.createElement('div');d.className='thumb'+(i===1?' active':'');d.textContent=String(i).padStart(2,'0');tl.appendChild(d)}
+}
+makeThumbs();
+function drawGrid(w,h){
+ if(!$('grid').checked)return;
+ ctx.save();ctx.strokeStyle='rgba(170,170,205,.10)';ctx.lineWidth=1;
+ const step=Math.max(18,Math.round(w/24));
+ for(let x=0;x<w;x+=step){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}
+ for(let y=0;y<h;y+=step){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+ ctx.strokeStyle='rgba(200,200,225,.35)';ctx.beginPath();ctx.moveTo(w/2,0);ctx.lineTo(w/2,h);ctx.moveTo(0,h/2);ctx.lineTo(w,h/2);ctx.stroke();
+ ctx.restore()
+}
+function getFrame(){
+ sctx.fillStyle='#fff';sctx.fillRect(0,0,W,H);
+ if(video.src&&video.readyState>=2){
+  const scale=Math.max(W/video.videoWidth,H/video.videoHeight),iw=video.videoWidth*scale,ih=video.videoHeight*scale;
+  sctx.drawImage(video,(W-iw)/2,(H-ih)/2,iw,ih);
+ }else if(still){
+  const scale=Math.min(W/still.width,H/still.height),iw=still.width*scale,ih=still.height*scale;
+  sctx.drawImage(still,(W-iw)/2,(H-ih)/2,iw,ih);
+ }else{
+  // Built-in moving silhouette-like sample, so it works immediately without assets.
+  const t=performance.now()/1000,cx=W/2+Math.sin(t*1.1)*25,cy=H/2+Math.cos(t*1.5)*8;
+  sctx.fillStyle='#111';
+  sctx.beginPath();sctx.ellipse(cx,cy-24,18,22,.1,0,Math.PI*2);sctx.fill();
+  sctx.beginPath();sctx.moveTo(cx-22,cy-5);sctx.quadraticCurveTo(cx-32,cy+15,cx-23,cy+48);sctx.lineTo(cx+16,cy+50);sctx.quadraticCurveTo(cx+30,cy+10,cx+18,cy-5);sctx.closePath();sctx.fill();
+  sctx.beginPath();sctx.moveTo(cx-8,cy+45);sctx.lineTo(cx-28,cy+78);sctx.lineTo(cx-16,cy+80);sctx.lineTo(cx+2,cy+55);sctx.moveTo(cx+10,cy+48);sctx.lineTo(cx+24,cy+76);sctx.lineTo(cx+35,cy+73);sctx.lineTo(cx+18,cy+42);sctx.strokeStyle='#111';sctx.lineWidth=9;sctx.stroke();
+ }
+ return sctx.getImageData(0,0,W,H)
+}
+function render(){
+ if(!playing)return;
+ raf=requestAnimationFrame(render);
+ const now=performance.now(),fps=+ $('speed').value;
+ if(now-lastFrame<1000/fps)return;lastFrame=now;frameNo++;
+ if(analyser&&freq&&$('react').checked&&!audio.paused){
+  analyser.getByteFrequencyData(freq);let sum=0;for(let i=0;i<freq.length*.35;i++)sum+=freq[i];
+  energy=sum/(freq.length*.35*255)
+ }else energy=0;
+ $('energy').textContent=Math.round(energy*100)+'%';$('frame').textContent=String(frameNo).padStart(3,'0');
+ $('clock').textContent=audio.src?fmt(audio.currentTime):fmt(frameNo/fps);
+ const cw=view.width,ch=view.height;ctx.fillStyle='#0b0b18';ctx.fillRect(0,0,cw,ch);
+ const img=getFrame(),pix=img.data,step=+$('detail').value,thr=+$('threshold').value,mode=$('mode').value;
+ const out=document.createElement('canvas');out.width=W;out.height=H;const ox=out.getContext('2d');
+ ox.fillStyle='#fff';ox.fillRect(0,0,W,H);
+ // Binary threshold image
+ for(let y=0;y<H;y+=step)for(let x=0;x<W;x+=step){
+  const i=(y*W+x)*4,gray=.299*pix[i]+.587*pix[i+1]+.114*pix[i+2],white=gray>thr;
+  if(mode==='pixels'){
+   ox.fillStyle=white?'#f4f4ff':'#080812';ox.fillRect(x,y,step-1,step-1)
+  }else{
+   ox.fillStyle=white?'#fff':'#000';ox.fillRect(x,y,step,step)
+  }
+ }
+ const temp=out.getContext('2d').getImageData(0,0,W,H),p=temp.data;
+ ctx.save();
+ const scale=Math.min(cw/W,ch/H),dw=W*scale,dh=H*scale,dx=(cw-dw)/2,dy=(ch-dh)/2;
+ ctx.translate(dx,dy);ctx.scale(scale,scale);
+ if(mode==='edges'||mode==='curves'){
+  // Draw edges between neighboring threshold cells.
+  ctx.fillStyle='#0b0b18';ctx.fillRect(0,0,W,H);
+  const d=out.getContext('2d').getImageData(0,0,W,H).data;
+  ctx.lineWidth=Math.max(.8,step*.25);
+  for(let y=step;y<H-step;y+=step)for(let x=step;x<W-step;x+=step){
+   const i=(y*W+x)*4, v=d[i]<128;
+   if((d[((y-step)*W+x)*4]<128)!==v || (d[(y*W+x-step)*4]<128)!==v){
+    ctx.strokeStyle=mode==='curves'?'#62ead7':(v?'#9b8cff':'#f5f5ff');
+    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+step,y);ctx.stroke();
+   }
+  }
+ }else{ctx.drawImage(out,0,0)}
+ if($('react').checked&&energy>.52){ctx.fillStyle=`rgba(155,140,255,${Math.min(.22,energy*.18)})`;ctx.fillRect(0,0,W,H)}
+ ctx.restore();
+ drawGrid(cw,ch);
+ document.querySelectorAll('.thumb').forEach((el,i)=>el.classList.toggle('active',i===frameNo%12));
+}
+function fmt(t){t=Math.floor(t||0);return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}
+render();
+})();
+</script>
+</body>
+</html>

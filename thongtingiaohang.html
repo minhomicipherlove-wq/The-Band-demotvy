@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Giao hàng ✦ Shop Thời Trang</title>
+<link rel="icon" href="tải xuống.png" type="image/x-icon">
+
+<style>
+
+/* =========================
+   CƠ BẢN
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    color: #4b315f;
+
+    min-height: 100vh;
+
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(255,255,255,.8) 0 3px,
+            transparent 4px
+        ),
+
+        radial-gradient(
+            circle at 80% 35%,
+            rgba(255,255,255,.7) 0 2px,
+            transparent 3px
+        ),
+
+        radial-gradient(
+            circle at 65% 80%,
+            rgba(255,255,255,.8) 0 3px,
+            transparent 4px
+        ),
+
+        linear-gradient(
+            135deg,
+            #fff0fa,
+            #eadbff,
+            #e0edff,
+            #fff0f7
+        );
+
+    background-size:
+        auto,
+        auto,
+        auto,
+        400% 400%;
+
+    animation:
+        nenChuyenDong 15s ease infinite;
+}
+
+
+/* =========================
+   NỀN ÁNH SÁNG
+========================= */
+
+body::before {
+
+    content: "";
+
+    position: fixed;
+
+    width: 500px;
+    height: 500px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(210,165,255,.25);
+
+    filter: blur(90px);
+
+    top: -180px;
+    left: -150px;
+
+    z-index: 0;
+
+    animation:
+        anhSang1 9s ease-in-out infinite alternate;
+}
+
+
+body::after {
+
+    content: "";
+
+    position: fixed;
+
+    width: 450px;
+    height: 450px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255,174,218,.23);
+
+    filter: blur(90px);
+
+    right: -160px;
+    bottom: -150px;
+
+    z-index: 0;
+
+    animation:
+        anhSang2 11s ease-in-out infinite alternate;
+}
+
+
+@keyframes nenChuyenDong {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+
+}
+
+
+@keyframes anhSang1 {
+
+    from {
+        transform:
+            translate(0,0)
+            scale(1);
+    }
+
+    to {
+        transform:
+            translate(120px,100px)
+            scale(1.2);
+    }
+
+}
+
+
+@keyframes anhSang2 {
+
+    from {
+        transform:
+            translate(0,0)
+            scale(1);
+    }
+
+    to {
+        transform:
+            translate(-100px,-80px)
+            scale(1.15);
+    }
+
+}
+
+
+/* =========================
+   HẠT LẤP LÁNH
+========================= */
+
+.star {
+
+    position: fixed;
+
+    width: 5px;
+    height: 5px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    opacity: .7;
+
+    z-index: 0;
+
+    animation:
+        lapLanh 3s ease-in-out infinite;
+}
+
+
+.star:nth-child(1) {
+
+    top: 18%;
+    left: 9%;
+}
+
+
+.star:nth-child(2) {
+
+    top: 65%;
+    left: 15%;
+
+    animation-delay: 1s;
+}
+
+
+.star:nth-child(3) {
+
+    top: 32%;
+    right: 12%;
+
+    animation-delay: 1.5s;
+}
+
+
+.star:nth-child(4) {
+
+    bottom: 15%;
+    right: 20%;
+
+    animation-delay: 2s;
+}
+
+
+@keyframes lapLanh {
+
+    0%, 100% {
+
+        opacity: .2;
+
+        transform:
+            scale(.7);
+    }
+
+    50% {
+
+        opacity: 1;
+
+        transform:
+            scale(1.5);
+    }
+
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+
+    position: relative;
+
+    z-index: 5;
+
+    display: flex;
+
+    align-items: center;
+
+    padding: 18px 45px;
+
+    background:
+        rgba(133,83,184,.82);
+
+    backdrop-filter:
+        blur(15px);
+
+    border-bottom:
+        1px solid rgba(255,255,255,.3);
+
+    box-shadow:
+        0 8px 30px
+        rgba(105,63,150,.25);
+}
+
+
+header h1 {
+
+    color: white;
+
+    font-size: 25px;
+
+    letter-spacing: 1px;
+
+    text-shadow:
+        0 2px 8px
+        rgba(50,20,80,.3);
+
+    animation:
+        logoXuatHien .8s ease;
+}
+
+
+header h1::before {
+
+    content: "🛍️ ";
+
+}
+
+
+@keyframes logoXuatHien {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateX(-25px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateX(0);
+    }
+
+}
+
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 92%;
+
+    max-width: 700px;
+
+    margin: 50px auto;
+
+    padding: 32px;
+
+    background:
+        rgba(255,255,255,.72);
+
+    backdrop-filter:
+        blur(18px);
+
+    border:
+        1px solid
+        rgba(255,255,255,.85);
+
+    border-radius: 28px;
+
+    box-shadow:
+        0 20px 55px
+        rgba(100,60,140,.22);
+
+    animation:
+        khungHien .8s ease;
+}
+
+
+@keyframes khungHien {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(30px)
+            scale(.97);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+
+}
+
+
+/* =========================
+   TIÊU ĐỀ
+========================= */
+
+.container h2 {
+
+    text-align: center;
+
+    color: #70429a;
+
+    font-size: 28px;
+
+    margin-bottom: 5px;
+
+    text-shadow:
+        0 3px 10px
+        rgba(120,70,160,.12);
+}
+
+
+.container h2::after {
+
+    content: "";
+
+    display: block;
+
+    width: 85px;
+
+    height: 4px;
+
+    margin:
+        13px auto 12px;
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #b47ce4,
+            #f0a9d7,
+            #a88bea
+        );
+}
+
+
+.phu-de {
+
+    text-align: center;
+
+    color: #9b7aad;
+
+    font-size: 14px;
+
+    margin-bottom: 22px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================
+   FORM
+========================= */
+
+form label {
+
+    display: block;
+
+    margin:
+        15px 0 7px;
+
+    color: #70429a;
+
+    font-weight: bold;
+
+    font-size: 14px;
+}
+
+
+.input-box {
+
+    position: relative;
+}
+
+
+.input-icon {
+
+    position: absolute;
+
+    left: 13px;
+
+    top: 50%;
+
+    transform:
+        translateY(-50%);
+
+    font-size: 17px;
+
+    z-index: 2;
+}
+
+
+form input[type="text"],
+form input[type="tel"],
+form textarea {
+
+    width: 100%;
+
+    padding:
+        12px 14px 12px 43px;
+
+    color: #533665;
+
+    font-size: 15px;
+
+    font-family: inherit;
+
+    background:
+        rgba(255,255,255,.75);
+
+    border:
+        1px solid #d9b8f0;
+
+    border-radius: 12px;
+
+    outline: none;
+
+    transition:
+        .3s;
+}
+
+
+form textarea {
+
+    padding-left: 14px;
+
+    height: 90px;
+
+    resize: vertical;
+
+    line-height: 1.5;
+}
+
+
+form input:focus,
+form textarea:focus {
+
+    background: white;
+
+    border-color: #a76bd0;
+
+    box-shadow:
+        0 0 0 4px
+        rgba(167,107,208,.13);
+
+    transform:
+        translateY(-1px);
+}
+
+
+form input::placeholder,
+form textarea::placeholder {
+
+    color: #b8a6c1;
+}
+
+
+/* =========================
+   NÚT XÁC NHẬN
+========================= */
+
+.btn-xacnhan {
+
+    display: block;
+
+    width: 100%;
+
+    margin-top: 26px;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 30px;
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    background:
+        linear-gradient(
+            90deg,
+            #a66bd3,
+            #cf75b7,
+            #8c72d9
+        );
+
+    background-size:
+        200% 100%;
+
+    box-shadow:
+        0 9px 22px
+        rgba(135,80,180,.3);
+
+    transition:
+        .35s;
+
+    animation:
+        gradientNut 4s linear infinite;
+}
+
+
+@keyframes gradientNut {
+
+    0% {
+        background-position: 0%;
+    }
+
+    100% {
+        background-position: 200%;
+    }
+
+}
+
+
+.btn-xacnhan:hover {
+
+    transform:
+        translateY(-4px)
+        scale(1.01);
+
+    box-shadow:
+        0 14px 30px
+        rgba(130,75,175,.4);
+}
+
+
+.btn-xacnhan:active {
+
+    transform:
+        scale(.97);
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+
+    position: relative;
+
+    z-index: 2;
+
+    text-align: center;
+
+    padding: 22px;
+
+    color: #927aa2;
+
+    font-size: 13px;
+
+    border-top:
+        1px solid
+        rgba(255,255,255,.45);
+
+    background:
+        rgba(255,255,255,.2);
+
+    backdrop-filter:
+        blur(8px);
+}
+
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    header {
+
+        padding:
+            17px 20px;
+
+        justify-content:
+            center;
+    }
+
+
+    .container {
+
+        width:
+            calc(100% - 25px);
+
+        padding:
+            25px 20px;
+
+        margin:
+            30px auto;
+    }
+
+
+    .container h2 {
+
+        font-size: 25px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<!-- HẠT LẤP LÁNH -->
+
+<div class="star"></div>
+<div class="star"></div>
+<div class="star"></div>
+<div class="star"></div>
+
+
+<!-- HEADER -->
+
+<header>
+
+    <h1>Shop Thời Trang</h1>
+
+</header>
+
+
+<!-- KHUNG GIAO HÀNG -->
+
+<div class="container">
+
+    <h2 id="tieuDe">
+        📦 Thông tin giao hàng
+    </h2>
+
+    <p class="phu-de" id="phuDe">
+        Nhập thông tin để hoàn tất đơn hàng của bạn
+    </p>
+
+
+    <!-- FORM -->
+
+    <form id="formGiaoHang">
+
+
+        <!-- HỌ TÊN -->
+
+        <label for="hoTenNguoiNhan">
+            👤 Họ và tên người nhận
+        </label>
+
+        <div class="input-box">
+
+            <span class="input-icon">✦</span>
+
+            <input
+                type="text"
+                id="hoTenNguoiNhan"
+                placeholder="Nhập họ và tên"
+                required
+            >
+
+        </div>
+
+
+        <!-- SỐ ĐIỆN THOẠI -->
+
+        <label for="soDienThoaiNhan">
+            📱 Số điện thoại
+        </label>
+
+        <div class="input-box">
+
+            <span class="input-icon">✦</span>
+
+            <input
+                type="tel"
+                id="soDienThoaiNhan"
+                placeholder="Nhập số điện thoại"
+                required
+            >
+
+        </div>
+
+
+        <!-- ĐỊA CHỈ -->
+
+        <label for="diaChi">
+            🏠 Địa chỉ
+        </label>
+
+        <div class="input-box">
+
+            <span class="input-icon">✦</span>
+
+            <input
+                type="text"
+                id="diaChi"
+                placeholder="Số nhà, tên đường..."
+                required
+            >
+
+        </div>
+
+
+        <!-- TỈNH -->
+
+        <label for="tinhThanh">
+            📍 Tỉnh / Thành phố
+        </label>
+
+        <div class="input-box">
+
+            <span class="input-icon">✦</span>
+
+            <input
+                type="text"
+                id="tinhThanh"
+                placeholder="Nhập tỉnh / thành phố"
+                required
+            >
+
+        </div>
+
+
+        <!-- QUẬN HUYỆN -->
+
+        <label for="quanHuyen">
+            🗺️ Quận / Huyện
+        </label>
+
+        <div class="input-box">
+
+            <span class="input-icon">✦</span>
+
+            <input
+                type="text"
+                id="quanHuyen"
+                placeholder="Nhập quận / huyện"
+                required
+            >
+
+        </div>
+
+
+        <!-- GHI CHÚ -->
+
+        <label for="ghiChu">
+            📝 Ghi chú
+        </label>
+
+        <textarea
+            id="ghiChu"
+            placeholder="Ghi chú thêm cho đơn hàng (nếu có)"
+        ></textarea>
+
+
+        <!-- NÚT -->
+
+        <button
+            type="submit"
+            class="btn-xacnhan"
+        >
+            ✨ Xác nhận đặt hàng
+        </button>
+
+    </form>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    ✦ © 2026 Shop Thời Trang ✦
+    <br>
+    <span>Tuong Vy/Vanz Wije</span>
+
+</footer>
+
+
+<script>
+
+/* =========================
+   DỮ LIỆU ĐƠN HÀNG
+========================= */
+
+const donHang =
+    JSON.parse(localStorage.getItem("donHang")) || {};
+
+const danhSach =
+    Array.isArray(donHang.danhSach)
+        ? donHang.danhSach
+        : (
+            donHang.ten
+                ? [{
+                    ten: donHang.ten,
+                    gia: Number(donHang.gia) || 0,
+                    soLuong: Number(donHang.soLuong) || 0
+                }]
+                : []
+        );
+
+
+function dinhDangTien(soTien) {
+    return Number(soTien || 0).toLocaleString("vi-VN") + "đ";
+}
+
+
+/* =========================
+   LƯU BILL (hiển thị ở baitap6,3.html)
+========================= */
+
+function luuBill(thongTinGiaoHang) {
+
+    let tongTien = 0;
+
+    danhSach.forEach(function(sp) {
+        const gia = Number(sp.gia) || 0;
+        const soLuong = Number(sp.soLuong) || 0;
+        tongTien += gia * soLuong;
+    });
+
+    const billDaDat = {
+        danhSach: danhSach,
+        tongTien: tongTien,
+        thongTinGiaoHang: thongTinGiaoHang
+    };
+
+    localStorage.setItem(
+        "billDaDat",
+        JSON.stringify(billDaDat)
+    );
+}
+
+
+/* =========================
+   XỬ LÝ ĐẶT HÀNG
+========================= */
+
+document
+    .getElementById("formGiaoHang")
+    .addEventListener(
+        "submit",
+        function(e) {
+
+            e.preventDefault();
+
+            const hoTenNguoiNhan =
+                document
+                    .getElementById("hoTenNguoiNhan")
+                    .value
+                    .trim();
+
+            const soDienThoaiNhan =
+                document
+                    .getElementById("soDienThoaiNhan")
+                    .value
+                    .trim();
+
+            const diaChi =
+                document
+                    .getElementById("diaChi")
+                    .value
+                    .trim();
+
+            const tinhThanh =
+                document
+                    .getElementById("tinhThanh")
+                    .value
+                    .trim();
+
+            const quanHuyen =
+                document
+                    .getElementById("quanHuyen")
+                    .value
+                    .trim();
+
+            const ghiChu =
+                document
+                    .getElementById("ghiChu")
+                    .value
+                    .trim();
+
+
+            const thongTinGiaoHang = {
+
+                hoTenNguoiNhan:
+                    hoTenNguoiNhan,
+
+                soDienThoaiNhan:
+                    soDienThoaiNhan,
+
+                diaChi:
+                    diaChi,
+
+                tinhThanh:
+                    tinhThanh,
+
+                quanHuyen:
+                    quanHuyen,
+
+                ghiChu:
+                    ghiChu
+            };
+
+
+            localStorage.setItem(
+                "thongTinGiaoHang",
+                JSON.stringify(thongTinGiaoHang)
+            );
+
+
+            /* Ẩn form */
+
+            document
+                .getElementById("formGiaoHang")
+                .style.display = "none";
+
+
+            /* Lưu BILL để hiển thị bên baitap6,3.html */
+
+            luuBill(thongTinGiaoHang);
+
+
+            /* Xóa dữ liệu thanh toán cũ */
+
+            localStorage.removeItem("donHang");
+            localStorage.removeItem("khachHang");
+
+
+            /* Chuyển sang trang hóa đơn */
+
+            window.location.href = "bill.html";
+
+        }
+    );
+
+</script>
+
+</body>
+
+</html>

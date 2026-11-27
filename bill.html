@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hóa đơn ✦ Shop Thời Trang</title>
+
+<style>
+
+/* =========================
+   CƠ BẢN
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    color: #4b315f;
+
+    min-height: 100vh;
+
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(255,255,255,.8) 0 3px,
+            transparent 4px
+        ),
+
+        radial-gradient(
+            circle at 80% 35%,
+            rgba(255,255,255,.7) 0 2px,
+            transparent 3px
+        ),
+
+        radial-gradient(
+            circle at 65% 80%,
+            rgba(255,255,255,.8) 0 3px,
+            transparent 4px
+        ),
+
+        linear-gradient(
+            135deg,
+            #fff0fa,
+            #eadbff,
+            #e0edff,
+            #fff0f7
+        );
+
+    background-size:
+        auto,
+        auto,
+        auto,
+        400% 400%;
+
+    animation:
+        nenChuyenDong 15s ease infinite;
+}
+
+
+/* =========================
+   NỀN ÁNH SÁNG
+========================= */
+
+body::before {
+
+    content: "";
+
+    position: fixed;
+
+    width: 500px;
+    height: 500px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(210,165,255,.25);
+
+    filter: blur(90px);
+
+    top: -180px;
+    left: -150px;
+
+    z-index: 0;
+
+    animation:
+        anhSang1 9s ease-in-out infinite alternate;
+}
+
+
+body::after {
+
+    content: "";
+
+    position: fixed;
+
+    width: 450px;
+    height: 450px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255,174,218,.23);
+
+    filter: blur(90px);
+
+    right: -160px;
+    bottom: -150px;
+
+    z-index: 0;
+
+    animation:
+        anhSang2 11s ease-in-out infinite alternate;
+}
+
+
+@keyframes nenChuyenDong {
+
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+
+}
+
+
+@keyframes anhSang1 {
+
+    from {
+        transform:
+            translate(0,0)
+            scale(1);
+    }
+
+    to {
+        transform:
+            translate(120px,100px)
+            scale(1.2);
+    }
+
+}
+
+
+@keyframes anhSang2 {
+
+    from {
+        transform:
+            translate(0,0)
+            scale(1);
+    }
+
+    to {
+        transform:
+            translate(-100px,-80px)
+            scale(1.15);
+    }
+
+}
+
+
+/* =========================
+   HẠT LẤP LÁNH
+========================= */
+
+.star {
+
+    position: fixed;
+
+    width: 5px;
+    height: 5px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    opacity: .7;
+
+    z-index: 0;
+
+    animation:
+        lapLanh 3s ease-in-out infinite;
+}
+
+
+.star:nth-child(1) {
+
+    top: 18%;
+    left: 9%;
+}
+
+
+.star:nth-child(2) {
+
+    top: 65%;
+    left: 15%;
+
+    animation-delay: 1s;
+}
+
+
+.star:nth-child(3) {
+
+    top: 32%;
+    right: 12%;
+
+    animation-delay: 1.5s;
+}
+
+
+.star:nth-child(4) {
+
+    bottom: 15%;
+    right: 20%;
+
+    animation-delay: 2s;
+}
+
+
+@keyframes lapLanh {
+
+    0%, 100% {
+
+        opacity: .2;
+
+        transform:
+            scale(.7);
+    }
+
+    50% {
+
+        opacity: 1;
+
+        transform:
+            scale(1.5);
+    }
+
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+
+    position: relative;
+
+    z-index: 5;
+
+    display: flex;
+
+    align-items: center;
+
+    padding: 18px 45px;
+
+    background:
+        rgba(133,83,184,.82);
+
+    backdrop-filter:
+        blur(15px);
+
+    border-bottom:
+        1px solid rgba(255,255,255,.3);
+
+    box-shadow:
+        0 8px 30px
+        rgba(105,63,150,.25);
+}
+
+
+header h1 {
+
+    color: white;
+
+    font-size: 25px;
+
+    letter-spacing: 1px;
+
+    text-shadow:
+        0 2px 8px
+        rgba(50,20,80,.3);
+
+    animation:
+        logoXuatHien .8s ease;
+}
+
+
+header h1::before {
+
+    content: "🛍️ ";
+
+}
+
+
+@keyframes logoXuatHien {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateX(-25px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateX(0);
+    }
+
+}
+
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container {
+
+    position: relative;
+
+    z-index: 2;
+
+    width: 92%;
+
+    max-width: 700px;
+
+    margin: 50px auto;
+
+    padding: 32px;
+
+    background:
+        rgba(255,255,255,.72);
+
+    backdrop-filter:
+        blur(18px);
+
+    border:
+        1px solid
+        rgba(255,255,255,.85);
+
+    border-radius: 28px;
+
+    box-shadow:
+        0 20px 55px
+        rgba(100,60,140,.22);
+
+    animation:
+        khungHien .8s ease;
+}
+
+
+@keyframes khungHien {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(30px)
+            scale(.97);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+
+}
+
+
+/* =========================
+   TIÊU ĐỀ
+========================= */
+
+.container h2 {
+
+    text-align: center;
+
+    color: #70429a;
+
+    font-size: 28px;
+
+    margin-bottom: 5px;
+
+    text-shadow:
+        0 3px 10px
+        rgba(120,70,160,.12);
+}
+
+
+.container h2::after {
+
+    content: "";
+
+    display: block;
+
+    width: 85px;
+
+    height: 4px;
+
+    margin:
+        13px auto 12px;
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #b47ce4,
+            #f0a9d7,
+            #a88bea
+        );
+}
+
+
+.phu-de {
+
+    text-align: center;
+
+    color: #9b7aad;
+
+    font-size: 14px;
+
+    margin-bottom: 22px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================
+   NÚT QUAY LẠI
+========================= */
+
+a.quay-lai {
+
+    display: inline-block;
+
+    margin-top: 10px;
+    margin-right: 10px;
+
+    padding:
+        11px 27px;
+
+    color: white;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+    border-radius: 25px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #b06fe0,
+            #8a5fd6
+        );
+
+    box-shadow:
+        0 7px 17px
+        rgba(138,95,214,.35);
+
+    transition:
+        .3s;
+}
+
+
+a.quay-lai:hover {
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 10px 23px
+        rgba(138,95,214,.45);
+}
+
+
+.nut-hang {
+
+    text-align: center;
+
+    margin-top: 22px;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+
+    position: relative;
+
+    z-index: 2;
+
+    text-align: center;
+
+    padding: 22px;
+
+    color: #927aa2;
+
+    font-size: 13px;
+
+    border-top:
+        1px solid
+        rgba(255,255,255,.45);
+
+    background:
+        rgba(255,255,255,.2);
+
+    backdrop-filter:
+        blur(8px);
+}
+
+
+
+/* =========================
+   BILL ĐƠN HÀNG
+========================= */
+
+.bill {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px 16px;
+    overflow-y: auto;
+    background: rgba(75,49,95,.6);
+    backdrop-filter: blur(7px);
+    animation: manPhuHien .4s ease;
+}
+
+@keyframes manPhuHien {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.bill-card {
+    width: 100%;
+    max-width: 480px;
+    margin: auto;
+    padding: 24px;
+    border-radius: 22px;
+    background: rgba(255,255,255,.92);
+    border: 2px dashed #c99be8;
+    box-shadow: 0 30px 70px rgba(60,25,100,.4);
+    animation:
+        billXuatHien .7s ease,
+        billLoLung 3.6s ease-in-out .7s infinite alternate;
+}
+
+@keyframes billLoLung {
+    from {
+        transform: translateY(0) rotate(-.6deg);
+    }
+    to {
+        transform: translateY(-16px) rotate(.6deg);
+    }
+}
+
+@keyframes billXuatHien {
+    from { opacity: 0; transform: translateY(25px) scale(.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.bill-title {
+    text-align: center;
+    color: #70429a;
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.bill-code {
+    text-align: center;
+    color: #a184af;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.bill-items {
+    border-top: 1px solid #eadcf2;
+    border-bottom: 1px solid #eadcf2;
+    padding: 8px 0;
+}
+
+.bill-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    padding: 11px 0;
+    color: #60466e;
+}
+
+.bill-item-name {
+    font-weight: 700;
+}
+
+.bill-item-detail {
+    color: #967ca2;
+    font-size: 13px;
+    margin-top: 3px;
+}
+
+.bill-item-price {
+    color: #70429a;
+    font-weight: 700;
+    text-align: right;
+}
+
+.bill-info {
+    margin-top: 16px;
+    padding: 15px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #f8edff, #fff0f8);
+}
+
+.bill-info p {
+    margin: 8px 0;
+    color: #624b70;
+    line-height: 1.5;
+}
+
+.bill-info strong {
+    color: #70429a;
+}
+
+.bill-total {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 17px;
+    padding-top: 15px;
+    border-top: 2px solid #dec4eb;
+    font-size: 20px;
+    font-weight: 800;
+    color: #70429a;
+}
+
+.bill-total span:last-child {
+    color: #c45b9f;
+}
+
+.gif-vui {
+    display: block;
+    width: min(220px, 80%);
+    max-height: 180px;
+    object-fit: contain;
+    margin: 16px auto 5px;
+    border-radius: 18px;
+    filter: drop-shadow(0 8px 12px rgba(100,60,140,.16));
+    animation: gifNhay 2s ease-in-out infinite;
+}
+
+@keyframes gifNhay {
+    0%,100% { transform: rotate(-2deg) translateY(0); }
+    50% { transform: rotate(2deg) translateY(-7px); }
+}
+
+.bill-note {
+    text-align: center;
+    color: #9b7aad;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+
+/* =========================
+   ĐANG XỬ LÝ
+========================= */
+
+.dang-xu-ly {
+
+    text-align: center;
+
+    padding: 45px 0 25px;
+}
+
+.dang-xu-ly .spinner {
+
+    width: 54px;
+    height: 54px;
+
+    margin: 0 auto 18px;
+
+    border: 5px solid #eadcf2;
+    border-top-color: #a05fd6;
+
+    border-radius: 50%;
+
+    animation: quaySpinner .8s linear infinite;
+}
+
+@keyframes quaySpinner {
+    to { transform: rotate(360deg); }
+}
+
+.dang-xu-ly p {
+
+    color: #70429a;
+
+    font-weight: bold;
+
+    font-size: 16px;
+}
+
+
+/* =========================
+   KHÔNG CÓ BILL
+========================= */
+
+#khongCoBill {
+
+    display: none;
+
+    text-align: center;
+
+    padding: 25px 0 10px;
+}
+
+#khongCoBill .icon {
+
+    font-size: 55px;
+
+    margin-bottom: 12px;
+}
+
+#khongCoBill p {
+
+    font-size: 18px;
+
+    color: #70429a;
+
+    font-weight: bold;
+
+    margin-bottom: 8px;
+}
+
+#khongCoBill .sub {
+
+    color: #927aa2;
+
+    font-size: 14px;
+
+    margin-bottom: 10px;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    header {
+
+        padding:
+            17px 20px;
+
+        justify-content:
+            center;
+    }
+
+
+    .container {
+
+        width:
+            calc(100% - 25px);
+
+        padding:
+            25px 20px;
+
+        margin:
+            30px auto;
+    }
+
+
+    .container h2 {
+
+        font-size: 25px;
+    }
+
+    .bill-item {
+        grid-template-columns: 1fr;
+    }
+
+    .bill-item-price {
+        text-align: left;
+    }
+
+    .bill {
+        padding: 22px 10px;
+    }
+
+    .bill-card {
+        padding: 20px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<!-- HẠT LẤP LÁNH -->
+
+<div class="star"></div>
+<div class="star"></div>
+<div class="star"></div>
+<div class="star"></div>
+
+
+<!-- HEADER -->
+
+<header>
+
+    <h1>Shop Thời Trang</h1>
+
+</header>
+
+    <!-- ĐANG XỬ LÝ -->
+
+    <div class="dang-xu-ly" id="dangXuLy">
+        <div class="spinner"></div>
+        <p>Đang xử lý đơn hàng...</p>
+    </div>
+
+
+    <!-- BILL ĐƠN HÀNG -->
+
+    <div class="bill" id="billDonHang">
+      <div class="bill-card">
+
+        <div class="bill-title">🧾 BILL ĐƠN HÀNG</div>
+        <div class="bill-code" id="billMa"></div>
+
+        <div class="bill-items" id="billDanhSach"></div>
+
+        <div class="bill-info">
+            <p>👤 <strong>Người nhận:</strong> <span id="billTen"></span></p>
+            <p>📞 <strong>Số điện thoại:</strong> <span id="billSDT"></span></p>
+            <p>🏠 <strong>Địa chỉ:</strong> <span id="billDiaChi"></span></p>
+            <p>📝 <strong>Ghi chú:</strong> <span id="billGhiChu"></span></p>
+        </div>
+
+        <div class="bill-total">
+            <span>💰 TỔNG CỘNG</span>
+            <span id="billTong"></span>
+        </div>
+
+        <img class="gif-vui" src="gif.gif" alt="GIF vui nhộn"
+             onerror="this.style.display='none';">
+
+        <div class="bill-note">
+            📦 Đơn đã được ghi nhận. Ví tiền của bạn cũng đã được ghi nhận... bằng nước mắt. 😭
+        </div>
+
+        <div class="nut-hang">
+            <a href="thanhtoan.html" class="quay-lai">
+                🛒 Điều chỉnh địa chỉ
+            </a>
+
+            <a href="banhang.html" class="quay-lai">
+                ← Trang sản phẩm
+            </a>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- KHÔNG CÓ BILL -->
+
+    <div id="khongCoBill">
+
+        <div class="icon">🧾</div>
+
+        <p>Chưa có hóa đơn nào</p>
+
+        <div class="sub">
+            Bạn chưa đặt đơn hàng nào, hoặc hóa đơn đã bị xóa khỏi trình duyệt.
+        </div>
+
+    </div>
+
+
+    <!-- NÚT ĐIỀU HƯỚNG -->
+
+    <div class="nut-hang">
+
+        <a href="baitap6,2.html" class="quay-lai">
+            🛒 Điều chỉnh địa chỉ
+        </a>
+
+        <a href="baitap6.html" class="quay-lai">
+            ← Trang sản phẩm
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    ✦ © 2026 Shop Thời Trang ✦
+    <br>
+    <span>Tuong Vy/Vanz Wije</span>
+
+</footer>
+
+
+<script>
+
+/* =========================
+   ĐỊNH DẠNG TIỀN
+========================= */
+
+function dinhDangTien(soTien) {
+    return Number(soTien || 0).toLocaleString("vi-VN") + "đ";
+}
+
+
+/* =========================
+   CHỐNG CHÈN HTML
+========================= */
+
+function escapeHTML(text) {
+    return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+
+/* =========================
+   HIỂN THỊ BILL ĐÃ LƯU
+========================= */
+
+function hienThiBill() {
+
+    const billDaDat =
+        JSON.parse(localStorage.getItem("billDaDat"));
+
+    const dsCu =
+        billDaDat && Array.isArray(billDaDat.danhSach)
+            ? billDaDat.danhSach
+            : [];
+
+    if (!billDaDat || !billDaDat.thongTinGiaoHang || !dsCu.length) {
+
+        document.getElementById("khongCoBill").style.display = "block";
+
+        return;
+    }
+
+    const thongTin =
+        billDaDat.thongTinGiaoHang;
+
+    const danhSachBill =
+        document.getElementById("billDanhSach");
+
+    danhSachBill.innerHTML = "";
+
+    let tongTien = 0;
+    let tongSoLuong = 0;
+
+    dsCu.forEach(function(sp) {
+
+        const gia = Number(sp.gia) || 0;
+        const soLuong = Number(sp.soLuong) || 0;
+        const thanhTien = gia * soLuong;
+
+        tongTien += thanhTien;
+        tongSoLuong += soLuong;
+
+        const item = document.createElement("div");
+        item.className = "bill-item";
+
+        item.innerHTML = `
+            <div>
+                <div class="bill-item-name">
+                    ${escapeHTML(sp.ten || "Sản phẩm")}
+                </div>
+                <div class="bill-item-detail">
+                    ${dinhDangTien(gia)} × ${soLuong}
+                </div>
+            </div>
+            <div class="bill-item-price">
+                ${dinhDangTien(thanhTien)}
+            </div>
+        `;
+
+        danhSachBill.appendChild(item);
+    });
+
+    document.getElementById("billMa").innerText =
+        "Mã đơn: #" +
+        Date.now().toString().slice(-8) +
+        " • " +
+        tongSoLuong +
+        " sản phẩm";
+
+    document.getElementById("billTen").innerText =
+        thongTin.hoTenNguoiNhan || "Không có";
+
+    document.getElementById("billSDT").innerText =
+        thongTin.soDienThoaiNhan || "Không có";
+
+    document.getElementById("billDiaChi").innerText =
+        [
+            thongTin.diaChi,
+            thongTin.quanHuyen,
+            thongTin.tinhThanh
+        ]
+        .filter(Boolean)
+        .join(", ") || "Không có";
+
+    document.getElementById("billGhiChu").innerText =
+        (thongTin.ghiChu || "").trim() || "Không có";
+
+    document.getElementById("billTong").innerText =
+        dinhDangTien(tongTien);
+
+    document.getElementById("billDonHang").style.display = "flex";
+}
+
+
+setTimeout(function() {
+
+    document.getElementById("dangXuLy").style.display = "none";
+
+    hienThiBill();
+
+}, 1200);
+
+</script>
+
+</body>
+
+</html>

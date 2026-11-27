@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Maison d'Antiquités</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #171512;
+            --dark: #211e1a;
+            --brown: #4a382b;
+            --cream: #e7dfd0;
+            --paper: #d9cfbd;
+            --gold: #a58a5b;
+            --line: rgba(165, 138, 91, 0.45);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--black);
+            color: var(--cream);
+            font-family: "Montserrat", sans-serif;
+            font-weight: 300;
+        }
+
+        /* =========================
+           HEADER
+        ========================= */
+
+        header {
+            position: absolute;
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 95px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 7%;
+
+            z-index: 10;
+
+            border-bottom: 1px solid var(--line);
+        }
+
+        .logo {
+            font-family: "Cormorant Garamond", serif;
+            font-size: 27px;
+            letter-spacing: 3px;
+            color: var(--cream);
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        nav {
+            display: flex;
+            gap: 38px;
+        }
+
+        nav a {
+            position: relative;
+
+            color: var(--cream);
+            text-decoration: none;
+
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+
+            opacity: .8;
+
+            transition: .3s;
+        }
+
+        nav a::after {
+            content: "";
+
+            position: absolute;
+            left: 0;
+            bottom: -8px;
+
+            width: 0;
+            height: 1px;
+
+            background: var(--gold);
+
+            transition: .3s;
+        }
+
+        nav a:hover {
+            opacity: 1;
+            color: var(--gold);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+
+        /* =========================
+           LANDING
+        ========================= */
+
+        .hero {
+            min-height: 100vh;
+
+            position: relative;
+
+            display: flex;
+            align-items: center;
+
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(23,21,18,.92) 0%,
+                    rgba(23,21,18,.68) 48%,
+                    rgba(23,21,18,.35) 100%
+                ),
+                url("images/antique.jpg");
+
+            background-size: cover;
+            background-position: center;
+        }
+
+
+        /* đường viền trong */
+
+        .hero::before {
+            content: "";
+
+            position: absolute;
+
+            inset: 30px;
+
+            border: 1px solid rgba(165,138,91,.35);
+
+            pointer-events: none;
+        }
+
+
+        /* =========================
+           HERO CONTENT
+        ========================= */
+
+        .hero-content {
+            position: relative;
+
+            width: 86%;
+            max-width: 1250px;
+
+            margin: auto;
+
+            padding-top: 70px;
+        }
+
+        .eyebrow {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+
+            color: var(--gold);
+
+            font-size: 10px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+        }
+
+        .eyebrow::before {
+            content: "";
+
+            width: 45px;
+            height: 1px;
+
+            background: var(--gold);
+        }
+
+        .hero h1 {
+            max-width: 760px;
+
+            margin-top: 25px;
+
+            font-family: "Cormorant Garamond", serif;
+
+            font-size: clamp(65px, 8vw, 120px);
+
+            font-weight: 400;
+
+            line-height: .82;
+
+            letter-spacing: -2px;
+        }
+
+        .hero h1 em {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .hero-description {
+            max-width: 470px;
+
+            margin-top: 35px;
+
+            color: #bdb5a8;
+
+            font-size: 13px;
+
+            line-height: 1.9;
+
+            letter-spacing: .4px;
+        }
+
+
+        /* =========================
+           BUTTON
+        ========================= */
+
+        .hero-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 25px;
+
+            margin-top: 45px;
+
+            padding: 16px 0;
+
+            color: var(--cream);
+
+            text-decoration: none;
+
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+
+            border-bottom: 1px solid var(--gold);
+
+            transition: .3s;
+        }
+
+        .hero-button span {
+            color: var(--gold);
+            font-size: 17px;
+            transition: .3s;
+        }
+
+        .hero-button:hover {
+            color: var(--gold);
+        }
+
+        .hero-button:hover span {
+            transform: translateX(8px);
+        }
+
+
+        /* =========================
+           YEAR
+        ========================= */
+
+        .year {
+            position: absolute;
+
+            right: 7%;
+            bottom: 8%;
+
+            writing-mode: vertical-rl;
+
+            color: #82786b;
+
+            font-size: 9px;
+
+            letter-spacing: 5px;
+        }
+
+
+        /* =========================
+           SCROLL
+        ========================= */
+
+        .scroll {
+            position: absolute;
+
+            left: 7%;
+            bottom: 7%;
+
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            color: #82786b;
+
+            font-size: 9px;
+
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .scroll::after {
+            content: "";
+
+            width: 55px;
+            height: 1px;
+
+            background: #82786b;
+        }
+
+
+        /* =========================
+           INTRO SECTION
+        ========================= */
+
+        .intro {
+            min-height: 500px;
+
+            display: flex;
+            align-items: center;
+
+            padding: 100px 10%;
+
+            background: var(--cream);
+
+            color: var(--black);
+        }
+
+        .intro-inner {
+            max-width: 900px;
+            margin: auto;
+
+            text-align: center;
+        }
+
+        .intro-small {
+            color: var(--gold);
+
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .intro h2 {
+            margin-top: 20px;
+
+            font-family: "Cormorant Garamond", serif;
+
+            font-size: clamp(42px, 5vw, 70px);
+
+            font-weight: 500;
+
+            line-height: 1;
+        }
+
+        .intro p {
+            max-width: 650px;
+
+            margin: 30px auto 0;
+
+            color: #625a50;
+
+            font-size: 14px;
+
+            line-height: 2;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            padding: 50px 7%;
+
+            background: var(--dark);
+
+            border-top: 1px solid var(--line);
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        footer .footer-logo {
+            font-family: "Cormorant Garamond", serif;
+
+            font-size: 24px;
+
+            letter-spacing: 2px;
+        }
+
+        footer p {
+            color: #746d63;
+
+            font-size: 10px;
+
+            letter-spacing: 2px;
+        }
+
+
+
+        /* =========================
+           CODE-ONLY HERO ART
+        ========================= */
+        .hero-artifact {
+            position: absolute;
+            right: 8%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: min(34vw, 520px);
+            aspect-ratio: 1 / 1;
+            z-index: 1;
+            pointer-events: none;
+            opacity: .88;
+        }
+
+        .hero-artifact::before,
+        .hero-artifact::after {
+            content: "";
+            position: absolute;
+            inset: 8%;
+            border: 1px solid rgba(165,138,91,.38);
+            border-radius: 50%;
+            animation: artifactSpin 26s linear infinite;
+        }
+
+        .hero-artifact::after {
+            inset: 20%;
+            border-style: dashed;
+            opacity: .55;
+            animation-direction: reverse;
+            animation-duration: 18s;
+        }
+
+        .artifact-frame {
+            position: absolute;
+            inset: 0;
+            border: 1px solid rgba(231,223,208,.14);
+            transform: rotate(45deg) scale(.72);
+        }
+
+        .artifact-core {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 42%;
+            aspect-ratio: 1;
+            transform: translate(-50%, -50%);
+            border: 1px solid var(--gold);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 0 70px rgba(165,138,91,.08);
+        }
+
+        .artifact-core::before {
+            content: "1897";
+            font-family: "Cormorant Garamond", serif;
+            font-size: clamp(44px, 5vw, 76px);
+            letter-spacing: 4px;
+            color: var(--cream);
+            opacity: .9;
+        }
+
+        .artifact-core::after {
+            content: "ARCHIVE • OBJECT • MEMORY";
+            position: absolute;
+            width: 155%;
+            text-align: center;
+            top: 112%;
+            font-size: 8px;
+            letter-spacing: 4px;
+            color: var(--gold);
+            white-space: nowrap;
+        }
+
+        .artifact-line {
+            position: absolute;
+            left: 50%;
+            top: 7%;
+            width: 1px;
+            height: 86%;
+            background: linear-gradient(to bottom, transparent, rgba(165,138,91,.55), transparent);
+        }
+
+        .artifact-line::before {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: min(30vw, 430px);
+            height: 1px;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(to right, transparent, rgba(165,138,91,.45), transparent);
+        }
+
+        .artifact-mark {
+            position: absolute;
+            inset: 2%;
+            border-top: 1px solid rgba(165,138,91,.28);
+            border-bottom: 1px solid rgba(165,138,91,.28);
+        }
+
+        @keyframes artifactSpin {
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-content,
+        .scroll,
+        .year {
+            z-index: 2;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 800px) {
+
+            header {
+                padding: 0 6%;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .hero::before {
+                inset: 18px;
+            }
+
+            .hero-content {
+                width: 78%;
+            }
+
+            .hero h1 {
+                font-size: 65px;
+            }
+
+            .hero-artifact {
+                width: 72vw;
+                right: -20%;
+                opacity: .24;
+            }
+
+            .scroll,
+            .year {
+                display: none;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+
+        /* ===== PHẦN MỞ RỘNG ===== */
+        .sec{padding:110px 7%}
+        .sec-head{max-width:1250px;margin:0 auto 55px;display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+        .sec-head h2{font-family:"Cormorant Garamond",serif;font-size:clamp(38px,4.5vw,60px);font-weight:500;line-height:1}
+        .sec-head p{max-width:380px;color:#9a9285;font-size:13px;line-height:1.9}
+        .grid{max-width:1250px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;position:relative}
+        .item{border:1px solid var(--line);background:var(--dark);transition:.3s}
+        .item:hover{border-color:var(--gold)}
+        .plate{height:230px;display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:84px;color:var(--gold);background:radial-gradient(circle at 50% 40%,#3a2d22,#1b1814 75%);border-bottom:1px solid var(--line)}
+        .item-body{padding:24px}
+        .item-body small{color:#82786b;font-size:10px;letter-spacing:2px}
+        .item-body h3{font-family:"Cormorant Garamond",serif;font-size:27px;font-weight:500;margin:8px 0 6px}
+        .item-body p{color:#9a9285;font-size:12px;line-height:1.8}
+        .item-body b{display:block;margin-top:14px;color:var(--gold);font-weight:400;font-size:13px;letter-spacing:1px}
+        .locked .item{filter:blur(6px);pointer-events:none;user-select:none}
+        .lock-box{display:none;position:absolute;inset:0;z-index:3;place-items:center;text-align:center}
+        .locked .lock-box{display:grid}
+        .lock-box div{background:var(--black);border:1px solid var(--gold);padding:38px 44px;max-width:380px}
+        .lock-box h3{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:500}
+        .lock-box p{color:#9a9285;font-size:12px;line-height:1.8;margin:12px 0 22px}
+        .btn{display:inline-block;padding:13px 30px;background:var(--gold);color:var(--black);text-decoration:none;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:500;transition:.3s}
+        .btn:hover{background:var(--cream)}
+        #archive{background:var(--dark);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+        .stats{max-width:1250px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+        .stat{padding:10px 30px;border-left:1px solid var(--line)}
+        .stat strong{display:block;font-family:"Cormorant Garamond",serif;font-size:64px;font-weight:400;color:var(--cream);line-height:1}
+        .stat span{display:block;margin-top:12px;color:#9a9285;font-size:12px;line-height:1.7}
+        #stories .story{padding:28px 0;border-top:1px solid var(--line)}
+        #stories .story h3{font-family:"Cormorant Garamond",serif;font-size:28px;font-weight:500;margin-bottom:10px}
+        #stories .story p{color:#9a9285;font-size:13px;line-height:1.9}
+        #stories .story em{display:block;margin-bottom:12px;color:var(--gold);font-style:normal;font-size:11px;letter-spacing:2px}
+        .about{background:var(--cream);color:var(--black)}
+        .about-in{max-width:1250px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:70px}
+        .about h2{font-family:"Cormorant Garamond",serif;font-size:clamp(38px,4.5vw,60px);font-weight:500;line-height:1}
+        .about p{color:#625a50;font-size:14px;line-height:2;margin-top:22px;max-width:520px}
+        .visit{border:1px solid rgba(23,21,18,.25);padding:34px;align-self:start}
+        .visit h3{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:500;margin-bottom:16px}
+        .visit p{margin:0 0 10px;font-size:13px;line-height:1.8}
+        nav .login-link{color:var(--gold);opacity:1}
+        a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+        .menu-btn{display:none;width:42px;height:42px;background:none;border:1px solid var(--line);color:var(--cream);font-size:18px;cursor:pointer}
+        @media (max-width:800px){
+            .menu-btn{display:block}
+            nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:6px 6% 16px;background:var(--black);border-bottom:1px solid var(--line)}
+            header.open nav{display:flex}
+            nav a{padding:15px 0;border-bottom:1px solid rgba(165,138,91,.2);opacity:1}
+            .grid,.stats,.about-in{grid-template-columns:1fr}
+            .stat{border-left:0;border-top:1px solid var(--line);padding:24px 0}
+            .sec{padding:80px 7%}
+        }
+        @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+        /* ===== TIMELINE · CÂU CHUYỆN · NGUYÊN TẮC ===== */
+        .sec-head h2[data-no]::before,.about h2[data-no]::before{content:attr(data-no);display:block;margin-bottom:16px;font-family:"Montserrat",sans-serif;font-size:10px;font-weight:400;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
+        .tl{--p:0;position:relative;max-width:1000px;margin:0 auto;padding:10px 0}
+        .tl::before,.tl-fill{content:"";position:absolute;left:50%;top:0;width:1px;height:100%;background:var(--line);transform:translateX(-50%)}
+        .tl-fill{background:linear-gradient(var(--gold),#e7dfd0);height:calc(var(--p)*100%);box-shadow:0 0 12px rgba(165,138,91,.7);z-index:1;transition:height .15s linear}
+        .tl-item{position:relative;width:50%;padding:0 56px 56px 0;text-align:right}
+        .tl-item:nth-child(odd){margin-left:50%;padding:0 0 56px 56px;text-align:left}
+        .tl-item::before{content:"";position:absolute;top:14px;right:-6px;width:11px;height:11px;border-radius:50%;background:var(--black);border:1px solid var(--gold);z-index:2;transition:.5s}
+        .tl-item:nth-child(odd)::before{right:auto;left:-6px}
+        .tl-item.in::before{background:var(--gold);box-shadow:0 0 0 6px rgba(165,138,91,.18),0 0 18px var(--gold)}
+        .tl-item strong{display:block;font-family:"Cormorant Garamond",serif;font-size:56px;font-weight:400;line-height:1;color:var(--gold)}
+        .tl-item small{display:block;margin:8px 0 12px;color:#82786b;font-size:10px;letter-spacing:3px;text-transform:uppercase}
+        .tl-item h3{font-family:"Cormorant Garamond",serif;font-size:27px;font-weight:500;margin-bottom:8px}
+        .tl-item p{color:#9a9285;font-size:13px;line-height:1.9}
+        #timeline{overflow:hidden}
+        #stories .story{position:relative;transition:transform .4s,border-color .4s}
+        #stories .story::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--gold);transition:width .7s}
+        #stories .story:hover{transform:translateY(-6px)}
+        #stories .story:hover::before{width:100%}
+        #stories .story h3{transition:color .3s}
+        #stories .story:hover h3{color:var(--gold)}
+        .about-in>div+div{display:grid;gap:30px;align-self:start}
+        .about .sign{margin-top:36px;font-family:"Cormorant Garamond",serif;font-size:38px;font-style:italic}
+        .about .sign small{display:block;margin-top:4px;font-family:"Montserrat",sans-serif;font-style:normal;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+        .principles{display:grid;gap:0}
+        .pr{display:flex;gap:24px;padding:24px 0;border-top:1px solid rgba(23,21,18,.2);transition:padding .4s}
+        .pr:hover{padding-left:14px}
+        .pr b{font-family:"Cormorant Garamond",serif;font-size:34px;font-weight:400;color:var(--gold);min-width:44px}
+        .pr h3{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:500;margin-bottom:6px}
+        .pr p{margin:0;font-size:13px;line-height:1.8}
+        .visit{margin-top:0}
+        /* ===== HIỆU ỨNG ===== */
+        .progress{position:fixed;top:0;left:0;height:2px;width:100%;z-index:100;background:linear-gradient(90deg,var(--gold),#e7dfd0);transform:scaleX(0);transform-origin:left}
+        .glow{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;pointer-events:none;z-index:5;background:radial-gradient(circle,rgba(165,138,91,.10),transparent 65%);opacity:0;transition:opacity .4s;mix-blend-mode:screen}
+        header{position:fixed;transition:height .4s,background .4s,backdrop-filter .4s}
+        header.stuck{height:68px;background:rgba(23,21,18,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+        #dust{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+        .eyebrow,.hero h1,.hero-description,.hero-button{opacity:0;animation:up 1.1s cubic-bezier(.2,.7,.2,1) forwards}
+        .hero h1{animation-delay:.25s}.hero-description{animation-delay:.5s}.hero-button{animation-delay:.75s}
+        @keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+        .hero h1 em{background:linear-gradient(100deg,var(--gold) 30%,#f1e3bf 50%,var(--gold) 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 6s linear infinite}
+        @keyframes shine{to{background-position:-250% 0}}
+        .scroll::after{transform-origin:left;animation:pulse 2s ease-in-out infinite}
+        @keyframes pulse{50%{transform:scaleX(.3)}}
+        .hero-artifact{will-change:transform}
+        .artifact-frame{animation:artifactSpin 60s linear infinite reverse}
+        .js .rv{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+        .js .rv.in{opacity:1;transform:none}
+        .item{position:relative;overflow:hidden;transform-style:preserve-3d;transition:border-color .3s,box-shadow .4s,transform .25s}
+        .item:hover{box-shadow:0 24px 50px rgba(0,0,0,.45)}
+        .item::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(231,223,208,.10),transparent 60%)}
+        .item:hover::after{opacity:1}
+        .plate{transition:transform .6s,text-shadow .6s}
+        .item:hover .plate{transform:scale(1.12) rotate(-4deg);text-shadow:0 0 30px rgba(165,138,91,.7)}
+        .stat strong{font-variant-numeric:tabular-nums;transition:color .4s}
+        .stat:hover strong{color:var(--gold)}
+        .btn{position:relative;overflow:hidden}
+        .btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .7s}
+        .btn:hover::after{left:130%}
+        @media (max-width:800px){
+            .tl::before,.tl-fill{left:6px}
+            .tl-item,.tl-item:nth-child(odd){width:100%;margin-left:0;padding:0 0 44px 40px;text-align:left}
+            .tl-item::before,.tl-item:nth-child(odd)::before{left:0;right:auto}
+            .glow{display:none}
+            .tl-item strong{font-size:44px}
+        }
+        @media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}.eyebrow,.hero h1,.hero-description,.hero-button{opacity:1}}
+
+        /* ===== ƯU ĐÃI · ĐẾM NGƯỢC ===== */
+        .plate{position:relative}
+        .badge{position:absolute;left:16px;top:16px;padding:6px 12px;background:var(--gold);color:var(--black);font:500 11px "Montserrat",sans-serif;letter-spacing:1px;font-family:"Montserrat",sans-serif}
+        .item.sale{border-color:rgba(165,138,91,.8)}
+        .price{display:flex;align-items:baseline;gap:12px;margin-top:14px;flex-wrap:wrap}
+        .price strong{font-weight:400;font-size:17px;letter-spacing:1px;color:var(--gold)}
+        .price s{font-size:12px;color:#82786b}
+        .cd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;padding:11px 14px;border:1px dashed var(--line);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#9a9285}
+        .cd .t{font-family:"Cormorant Garamond",serif;font-size:22px;letter-spacing:1px;color:var(--cream);font-variant-numeric:tabular-nums}
+        .cd.hot{border-color:#d68a6c}
+        .cd.hot .t{color:#d68a6c}
+        .cd.end{opacity:.6}
+        .buy{width:100%;margin-top:16px;padding:13px;background:transparent;border:1px solid var(--gold);color:var(--cream);font:400 11px "Montserrat",sans-serif;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:.3s}
+        .buy:hover{background:var(--gold);color:var(--black)}
+        .toast{position:fixed;left:50%;bottom:30px;z-index:300;transform:translate(-50%,30px);padding:14px 26px;background:var(--black);border:1px solid var(--gold);color:var(--cream);font-size:12px;letter-spacing:.5px;opacity:0;pointer-events:none;transition:.4s}
+        .toast.show{opacity:1;transform:translate(-50%,0)}
+        
+/* ===== FX CHUNG: hạt phim · viền tối · màn chuyển trang · con trỏ · góc trang trí ===== */
+@keyframes fxspin{to{transform:rotate(360deg)}}
+.fx-grain{position:fixed;inset:-60%;z-index:9000;pointer-events:none;opacity:.10;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27200%27%20height%3D%27200%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.8%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27/%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.95%20%200%200%200%200%20.88%20%200%200%200%200%20.72%20%200%200%200%20.9%20-.25%27/%3E%3C/filter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23n%29%27/%3E%3C/svg%3E");animation:fxgrain 1s steps(5) infinite}
+@keyframes fxgrain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-2%,-3%)}80%{transform:translate(5%,4%)}100%{transform:translate(0,0)}}
+.fx-vig{position:fixed;inset:0;z-index:8999;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 52%,rgba(0,0,0,.5) 100%)}
+
+.fx-cur{position:fixed;inset:0;z-index:9800;pointer-events:none;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.fx-cur i{display:block;background:#0d0c0a;animation-duration:.9s;animation-timing-function:cubic-bezier(.75,0,.2,1);animation-fill-mode:both;animation-delay:.15s}
+.fx-cur i:first-child{border-right:1px solid var(--gold);animation-name:fxL}
+.fx-cur i:last-child{border-left:1px solid var(--gold);animation-name:fxR}
+.fx-cur::after{content:"Ø";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:400 84px "Cormorant Garamond",serif;color:var(--gold);animation:fxG .7s .1s both}
+@keyframes fxL{to{transform:translateX(-101%)}}
+@keyframes fxR{to{transform:translateX(101%)}}
+@keyframes fxG{to{opacity:0;transform:translate(-50%,-50%) scale(1.5)}}
+.fx-cur.shut{pointer-events:auto}
+.fx-cur.shut i{animation-duration:.6s;animation-delay:0s}
+.fx-cur.shut i:first-child{animation-name:fxLs}
+.fx-cur.shut i:last-child{animation-name:fxRs}
+.fx-cur.shut::after{animation:fxGs .5s .15s both}
+@keyframes fxLs{from{transform:translateX(-101%)}to{transform:none}}
+@keyframes fxRs{from{transform:translateX(101%)}to{transform:none}}
+@keyframes fxGs{from{opacity:0;transform:translate(-50%,-50%) scale(.7)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+
+.fx-ring,.fx-dot{position:fixed;left:0;top:0;pointer-events:none;z-index:9500;opacity:0}
+.fx-ring{width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;font:italic 400 16px "Cormorant Garamond",serif;color:var(--cream);transition:width .35s,height .35s,margin .35s,background .35s,opacity .3s}
+.fx-ring::after{content:attr(data-t)}
+.fx-ring.big{width:60px;height:60px;margin:-30px 0 0 -30px;background:rgba(165,138,91,.14)}
+.fx-ring.lbl{width:82px;height:82px;margin:-41px 0 0 -41px;background:rgba(23,21,18,.6)}
+.fx-dot{width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:var(--gold);transition:opacity .3s}
+
+.fx-c{--o:8px;position:absolute!important;width:16px;height:16px;border:0 solid var(--gold);opacity:.55;pointer-events:none;z-index:4;transition:width .5s,height .5s,opacity .5s}
+.fx-c.tl{top:var(--o);left:var(--o);border-width:1px 0 0 1px}
+.fx-c.tr{top:var(--o);right:var(--o);border-width:1px 1px 0 0}
+.fx-c.bl{bottom:var(--o);left:var(--o);border-width:0 0 1px 1px}
+.fx-c.br{bottom:var(--o);right:var(--o);border-width:0 1px 1px 0}
+:hover>.fx-c{width:26px;height:26px;opacity:1}
+
+@media (prefers-reduced-motion:reduce){.fx-grain{animation:none}.fx-cur{display:none}}
+
+/* ===== MASON: GIẤY CŨ · HUY HIỆU · CHI TIẾT HIỆN VẬT ===== */
+:root{--ink:#2a2118;--wax:#8c2f27;--brass:#8a6d3d}
+.glow{animation:lamp 3.4s ease-in-out infinite}
+@keyframes lamp{0%,100%{filter:brightness(1)}18%{filter:brightness(1.35)}32%{filter:brightness(.85)}55%{filter:brightness(1.2)}78%{filter:brightness(.9)}}
+
+/* huy hiệu quay ở hero */
+.hero-seal{position:absolute;right:calc(7% + 50px);bottom:9%;width:116px;height:116px;z-index:2;pointer-events:none}
+.hero-seal svg{width:100%;height:100%;animation:fxspin 26s linear infinite}
+.hero-seal text{font:500 9.5px "Cormorant Garamond",serif;fill:var(--gold)}
+.hero-seal::after{content:"Ø";position:absolute;inset:0;display:grid;place-items:center;font:400 40px "Cormorant Garamond",serif;color:var(--cream);opacity:.85}
+@media (max-width:800px){.hero-seal{display:none}}
+
+/* băng chữ chạy, tăng tốc khi cuộn */
+.band{position:relative;overflow:hidden;white-space:nowrap;padding:22px 0;background:var(--dark);border-top:1px solid var(--line);border-bottom:1px solid var(--line);-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.band-track{display:inline-flex;will-change:transform}
+.band-set{display:inline-flex;align-items:center;flex:none}
+.band-set span{padding:0 26px;font:italic 400 36px "Cormorant Garamond",serif;color:var(--cream)}
+.band-set span.o{padding:0 6px;font-style:normal;font-size:20px;color:var(--gold)}
+
+/* đường kẻ vẽ ra dưới tiêu đề mục */
+.sec-head::after{content:"";flex-basis:100%;order:9;height:1px;margin-top:6px;background:linear-gradient(90deg,var(--gold),rgba(165,138,91,.08));transform:scaleX(0);transform-origin:left;transition:transform 1.4s .3s cubic-bezier(.2,.7,.2,1)}
+.sec-head.in::after{transform:scaleX(1)}
+
+/* thẻ hiện vật bấm được */
+.item{cursor:pointer}
+.locked .item{cursor:default}
+.js .item.rv.settled{transition:border-color .3s,box-shadow .4s,transform .2s ease-out,opacity .3s}
+.item .more{position:absolute;left:0;right:0;top:194px;z-index:3;text-align:center;font:italic 400 17px "Cormorant Garamond",serif;letter-spacing:1px;color:var(--cream);opacity:0;transform:translateY(8px);transition:.4s;pointer-events:none;text-shadow:0 2px 12px #000}
+.item:hover .more{opacity:1;transform:none}
+.plate:focus-visible{outline:2px solid var(--gold);outline-offset:-6px}
+.plate::before,.plate::after{content:"";position:absolute;left:50%;top:50%;border-radius:50%;pointer-events:none}
+.plate::before{width:158px;height:158px;margin:-79px 0 0 -79px;border:1px dashed rgba(165,138,91,.35);animation:fxspin 40s linear infinite}
+.plate::after{width:124px;height:124px;margin:-62px 0 0 -62px;border:1px solid rgba(165,138,91,.22);animation:fxspin 28s linear infinite reverse}
+
+/* ===== CỬA SỔ CHI TIẾT ===== */
+.mdl{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;visibility:hidden;pointer-events:none;transition:visibility 0s .75s}
+.mdl.open{visibility:visible;pointer-events:auto;transition-delay:0s}
+.mdl-bg{position:absolute;inset:0;background:rgba(10,8,6,.8);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);opacity:0;transition:opacity .5s}
+.mdl.open .mdl-bg{opacity:1}
+.mdl-card{position:relative;width:min(980px,100%);max-height:calc(100vh - 48px);overflow:auto;display:grid;grid-template-columns:.88fr 1.12fr;background:var(--dark);border:1px solid var(--gold);box-shadow:0 40px 120px rgba(0,0,0,.75);opacity:0;transform:translate(var(--tx,0px),var(--ty,0px)) scale(.4);transition:transform .75s cubic-bezier(.2,.85,.2,1),opacity .45s}
+.mdl.open .mdl-card{opacity:1;transform:none}
+.mdl-x{position:absolute;right:16px;top:16px;z-index:6;width:44px;height:44px;border-radius:50%;background:rgba(23,21,18,.9);border:1px solid var(--gold);color:var(--cream);font:300 26px/1 "Montserrat",sans-serif;cursor:pointer;transition:.4s}
+.mdl-x:hover{background:var(--gold);color:var(--black);transform:rotate(90deg)}
+
+.mdl-art{position:relative;min-height:440px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 42%,#4d3928,#1b1814 72%);border-right:1px solid var(--line)}
+.mdl-art .r{position:absolute;left:50%;top:50%;border-radius:50%;pointer-events:none;border:1px solid rgba(165,138,91,.3)}
+.mdl-art .r1{width:310px;height:310px;margin:-155px 0 0 -155px;border-style:dashed;animation:fxspin 50s linear infinite}
+.mdl-art .r2{width:236px;height:236px;margin:-118px 0 0 -118px;animation:fxspin 34s linear infinite reverse}
+.mdl-art .r3{width:380px;height:380px;margin:-190px 0 0 -190px;opacity:.45}
+.mdl-ic{position:relative;font:400 132px/1 "Cormorant Garamond",serif;color:var(--gold);text-shadow:0 0 44px rgba(165,138,91,.6)}
+.mdl-art.go .mdl-ic{animation:icin .8s cubic-bezier(.2,.8,.2,1) both,floaty 6s .8s ease-in-out infinite}
+@keyframes icin{from{opacity:0;transform:scale(.55) rotate(-14deg)}to{opacity:1;transform:none}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.mdl-no{position:absolute;left:24px;bottom:22px;font:italic 400 19px "Cormorant Garamond",serif;color:#a89c88}
+.mdl-art::after{content:"";position:absolute;inset:14px;border:1px solid rgba(165,138,91,.25);pointer-events:none}
+
+.mdl-info{position:relative;padding:48px 46px 34px;color:var(--ink);background:repeating-linear-gradient(0deg,transparent 0 31px,rgba(90,60,30,.10) 31px 32px),linear-gradient(135deg,#f1e8d4,#e0d3b6)}
+.mdl-info::before{content:"";position:absolute;inset:12px;border:1px solid rgba(138,109,61,.35);pointer-events:none}
+.mdl-info::after{content:"Ø";position:absolute;right:76px;top:30px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#b14a3f,var(--wax) 60%,#5c1c17);color:#e9c9b8;font:400 27px "Cormorant Garamond",serif;box-shadow:0 3px 8px rgba(0,0,0,.4),inset 0 0 0 3px rgba(255,255,255,.08);opacity:0;transform:scale(2.4) rotate(-30deg)}
+.mdl.open .mdl-info::after{animation:wax .6s .6s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes wax{to{opacity:1;transform:scale(1) rotate(-10deg)}}
+.mdl-info.go>*{animation:mrise .65s cubic-bezier(.2,.8,.2,1) both}
+@keyframes mrise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.mdl-info small{display:block;color:var(--brass);font-size:11px;letter-spacing:2px}
+.mdl-info h2{margin:10px 0 14px;max-width:calc(100% - 100px);font:500 clamp(34px,4vw,48px)/1 "Cormorant Garamond",serif}
+.mdl-lead{color:#4d4033;font-size:13px;line-height:1.9}
+.mdl-spec{margin:20px 0 0}
+.mdl-spec div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:9px 0;border-bottom:1px dotted rgba(42,33,24,.4)}
+.mdl-spec dt{flex:none;color:#7a6a55;font-size:12px}
+.mdl-spec dd{text-align:right;font:500 18px/1.25 "Cormorant Garamond",serif}
+.mdl-story{margin:20px 0 0;padding:2px 0 2px 18px;border-left:2px solid var(--gold);font:italic 400 20px/1.5 "Cormorant Garamond",serif;color:#3a2e22}
+.mdl-info .price strong{font:500 30px "Cormorant Garamond",serif;color:var(--brass)}
+.mdl-info .price s{color:#8a7d6a}
+.mdl-info .cd{color:#7a6a55;border-color:rgba(42,33,24,.4)}
+.mdl-info .cd .t{color:var(--ink)}
+.mdl-info .cd.hot{border-color:#a8402c}
+.mdl-info .cd.hot .t{color:#a8402c}
+.mdl-buy{position:relative;overflow:hidden;width:100%;margin-top:16px;padding:16px;background:var(--ink);color:var(--cream);border:1px solid var(--ink);font:500 11px "Montserrat",sans-serif;letter-spacing:3px;text-transform:uppercase;cursor:pointer;transition:background .35s,color .35s}
+.mdl-buy::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .7s}
+.mdl-buy:hover{background:var(--wax);border-color:var(--wax)}
+.mdl-buy:hover::after{left:130%}
+.mdl-buy.has{background:transparent;color:var(--ink)}
+.mdl-buy.has:hover{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.mdl-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font:italic 400 19px "Cormorant Garamond",serif;color:#7a6a55}
+.mdl-nav button{background:none;border:0;color:var(--ink);font:400 13px "Montserrat",sans-serif;letter-spacing:1px;cursor:pointer;padding:8px 4px;transition:color .3s,letter-spacing .3s}
+.mdl-nav button:hover{color:var(--wax);letter-spacing:2px}
+.mdl-x:focus-visible,.mdl-buy:focus-visible,.mdl-nav button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.mdl-info .mdl-buy:focus-visible,.mdl-info .mdl-nav button:focus-visible{outline-color:var(--wax)}
+@media (max-width:800px){
+  .mdl{padding:10px}
+  .mdl-card{grid-template-columns:1fr;max-height:calc(100vh - 20px)}
+  .mdl-art{min-height:230px}
+  .mdl-art .r1{width:200px;height:200px;margin:-100px 0 0 -100px}
+  .mdl-art .r2{width:150px;height:150px;margin:-75px 0 0 -75px}
+  .mdl-art .r3{width:250px;height:250px;margin:-125px 0 0 -125px}
+  .mdl-ic{font-size:88px}
+  .mdl-info{padding:34px 24px 26px}
+  .mdl-info::after{right:24px;top:auto;bottom:auto;display:none}
+  .mdl-info h2{max-width:100%}
+}
+
+        </style>
+</head>
+
+
+<body>
+<div class="fx-grain" aria-hidden="true"></div>
+<div class="fx-vig" aria-hidden="true"></div>
+<div class="fx-cur" id="fxCur" aria-hidden="true"><i></i><i></i></div>
+
+    <div class="progress" id="progress"></div>
+    <div class="glow" id="glow"></div>
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="logo">
+            MAISON <span>Ø</span>
+        </div>
+
+        <nav>
+            <a href="#collection">Collection</a>
+            <a href="#archive">Archive</a>
+            <a href="#timeline">History</a>
+            <a href="#stories">Stories</a>
+            <a href="#about">About</a>
+            <a href="gio-hang.html" id="cartLink">Giỏ hàng</a>
+            <a href="dang-nhap.html" class="login-link" id="authLink">Đăng nhập</a>
+        </nav>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Mở menu" aria-expanded="false">☰</button>
+
+    </header>
+
+
+    <!-- LANDING -->
+
+    <section class="hero">
+        <canvas id="dust" aria-hidden="true"></canvas>
+
+        <div class="hero-artifact" aria-hidden="true">
+            <div class="artifact-frame"></div>
+            <div class="artifact-line"></div>
+            <div class="artifact-mark"></div>
+            <div class="artifact-core"></div>
+        </div>
+
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                Antique Archive · Est. 1897
+            </div>
+
+            <h1>
+                Objects<br>
+                with <em>history.</em>
+            </h1>
+
+            <p class="hero-description">
+                A curated collection of objects shaped by time,
+                preserved through generations and collected for
+                those who appreciate the stories they carry.
+            </p>
+
+            <a href="#collection" class="hero-button">
+                Explore the collection
+                <span>→</span>
+            </a>
+
+        </div>
+
+
+        <div class="hero-seal" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+                <defs><path id="sealp" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs>
+                <circle cx="60" cy="60" r="58" fill="none" stroke="rgba(165,138,91,.4)"/>
+                <circle cx="60" cy="60" r="33" fill="none" stroke="rgba(165,138,91,.3)"/>
+                <text><textPath href="#sealp" textLength="288" lengthAdjust="spacing">MAISON Ø · EST. 1897 · ANTIQUITÉS · </textPath></text>
+            </svg>
+        </div>
+
+        <div class="scroll">
+            Scroll to discover
+        </div>
+
+        <div class="year">
+            ESTABLISHED · 1897
+        </div>
+
+    </section>
+
+
+    
+    <!-- BĂNG CHỮ -->
+    <div class="band" aria-hidden="true"><div class="band-track"><div class="band-set"><span>Đồng hồ quả quýt</span><span class="o">✦</span><span>Bộ thư tay</span><span class="o">✦</span><span>Ấm trà men rạn</span><span class="o">✦</span><span>Máy ảnh xếp</span><span class="o">✦</span><span>Máy hát đĩa</span><span class="o">✦</span><span>Gương đồng khắc</span><span class="o">✦</span></div></div></div>
+
+    <!-- INTRO -->
+
+    <section class="intro">
+
+        <div class="intro-inner">
+
+            <div class="intro-small">
+                The archive
+            </div>
+
+            <h2>
+                Every object<br>
+                carries a story.
+            </h2>
+
+            <p>
+                From forgotten photographs to century-old watches,
+                each piece in our archive represents a fragment
+                of another time.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <section class="sec" id="collection">
+        <div class="sec-head"><h2>Bộ sưu tập</h2><p>Mỗi hiện vật đều được thẩm định nguồn gốc. Một số món đang giảm giá trong thời gian có hạn, hết giờ là trở về giá gốc. Đăng nhập để xem giá và mua.</p></div>
+        <div class="grid" id="collectionGrid">
+            <div class="lock-box"><div><h3>Dành cho thành viên</h3><p>Hãy đăng nhập hoặc tạo tài khoản để xem toàn bộ bộ sưu tập.</p><a class="btn" href="dang-nhap.html">Đăng nhập</a></div></div>
+        </div>
+    </section>
+
+    <section class="sec" id="archive">
+        <div class="sec-head"><h2>Kho lưu trữ</h2><p>Hơn một thế kỷ ghi chép, từng hiện vật có hồ sơ riêng.</p></div>
+        <div class="stats">
+            <div class="stat"><strong>129</strong><span>năm hoạt động kể từ 1897</span></div>
+            <div class="stat"><strong>3.400</strong><span>hiện vật có hồ sơ nguồn gốc</span></div>
+            <div class="stat"><strong>86</strong><span>gia đình sưu tầm đã gửi tặng</span></div>
+            <div class="stat"><strong>12</strong><span>nghệ nhân phục chế cộng tác</span></div>
+        </div>
+    </section>
+
+    <section class="sec" id="timeline">
+        <div class="sec-head"><h2 data-no="§ 04 · History">Dòng thời gian</h2><p>Từ gian nhỏ năm 1897 đến kho lưu trữ hôm nay.</p></div>
+        <div class="tl" id="tl"><i class="tl-fill"></i><div class="tl-item rv"><strong>1897</strong><small>Hà Nội · Khởi đầu</small><h3>Gian nhỏ bán đồ cũ</h3><p>Maison Ø mở cửa với một gian nhỏ, nhận đồng hồ, gương và đồ gốm từ những gia đình đang dọn nhà.</p></div><div class="tl-item rv"><strong>1912</strong><small>Cuốn sổ đầu tiên</small><h3>Sổ cái hiện vật</h3><p>Mỗi món đồ được ghi tay vào sổ: nguồn gốc, người giao, tình trạng. Đó là nền của kho lưu trữ hôm nay.</p></div><div class="tl-item rv"><strong>1936</strong><small>Thư từ & giấy tờ</small><h3>Mở thêm mảng thư tay</h3><p>Kho nhận thêm thư tay, ảnh và giấy tờ gia đình, bắt đầu giữ lại cả những điều viết trên giấy.</p></div><div class="tl-item rv"><strong>1954</strong><small>Chuyển kho</small><h3>Dời về nơi mới</h3><p>Toàn bộ hiện vật được đóng hòm gỗ, kiểm đếm từng món và dời sang kho mới, không thất lạc hồ sơ nào.</p></div><div class="tl-item rv"><strong>1971</strong><small>Xưởng phục chế</small><h3>Nghệ nhân đầu tiên</h3><p>Xưởng phục chế nhỏ ra đời với nguyên tắc giữ nguyên dấu vết thời gian, chỉ sửa khi cần để hiện vật còn dùng được.</p></div><div class="tl-item rv"><strong>1995</strong><small>Hồ sơ nguồn gốc</small><h3>Chuẩn hóa thẩm định</h3><p>Quy trình thẩm định được viết thành văn bản: mỗi hiện vật có một hồ sơ riêng và một số hiệu duy nhất.</p></div><div class="tl-item rv"><strong>2012</strong><small>Số hóa kho</small><h3>Lưu trữ song song</h3><p>Sổ cái được chụp lại và số hóa, bản giấy vẫn được giữ làm bản gốc.</p></div><div class="tl-item rv"><strong>2026</strong><small>129 năm</small><h3>Maison Ø hôm nay</h3><p>Hơn 3.400 hiện vật có hồ sơ, 86 gia đình sưu tầm đồng hành và cửa hàng trực tuyến mở bán từng đợt ưu đãi có thời hạn.</p></div></div>
+    </section>
+    <section class="sec" id="stories">
+        <div class="sec-head"><h2 data-no="§ 05 · Stories">Câu chuyện</h2><p>Những điều hiện vật kể lại khi ta chịu lắng nghe.</p></div>
+        <div style="max-width:1250px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:40px" class="grid-stories"><div class="story"><em>Câu chuyện 1</em><h3>Chiếc đồng hồ ngừng lúc 3 giờ 10</h3><p>Một người thợ sửa đồng hồ phố cổ giữ chiếc máy hỏng suốt bốn mươi năm, vì kim dừng đúng giờ ông nhận tin nhà.</p></div><div class="story"><em>Câu chuyện 2</em><h3>Mười hai lá thư chưa gửi</h3><p>Nằm trong đáy hòm gỗ, những lá thư được viết cho một người đã rời thành phố trước khi kịp nhận chúng.</p></div><div class="story"><em>Câu chuyện 3</em><h3>Ấm trà rạn men</h3><p>Những đường rạn không phải lỗi, mà là dấu của lần nung đầu tiên. Người sưu tầm gọi đó là chữ ký của lửa.</p></div></div>
+    </section>
+    <section class="sec about" id="about">
+        <div class="about-in">
+            <div>
+                <h2 data-no="§ 06 · Maison">Giữ lại những gì thời gian để quên.</h2>
+                <p>Maison Ø bắt đầu từ một gian nhỏ bán đồ cũ năm 1897. Chúng tôi nhận, thẩm định và kể lại lịch sử từng món đồ, để chúng tiếp tục được dùng, được nhìn và được nhớ.</p>
+                <p>Qua bốn thế hệ người giữ kho, điều không đổi là cách làm: đi chậm, ghi chép kỹ, và tin rằng một món đồ cũ xứng đáng được biết rõ nó đến từ đâu trước khi đến tay ai khác.</p>
+                <div class="sign">Maison Ø<small>Người giữ kho · từ 1897</small></div>
+            </div>
+            <div>
+                <div class="principles">
+                    <div class="pr rv"><b>I</b><div><h3>Thẩm định</h3><p>Mỗi hiện vật được đối chiếu nguồn gốc, chất liệu và dấu xưởng trước khi vào sổ.</p></div></div>
+                    <div class="pr rv"><b>II</b><div><h3>Phục chế tối thiểu</h3><p>Chỉ sửa điều cần để hiện vật còn dùng được. Vết rạn, vết mòn là một phần của lịch sử.</p></div></div>
+                    <div class="pr rv"><b>III</b><div><h3>Lưu hồ sơ</h3><p>Mỗi món đồ có một số hiệu, một hồ sơ riêng và câu chuyện đi kèm.</p></div></div>
+                </div>
+                <div class="visit"><h3>Ghé thăm phòng trưng bày</h3><p>Thứ Ba đến Chủ nhật, 9:00 – 18:00</p><p>Đến xem trực tiếp, không cần hẹn trước.</p></div>
+            </div>
+        </div>
+    </section>
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-logo">
+            MAISON Ø
+        </div>
+
+        <p>
+            ARCHIVE · ANTIQUES · OBJECTS
+        </p>
+
+    </footer>
+    
+
+
+    <div class="toast" id="toast" role="status"></div>
+    <script>
+        const raw = localStorage.getItem("maison_session");
+        const session = raw ? JSON.parse(raw) : null;
+        const link = document.getElementById("authLink");
+        if (session) {
+            link.textContent = "Xin chào, " + session.name + " · Thoát";
+            link.href = "#";
+            link.onclick = e => { e.preventDefault(); localStorage.removeItem("maison_session"); location.reload(); };
+        } else {
+            document.getElementById("collectionGrid").classList.add("locked");
+        }
+        if (innerWidth < 800) document.querySelector(".grid-stories").style.gridTemplateColumns = "1fr";
+
+        const hdr = document.querySelector("header"), mb = document.getElementById("menuBtn");
+        function menu(open) { hdr.classList.toggle("open", open); mb.setAttribute("aria-expanded", open); mb.textContent = open ? "×" : "☰"; }
+        mb.addEventListener("click", () => menu(!hdr.classList.contains("open")));
+        document.querySelectorAll("nav a").forEach(a => a.addEventListener("click", () => menu(false)));
+        /* ===== SẢN PHẨM + ĐẾM NGƯỢC GIẢM GIÁ ===== */
+        /* hours = số giờ giảm giá kéo dài kể từ lần đầu khách vào trang; sale = giá giảm; bỏ sale/hours nếu không giảm */
+        const PRODUCTS = [
+            {id:"dh", icon:"◷", origin:"PHÁP, KHOẢNG 1902", name:"Đồng hồ quả quýt", desc:"Vỏ bạc chạm hoa, máy lên cót tay vẫn chạy chính xác.", price:18500000, sale:14800000, hours:31},
+            {id:"th", icon:"✉", origin:"HÀ NỘI, 1936", name:"Bộ thư tay", desc:"Mười hai bức thư viết bằng mực tím, kèm phong bì có tem Đông Dương.", price:4200000},
+            {id:"at", icon:"☕", origin:"BÁT TRÀNG, THẾ KỶ 19", name:"Ấm trà men rạn", desc:"Men ngà rạn tự nhiên, nắp còn nguyên, quai gắn lại bằng sơn ta.", price:9800000, sale:7350000, hours:1.5},
+            {id:"ma", icon:"◉", origin:"ĐỨC, 1928", name:"Máy ảnh xếp", desc:"Ống kính Zeiss, ống bễ da còn kín sáng, kèm hộp gỗ gốc.", price:12700000},
+            {id:"mh", icon:"♪", origin:"ANH, 1921", name:"Máy hát đĩa", desc:"Loa đồng, tay quay hoạt động, đi kèm ba đĩa than 78 vòng.", price:26000000, sale:20800000, hours:14},
+            {id:"gd", icon:"✦", origin:"HUẾ, THẾ KỶ 19", name:"Gương đồng khắc", desc:"Mặt gương mờ thời gian, viền khắc long vân, có dấu xưởng.", price:7400000}
+        ];
+        const vnd = n => n.toLocaleString("vi-VN") + " ₫";
+        let ends = {};
+        try { ends = JSON.parse(localStorage.getItem("maison_sale_end_v2") || "{}"); } catch (e) {}
+        PRODUCTS.forEach(p => { if (p.sale && !ends[p.id]) ends[p.id] = Date.now() + p.hours * 3600000; });
+        try { localStorage.setItem("maison_sale_end_v2", JSON.stringify(ends)); } catch (e) {}
+
+        const lockBox = document.querySelector(".lock-box");
+        PRODUCTS.forEach(p => {
+            const on = p.sale && ends[p.id] > Date.now();
+            lockBox.insertAdjacentHTML("beforebegin",
+                '<article class="item' + (on ? " sale" : "") + '" data-id="' + p.id + '">' +
+                '<div class="plate">' + p.icon + (on ? '<span class="badge">-' + Math.round((1 - p.sale / p.price) * 100) + '%</span>' : "") + '</div>' +
+                '<div class="item-body"><small>' + p.origin + '</small><h3>' + p.name + '</h3><p>' + p.desc + '</p>' +
+                '<div class="price"><strong>' + vnd(on ? p.sale : p.price) + '</strong>' + (on ? "<s>" + vnd(p.price) + "</s>" : "") + '</div>' +
+                (p.sale ? '<div class="cd"><span>Giảm giá còn</span><span class="t">--:--:--</span></div>' : "") +
+                '<button class="buy" type="button">Mua ngay</button></div></article>');
+        });
+
+        const toast = document.getElementById("toast");
+        let tt;
+        function say(msg) { toast.textContent = msg; toast.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("show"), 2600); }
+        const pad = n => String(n).padStart(2, "0");
+
+        function tick() {
+            PRODUCTS.filter(p => p.sale).forEach(p => {
+                const card = document.querySelector('.item[data-id="' + p.id + '"]');
+                const cd = card.querySelector(".cd"), t = cd.querySelector(".t");
+                const left = ends[p.id] - Date.now();
+                if (left <= 0) {
+                    if (card.classList.contains("sale")) {
+                        card.classList.remove("sale");
+                        const b = card.querySelector(".badge"); if (b) b.remove();
+                        card.querySelector(".price").innerHTML = "<strong>" + vnd(p.price) + "</strong>";
+                    }
+                    cd.className = "cd end"; cd.firstElementChild.textContent = "Ưu đãi"; t.textContent = "Đã kết thúc";
+                    return;
+                }
+                const d = Math.floor(left / 864e5), h = Math.floor(left % 864e5 / 36e5), m = Math.floor(left % 36e5 / 6e4), s = Math.floor(left % 6e4 / 1e3);
+                t.textContent = (d ? d + " ngày " : "") + pad(h) + ":" + pad(m) + ":" + pad(s);
+                cd.classList.toggle("hot", left < 3600000);
+            });
+        }
+        function cartCount() { let n = 0; try { n = (JSON.parse(localStorage.getItem("maison_cart")) || []).length; } catch (x) {} document.getElementById("cartLink").textContent = "Giỏ hàng" + (n ? " (" + n + ")" : ""); }
+        cartCount();
+        tick(); setInterval(tick, 1000);
+
+        document.getElementById("collectionGrid").addEventListener("click", e => {
+            const btn = e.target.closest(".buy"); if (!btn) return;
+            const card = btn.closest(".item"), p = PRODUCTS.find(x => x.id === card.dataset.id);
+            const price = card.classList.contains("sale") ? p.sale : p.price;
+            let cart = []; try { cart = JSON.parse(localStorage.getItem("maison_cart")) || []; } catch (x) {}
+            if (cart.includes(p.id)) { say("“" + p.name + "” đã có trong giỏ. Mỗi hiện vật chỉ có một món."); return; }
+            cart.push(p.id); try { localStorage.setItem("maison_cart", JSON.stringify(cart)); } catch (x) {}
+            cartCount(); say("Đã thêm “" + p.name + "” vào giỏ · " + vnd(price));
+        });
+        /* ===== HIỆU ỨNG ===== */
+        (function(){
+            document.documentElement.classList.add("js");
+            const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+            const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+            // reveal
+            $$(".sec-head,.item,.stat,.story,.intro-inner,.visit,.sign,.about h2,.about-in p").forEach(e=>e.classList.add("rv"));
+            $$(".grid,.stats,.grid-stories,.principles").forEach(g=>[...g.children].forEach((c,i)=>c.style.setProperty("--d",(i%3)*.12+"s")));
+            const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.18,rootMargin:"0px 0px -6% 0px"});
+            $$(".rv").forEach(e=>io.observe(e));
+            // count-up
+            const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);
+                const el=e.target,end=parseInt(el.textContent.replace(/\./g,""),10),t0=performance.now();
+                (function f(n){const k=Math.min((n-t0)/1800,1),v=Math.round(end*(1-Math.pow(1-k,4)));el.textContent=v.toLocaleString("vi-VN");if(k<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});
+            if(!still)$$(".stat strong").forEach(e=>co.observe(e));
+            // scroll: progress, header, timeline, parallax
+            const bar=$("#progress"),hd=$("header"),tl=$("#tl"),art=$(".hero-artifact");let mx=0,my=0;
+            function onScroll(){
+                const h=document.documentElement,y=scrollY;
+                bar.style.transform="scaleX("+(y/(h.scrollHeight-innerHeight||1))+")";
+                hd.classList.toggle("stuck",y>60);
+                const r=tl.getBoundingClientRect();
+                tl.style.setProperty("--p",Math.max(0,Math.min(1,(innerHeight*.6-r.top)/r.height)));
+                if(!still&&art&&y<innerHeight)art.style.transform="translate("+mx+"px,"+(my-50*0+(-y*.12))+"px) translateY(-50%)";
+            }
+            addEventListener("scroll",onScroll,{passive:true});onScroll();
+            // mouse: glow + hero tilt + card tilt
+            const glow=$("#glow");
+            addEventListener("pointermove",e=>{
+                if(e.pointerType!=="mouse")return;
+                glow.style.opacity=1;glow.style.transform="translate("+e.clientX+"px,"+e.clientY+"px)";
+                mx=(e.clientX/innerWidth-.5)*-26;my=(e.clientY/innerHeight-.5)*-26;onScroll();
+            });
+            document.addEventListener("pointerleave",()=>glow.style.opacity=0);
+            if(!still)$$(".item").forEach(c=>{
+                c.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;
+                    const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
+                    c.style.setProperty("--mx",x*100+"%");c.style.setProperty("--my",y*100+"%");
+                    c.style.transform="perspective(900px) rotateY("+(x-.5)*8+"deg) rotateX("+(.5-y)*8+"deg) translateY(-4px)"});
+                c.addEventListener("pointerleave",()=>c.style.transform="")});
+            // gold dust
+            const cv=$("#dust"),cx=cv.getContext("2d");let W,H,P=[];
+            function size(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;P=Array.from({length:Math.round(W/22)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.4,v:Math.random()*.25+.08,s:Math.random()*Math.PI*2}))}
+            size();addEventListener("resize",size);
+            (function draw(){
+                cx.clearRect(0,0,W,H);
+                for(const p of P){p.y-=p.v;p.s+=.01;p.x+=Math.sin(p.s)*.25;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}
+                    cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fillStyle="rgba(200,170,110,"+(.25+.45*Math.abs(Math.sin(p.s)))+")";cx.shadowColor="#a58a5b";cx.shadowBlur=8;cx.fill()}
+                if(!still)requestAnimationFrame(draw)})();
+        })();
+        </script>
+
+    <!-- CHI TIẾT HIỆN VẬT -->
+    <div class="mdl" id="mdl" role="dialog" aria-modal="true" aria-labelledby="mdTitle" aria-hidden="true">
+        <div class="mdl-bg" id="mdBg"></div>
+        <div class="mdl-card">
+            <button class="mdl-x" id="mdX" type="button" aria-label="Đóng">×</button>
+            <div class="mdl-art">
+                <i class="r r3"></i><i class="r r1"></i><i class="r r2"></i>
+                <div id="mdBd"></div>
+                <div class="mdl-ic" id="mdIc" aria-hidden="true"></div>
+                <div class="mdl-no" id="mdNo"></div>
+            </div>
+            <div class="mdl-info">
+                <small id="mdOr"></small>
+                <h2 id="mdTitle"></h2>
+                <p class="mdl-lead" id="mdLead"></p>
+                <dl class="mdl-spec" id="mdSpec"></dl>
+                <blockquote class="mdl-story" id="mdStory"></blockquote>
+                <div id="mdPc"></div>
+                <button class="mdl-buy" id="mdBuy" type="button">Mua ngay</button>
+                <div class="mdl-nav"><button type="button" id="mdPrev">← Trước</button><span id="mdPos"></span><button type="button" id="mdNext">Sau →</button></div>
+            </div>
+        </div>
+    </div>
+
+<script>
+/* ===== FX CHUNG ===== */
+(function () {
+    const fine = matchMedia("(pointer:fine)").matches;
+    const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+    const cur = document.getElementById("fxCur");
+
+    /* chuyển trang kiểu mở màn */
+    function go(url) {
+        if (still || !cur) { location.href = url; return; }
+        cur.classList.add("shut");
+        setTimeout(function () { location.href = url; }, 650);
+    }
+    window.fxGo = go;
+    document.addEventListener("click", function (e) {
+        const a = e.target.closest && e.target.closest("a[href]");
+        if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if (a.target === "_blank" || a.hasAttribute("download")) return;
+        const h = a.getAttribute("href");
+        if (!h || h.charAt(0) === "#" || /^(mailto|tel|javascript):/i.test(h)) return;
+        let u; try { u = new URL(a.href, location.href); } catch (x) { return; }
+        if (u.protocol !== location.protocol || u.host !== location.host) return;
+        if (u.pathname === location.pathname && u.hash) return;
+        e.preventDefault();
+        go(a.href);
+    });
+    addEventListener("pageshow", function (ev) { if (ev.persisted && cur) cur.classList.remove("shut"); });
+
+    /* con trỏ vòng vàng */
+    if (fine && !still) {
+        document.body.insertAdjacentHTML("beforeend", '<div class="fx-ring" id="fxRing"></div><div class="fx-dot" id="fxDot"></div>');
+        const ring = document.getElementById("fxRing"), dot = document.getElementById("fxDot");
+        let x = 0, y = 0, rx = 0, ry = 0, seen = false;
+        addEventListener("pointermove", function (e) {
+            if (e.pointerType !== "mouse") return;
+            x = e.clientX; y = e.clientY;
+            if (!seen) { seen = true; rx = x; ry = y; ring.style.opacity = 1; dot.style.opacity = 1; }
+            const t = e.target.closest && e.target.closest("[data-cursor],a,button,input,select,textarea,label,.item");
+            const txt = t && t.dataset ? (t.dataset.cursor || "") : "";
+            ring.dataset.t = txt;
+            ring.classList.toggle("big", !!t && !txt);
+            ring.classList.toggle("lbl", !!txt);
+        });
+        document.documentElement.addEventListener("pointerleave", function () { ring.style.opacity = 0; dot.style.opacity = 0; seen = false; });
+        (function loop() {
+            rx += (x - rx) * .18; ry += (y - ry) * .18;
+            ring.style.transform = "translate3d(" + rx + "px," + ry + "px,0)";
+            dot.style.transform = "translate3d(" + x + "px," + y + "px,0)";
+            requestAnimationFrame(loop);
+        })();
+    }
+
+    /* góc trang trí */
+    window.fxCorners = function (sel) {
+        document.querySelectorAll(sel).forEach(function (el) {
+            if (el.querySelector(":scope>.fx-c")) return;
+            if (getComputedStyle(el).position === "static") el.style.position = "relative";
+            ["tl", "tr", "bl", "br"].forEach(function (c) {
+                const b = document.createElement("b");
+                b.className = "fx-c " + c; b.setAttribute("aria-hidden", "true");
+                el.appendChild(b);
+            });
+        });
+    };
+})();
+</script>
+
+<script>
+/* ===== MASON: băng chữ, chi tiết hiện vật ===== */
+(function () {
+    const $ = s => document.querySelector(s);
+    const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+    /* ---- băng chữ chạy ---- */
+    const tr = $(".band-track"), setEl = tr.firstElementChild;
+    let w1 = 0, pos = 0, lastY = scrollY;
+    function fill() {
+        w1 = setEl.getBoundingClientRect().width;
+        while (w1 && tr.children.length * w1 < innerWidth + w1 * 2) tr.appendChild(setEl.cloneNode(true));
+    }
+    fill();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fill);
+    if (!still) (function loop() {
+        const dy = scrollY - lastY; lastY = scrollY;
+        pos -= .7 + Math.min(Math.abs(dy), 60) * .35;
+        if (w1 && pos <= -w1) pos += w1;
+        tr.style.transform = "translate3d(" + pos + "px,0,0)";
+        requestAnimationFrame(loop);
+    })();
+
+    /* ---- góc trang trí + thẻ ổn định sau khi hiện ---- */
+    fxCorners(".item,.about .visit");
+    document.querySelectorAll(".item").forEach(function (c) {
+        c.addEventListener("transitionend", function (e) { if (e.propertyName === "opacity") c.classList.add("settled"); });
+        c.setAttribute("data-cursor", "Xem");
+        const pl = c.querySelector(".plate"), p = PRODUCTS.find(x => x.id === c.dataset.id);
+        pl.setAttribute("tabindex", "0"); pl.setAttribute("role", "button");
+        pl.setAttribute("aria-label", "Xem chi tiết: " + p.name);
+        pl.insertAdjacentHTML("afterend", '<span class="more">Xem chi tiết</span>');
+    });
+
+    /* ---- dữ liệu chi tiết (sửa nội dung ở đây) ---- */
+    const DETAIL = {
+        dh: { no: "0142", lead: "Vỏ bạc chạm hoa theo lối Pháp đầu thế kỷ 20. Máy lên cót tay vẫn chạy chính xác, mặt men còn nguyên.",
+              spec: [["Chất liệu", "Bạc, mặt men trắng, kính khoáng"], ["Niên đại", "Pháp, khoảng 1902"], ["Kích thước", "Đường kính 52 mm · nặng 118 g"], ["Tình trạng", "Chạy tốt, lên cót tay"]],
+              story: "Người chủ cũ lên cót mỗi sáng trước khi mở cửa tiệm." },
+        th: { no: "0287", lead: "Mười hai bức thư viết bằng mực tím trên giấy dó mỏng, mỗi bức còn nguyên phong bì có tem Đông Dương.",
+              spec: [["Chất liệu", "Giấy dó, mực tím"], ["Niên đại", "Hà Nội, 1936"], ["Kích thước", "Phong bì khoảng 11 × 17 cm"], ["Tình trạng", "Đủ 12 bức, mép giấy ố vàng tự nhiên"]],
+              story: "Có những lá thư được viết cho người đã rời thành phố trước khi kịp nhận chúng." },
+        at: { no: "0391", lead: "Men ngà rạn tự nhiên, nắp còn nguyên. Quai được gắn lại bằng sơn ta theo cách thợ xưa vẫn làm.",
+              spec: [["Chất liệu", "Gốm men ngà"], ["Niên đại", "Bát Tràng, thế kỷ 19"], ["Kích thước", "Cao khoảng 14 cm · dung tích 450 ml"], ["Tình trạng", "Nắp nguyên, quai gắn lại bằng sơn ta"]],
+              story: "Những đường rạn không phải lỗi, mà là chữ ký của lửa." },
+        ma: { no: "0455", lead: "Ống kính Zeiss còn trong, ống bễ da vẫn kín sáng. Máy được giữ trong hộp gỗ gốc.",
+              spec: [["Chất liệu", "Gỗ, da, kim loại"], ["Niên đại", "Đức, 1928"], ["Kích thước", "Gập lại khoảng 16 × 9 × 4 cm"], ["Tình trạng", "Ống bễ kín sáng, kèm hộp gỗ gốc"]],
+              story: "Một chiếc máy ảnh không cần pin, chỉ cần ánh sáng và sự kiên nhẫn." },
+        mh: { no: "0518", lead: "Loa đồng và tay quay vẫn hoạt động, đi kèm ba đĩa than 78 vòng để nghe thử ngay khi nhận máy.",
+              spec: [["Chất liệu", "Gỗ, đồng thau"], ["Niên đại", "Anh, 1921"], ["Kích thước", "Khoảng 40 × 40 × 28 cm"], ["Tình trạng", "Tay quay hoạt động, kèm 3 đĩa than"]],
+              story: "Âm thanh qua chiếc loa đồng vẫn ấm và hơi rè, đúng như thế kỷ trước." },
+        gd: { no: "0603", lead: "Mặt gương mờ theo thời gian, viền khắc long vân tinh xảo. Mặt sau còn dấu xưởng để đối chiếu nguồn gốc.",
+              spec: [["Chất liệu", "Đồng khắc"], ["Niên đại", "Huế, thế kỷ 19"], ["Kích thước", "Đường kính khoảng 24 cm"], ["Tình trạng", "Mặt gương mờ tự nhiên, có dấu xưởng"]],
+              story: "Vết mờ trên mặt gương là những gì nó đã nhìn thấy." }
+    };
+
+    const grid = document.getElementById("collectionGrid"), M = $("#mdl"), card = $(".mdl-card"), info = $(".mdl-info"), art = $(".mdl-art");
+    const E = { or: $("#mdOr"), name: $("#mdTitle"), lead: $("#mdLead"), spec: $("#mdSpec"), story: $("#mdStory"), pc: $("#mdPc"),
+                buy: $("#mdBuy"), pos: $("#mdPos"), ic: $("#mdIc"), no: $("#mdNo"), bd: $("#mdBd"), x: $("#mdX") };
+    let cur = 0, kbOpen = false;
+
+    const cartHas = id => { try { return (JSON.parse(localStorage.getItem("maison_cart")) || []).includes(id); } catch (x) { return false; } };
+    const fmt = left => { const d = Math.floor(left / 864e5), h = Math.floor(left % 864e5 / 36e5), m = Math.floor(left % 36e5 / 6e4), s = Math.floor(left % 6e4 / 1e3);
+        return (d ? d + " ngày " : "") + pad(h) + ":" + pad(m) + ":" + pad(s); };
+
+    function pcHTML(p) {
+        const on = p.sale && ends[p.id] > Date.now();
+        let h = '<div class="price"><strong>' + vnd(on ? p.sale : p.price) + "</strong>" + (on ? "<s>" + vnd(p.price) + "</s>" : "") + "</div>";
+        if (p.sale) {
+            const left = ends[p.id] - Date.now();
+            h += '<div class="cd' + (left <= 0 ? " end" : left < 36e5 ? " hot" : "") + '"><span>' + (left > 0 ? "Giảm giá còn" : "Ưu đãi") + '</span><span class="t">' + (left > 0 ? fmt(left) : "Đã kết thúc") + "</span></div>";
+        }
+        return h;
+    }
+    function syncBuy() {
+        const has = cartHas(PRODUCTS[cur].id);
+        E.buy.classList.toggle("has", has);
+        E.buy.textContent = has ? "Đã trong giỏ · Xem giỏ hàng" : "Mua ngay";
+    }
+    function syncPc() {
+        const p = PRODUCTS[cur], on = p.sale && ends[p.id] > Date.now();
+        E.pc.innerHTML = pcHTML(p);
+        E.bd.innerHTML = on ? '<span class="badge">-' + Math.round((1 - p.sale / p.price) * 100) + "%</span>" : "";
+        syncBuy();
+    }
+    function render() {
+        const p = PRODUCTS[cur], d = DETAIL[p.id];
+        E.or.textContent = p.origin; E.name.textContent = p.name; E.lead.textContent = d.lead;
+        E.spec.innerHTML = d.spec.concat([["Số lượng", "Duy nhất một món"]]).map(r => "<div><dt>" + r[0] + "</dt><dd>" + r[1] + "</dd></div>").join("");
+        E.story.textContent = "“" + d.story + "”";
+        E.ic.textContent = p.icon; E.no.textContent = "Hồ sơ Nº " + d.no;
+        E.pos.textContent = (cur + 1) + " / " + PRODUCTS.length;
+        syncPc();
+        info.classList.remove("go"); art.classList.remove("go"); void info.offsetWidth;
+        info.classList.add("go"); art.classList.add("go");
+        [...info.children].forEach((c, i) => c.style.animationDelay = (.18 + i * .06) + "s");
+        info.scrollTop = 0; card.scrollTop = 0;
+    }
+    function origin(from) {
+        if (!from) { card.style.setProperty("--tx", "0px"); card.style.setProperty("--ty", "50px"); return; }
+        const r = from.getBoundingClientRect();
+        card.style.setProperty("--tx", (r.left + r.width / 2 - innerWidth / 2) + "px");
+        card.style.setProperty("--ty", (r.top + r.height / 2 - innerHeight / 2) + "px");
+    }
+    function open(id, from, kb) {
+        const i = PRODUCTS.findIndex(p => p.id === id); if (i < 0) return;
+        cur = i; kbOpen = !!kb; origin(from); render();
+        requestAnimationFrame(function () {
+            M.classList.add("open"); M.setAttribute("aria-hidden", "false");
+            E.x.focus({ preventScroll: true });
+        });
+        document.documentElement.style.overflow = "hidden";
+    }
+    function close() {
+        if (!M.classList.contains("open")) return;
+        const c = grid.querySelector('.item[data-id="' + PRODUCTS[cur].id + '"]'), r = c && c.getBoundingClientRect();
+        origin(r && r.bottom > 0 && r.top < innerHeight ? c : null);
+        M.classList.remove("open"); M.setAttribute("aria-hidden", "true");
+        document.documentElement.style.overflow = "";
+        if (kbOpen && c) setTimeout(function () { c.querySelector(".plate").focus({ preventScroll: true }); }, 60);
+    }
+    function step(d) { cur = (cur + d + PRODUCTS.length) % PRODUCTS.length; render(); }
+    function add() {
+        const p = PRODUCTS[cur];
+        if (cartHas(p.id)) { close(); setTimeout(function () { fxGo("gio-hang.html"); }, 350); return; }
+        let cart = []; try { cart = JSON.parse(localStorage.getItem("maison_cart")) || []; } catch (x) {}
+        const on = p.sale && ends[p.id] > Date.now();
+        cart.push(p.id); try { localStorage.setItem("maison_cart", JSON.stringify(cart)); } catch (x) {}
+        cartCount(); say("Đã thêm “" + p.name + "” vào giỏ · " + vnd(on ? p.sale : p.price)); syncBuy();
+    }
+
+    grid.addEventListener("click", function (e) {
+        if (grid.classList.contains("locked") || e.target.closest(".buy")) return;
+        const c = e.target.closest(".item"); if (c) open(c.dataset.id, c, false);
+    });
+    grid.addEventListener("keydown", function (e) {
+        const pl = e.target.closest && e.target.closest(".plate[tabindex]");
+        if (pl && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); const c = pl.closest(".item"); open(c.dataset.id, c, true); }
+    });
+    $("#mdBg").addEventListener("click", close);
+    E.x.addEventListener("click", close);
+    E.buy.addEventListener("click", add);
+    $("#mdPrev").addEventListener("click", () => step(-1));
+    $("#mdNext").addEventListener("click", () => step(1));
+    document.addEventListener("keydown", function (e) {
+        if (!M.classList.contains("open")) return;
+        if (e.key === "Escape") close();
+        else if (e.key === "ArrowLeft") step(-1);
+        else if (e.key === "ArrowRight") step(1);
+        else if (e.key === "Tab") {
+            const f = [...M.querySelectorAll("button")].filter(b => b.offsetParent !== null);
+            if (!f.length) return;
+            const a = f[0], z = f[f.length - 1];
+            if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+            else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+        }
+    });
+    setInterval(function () { if (M.classList.contains("open")) syncPc(); }, 1000);
+})();
+</script>
+</body>
+</html>

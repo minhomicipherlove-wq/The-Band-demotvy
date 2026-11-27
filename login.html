@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="tải xuống.png" type="image/x-icon">
+
+    <title>Đăng nhập</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Inter, Segoe UI, Arial, sans-serif;
+            color: #25212b;
+            background: linear-gradient(135deg, #f4f1f8, #e9e1f2);
+            overflow: hidden;
+        }
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            border-radius: 50%;
+            opacity: .45;
+            pointer-events: none;
+        }
+
+        body::before {
+            width: 420px;
+            height: 420px;
+            background: #d8c5ec;
+            top: -180px;
+            left: -130px;
+        }
+
+        body::after {
+            width: 360px;
+            height: 360px;
+            background: #cfc1df;
+            bottom: -170px;
+            right: -120px;
+        }
+
+        .login-box {
+            position: relative;
+            width: 410px;
+            padding: 42px;
+            background: rgba(255, 255, 255, .94);
+            border: 1px solid #fff;
+            border-radius: 22px;
+            box-shadow: 0 24px 70px rgba(53, 38, 67, .16);
+            z-index: 1;
+            animation: appear .55s ease;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .brand-mark {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: #6f4b8b;
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-size: 20px;
+        }
+
+        .brand-text {
+            font-size: 14px;
+            color: #817889;
+            letter-spacing: .4px;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: 29px;
+            letter-spacing: -.5px;
+            color: #302936;
+        }
+
+        .subtitle {
+            margin: 0 0 28px;
+            color: #8a838f;
+            font-size: 14px;
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #4d4553;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            height: 48px;
+            padding: 0 14px;
+            border: 1px solid #ddd6e3;
+            border-radius: 11px;
+            outline: none;
+            background: #faf9fb;
+            color: #302936;
+            font-size: 14px;
+            transition: .2s;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            border-color: #80619a;
+            box-shadow: 0 0 0 3px rgba(128, 97, 154, .12);
+            background: #fff;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 4px 0 22px;
+            color: #77707c;
+            font-size: 13px;
+        }
+
+        .remember input {
+            accent-color: #6f4b8b;
+        }
+
+        .remember label {
+            margin: 0;
+            font-weight: 400;
+        }
+
+        .btn {
+            width: 100%;
+            height: 49px;
+            border: 0;
+            border-radius: 11px;
+            background: #6f4b8b;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .btn:hover {
+            background: #5d3d77;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(90, 60, 115, .2);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .message {
+            display: none;
+            margin-top: 16px;
+            padding: 11px 13px;
+            border-radius: 9px;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .message.error {
+            display: block;
+            background: #fff1f1;
+            color: #a44949;
+            border: 1px solid #f0d1d1;
+        }
+
+        .message.success {
+            display: block;
+            background: #f0faf4;
+            color: #34734e;
+            border: 1px solid #cce8d7;
+        }
+
+        .note {
+            margin: 22px 0 0;
+            text-align: center;
+            color: #aaa3ad;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+
+        <div class="brand">
+            <div class="brand-mark">✦</div>
+            <div class="brand-text">PERSONAL ACCOUNT</div>
+        </div>
+
+        <h1>Đăng nhập</h1>
+
+        <p class="subtitle">
+            Đăng nhập để tiếp tục sử dụng hệ thống.
+        </p>
+
+        <form id="loginForm">
+
+            <div class="field">
+                <label for="username">Tên đăng nhập</label>
+
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Nhập tên đăng nhập"
+                    autocomplete="username"
+                    required
+                >
+            </div>
+
+            <div class="field">
+                <label for="password">Mật khẩu</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Nhập mật khẩu"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <div class="remember">
+                <input type="checkbox" id="remember">
+
+                <label for="remember">
+                    Ghi nhớ đăng nhập
+                </label>
+            </div>
+
+            <button type="submit" class="btn">
+                Đăng nhập
+            </button>
+
+            <div id="message" class="message"></div>
+
+        </form>
+
+        <p class="note">
+            Bảo mật tài khoản • Quản lý thông tin cá nhân
+        </p>
+
+    </div>
+
+
+    <script>
+        const loginForm = document.getElementById("loginForm");
+        const message = document.getElementById("message");
+
+        loginForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+            const username =
+                document.getElementById("username").value.trim();
+
+            const password =
+                document.getElementById("password").value;
+
+            const remember =
+                document.getElementById("remember").checked;
+
+
+            // Tài khoản cố định
+            const users = {
+                "admin1": "1",
+                "admin2": "2"
+            };
+
+
+            // Tài khoản đã được lưu từ trang đăng ký
+            const savedUsername =
+                localStorage.getItem("username");
+
+            const savedPassword =
+                localStorage.getItem("password");
+
+
+            // Kiểm tra tài khoản cố định
+            const correctFixedAccount =
+                users[username] &&
+                users[username] === password;
+
+
+            // Kiểm tra tài khoản đã lưu
+            const correctSavedAccount =
+                savedUsername &&
+                savedPassword &&
+                username === savedUsername &&
+                password === savedPassword;
+
+
+            // Nếu sai tất cả
+            if (!correctFixedAccount && !correctSavedAccount) {
+
+                message.textContent =
+                    "Tên đăng nhập hoặc mật khẩu không chính xác.";
+
+                message.className = "message error";
+
+                return;
+            }
+
+
+            // Đăng nhập thành công
+            message.textContent =
+                "Đăng nhập thành công! Đang chuyển vào trang chính...";
+
+            message.className = "message success";
+
+
+            // Nếu chọn ghi nhớ
+            if (remember) {
+                localStorage.setItem("loginRemember", "true");
+                localStorage.setItem("loggedInUser", username);
+            }
+
+
+            // Chỉ chuyển trang khi đăng nhập đúng
+            setTimeout(function () {
+                window.location.href = "banhang.html";
+            }, 700);
+
+        });
+    </script>
+
+</body>
+</html>

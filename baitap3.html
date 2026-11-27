@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Daily Schedule</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Trebuchet MS", Arial, sans-serif;
+
+            background-image:
+                linear-gradient(
+                    rgba(238, 220, 255, 0.45),
+                    rgba(255, 235, 246, 0.55)
+                ),
+                url("https://i.pinimg.com/736x/45/89/77/4589771c7f817c5000d706be1641abfd.jpg");
+
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+
+            color: #594466;
+            padding: 50px 20px;
+        }
+
+        /* Khung chính */
+        .container {
+            max-width: 850px;
+            margin: auto;
+            padding: 40px;
+
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 30px;
+
+            box-shadow: 0 15px 40px rgba(92, 63, 110, 0.2);
+        }
+
+        /* Tiêu đề */
+        h1 {
+            margin: 0;
+            text-align: center;
+            font-size: 38px;
+            color: #76538d;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            text-align: center;
+            margin: 10px 0 25px;
+            color: #9b7baa;
+            font-size: 15px;
+        }
+
+        /* Nút chuyển trang */
+        .navigation {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .navigation a {
+            text-decoration: none;
+            padding: 10px 18px;
+
+            color: #684b78;
+            background: rgba(255, 255, 255, 0.45);
+
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+
+            font-size: 14px;
+            font-weight: bold;
+
+            transition: 0.3s;
+        }
+
+        .navigation a:hover {
+            background: rgba(218, 190, 235, 0.7);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(100, 70, 120, 0.15);
+        }
+
+        /* Danh sách */
+        .schedule {
+            padding-left: 25px;
+        }
+
+        .schedule > li {
+            margin-bottom: 25px;
+            padding: 20px 25px;
+
+            background: rgba(255, 255, 255, 0.72);
+
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(100, 70, 120, 0.1);
+
+            transition: 0.3s;
+        }
+
+        .schedule > li:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(100, 70, 120, 0.18);
+        }
+
+        .morning {
+            color: #82619a;
+        }
+
+        .afternoon {
+            color: #9a6588;
+        }
+
+        .evening {
+            color: #66517f;
+        }
+
+        .session-title {
+            font-size: 21px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        /* List thời gian */
+        .schedule ul {
+            margin-top: 12px;
+            padding-left: 25px;
+        }
+
+        .schedule ul li {
+            padding: 8px 10px;
+            margin: 4px 0;
+
+            color: #66546f;
+            border-radius: 10px;
+
+            transition: 0.2s;
+        }
+
+        .schedule ul li:hover {
+            background: rgba(214, 188, 231, 0.35);
+            padding-left: 16px;
+        }
+
+        /* Chân trang */
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #a083af;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🌷 My Daily Schedule</h1>
+
+        <p class="subtitle">
+            ✦ Một ngày nhỏ xinh và có tổ chức ✦
+        </p>
+
+        <!-- LINK SANG 2 HTML KHÁC -->
+        <div class="navigation">
+
+            <a href="baitap1.html">
+                👤 Giới thiệu bản thân
+            </a>
+
+            <a href="baitap2.html">
+                🪪 CCCD
+            </a>
+
+        </div>
+
+        <ol type="I" class="schedule">
+
+            <li class="morning">
+
+                <div class="session-title">
+                    ☀️ Buổi sáng
+                </div>
+
+                <ul>
+                    <li>6h30: Ăn sáng 🍞</li>
+                    <li>7h00: Chuẩn bị đi học 🎒</li>
+                    <li>7h30: Học Toán 📐</li>
+                    <li>9h00: Nghỉ giải lao ☕</li>
+                    <li>9h30: Học Ngữ Văn 📖</li>
+                </ul>
+
+            </li>
+
+            <li class="afternoon">
+
+                <div class="session-title">
+                    🌤️ Buổi chiều
+                </div>
+
+                <ul>
+                    <li>12h00: Ăn trưa 🍚</li>
+                    <li>12h30: Nghỉ ngơi 💤</li>
+                    <li>14h00: Giải Trí 🎮</li>
+                    <li>15h30: Học Tiếng Anh 📚</li>
+                    <li>17h00: Thư giãn 🎧</li>
+                </ul>
+
+            </li>
+
+            <li class="evening">
+
+                <div class="session-title">
+                    🌙 Buổi tối
+                </div>
+
+                <ul>
+                    <li>18h30: Ăn tối 🍲</li>
+                    <li>19h00: Làm bài tập ✏️</li>
+                    <li>20h30: Ôn lại bài đã học 📚</li>
+                    <li>21h30: Thư giãn 🎵</li>
+                    <li>22h00: Đi ngủ 🌙</li>
+                </ul>
+
+            </li>
+
+        </ol>
+
+        <div class="footer">
+            ୨୧ Tất cả mọi thứ đều là trí tưởng tượng ⪩. .⪨
+        </div>
+
+    </div>
+
+</body>
+
+</html>
